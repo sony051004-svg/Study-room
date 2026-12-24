@@ -1060,35 +1060,38 @@ document.getElementById('bd-reset').addEventListener('click', () => {
 });
 renderBoard();
 
-// EBS Progress Checklists
+// EBS Progress Checklists (with direct verified links)
+const EBS_NEURON_URL = 'https://mid.ebs.co.kr/course/view?courseId=100006243&left=';
 const EBS_JH = [
-  ['1주 · EBS 초등 수학 1~2강', '개념 강의 1개 + 기본 문제 3개'],
-  ['1주 · 영어 스펠링 타자 + 스피킹 3문장', '오른쪽 탭 말고 둘째 탭 1·3번'],
-  ['1주 · 엔트리 무료 코딩 1미션', '게임·작품 따라 만들기'],
-  ['2주 · EBS 초등 수학 3~4강', '틀린 문제만 다시 보기'],
-  ['2주 · 기초 문법 빈칸 15문제 완주', '둘째 탭 2번에서 100% 도전'],
-  ['2주 · 한자어 100선 / 과학 챌린지', '바탕화면 웹앱 하루 5분']
+  ['1주 · EBS 초등 수학 1~2강', '2022개정 만점왕 수학 4-2 (조은아)', 'https://primary.ebs.co.kr/course/view?courseId=100006221', '▶ 수학 보기'],
+  ['1주 · 영어 스펠링 타자 + 스피킹 3문장', '오른쪽 탭 말고 둘째 탭 1·3번', '', ''],
+  ['1주 · 엔트리 무료 코딩 1미션', '게임·작품 따라 만들기', 'https://playentry.org', '▶ 엔트리'],
+  ['2주 · EBS 초등 수학 3~4강', '틀린 문제만 다시 보기', 'https://primary.ebs.co.kr/course/view?courseId=100006221', '▶ 수학 보기'],
+  ['2주 · EBS 초등 과학 1~2강', '2022개정 만점왕 과학 4-2 (박아미)', 'https://primary.ebs.co.kr/course/view?courseId=100006225', '▶ 과학 보기'],
+  ['2주 · 한자어 100선 / 과학 챌린지', '하루 5분 미니 웹앱', 'hanja.html', '▶ 한자어']
 ];
 const EBS_DH = [
-  ['0. [2주 완성] 수학2(상) 맛보기', '이은영 선생님 · 70강 겁날 때 먼저!'],
-  ['1-1. 유리수와 순환소수 개념 (1~4강)', '유리수 소수·순환소수 분수 표현'],
-  ['1-2. 유리수와 순환소수 서술형 (5~10강)', '★ 서술형으로 중단원 마무리 포함'],
-  ['2-1. 지수법칙·단항식·다항식 (11~15강)', '계산 실수 잡기 집중'],
-  ['2-2. 식의 계산 연습·서술형 (16~21강)', '★ 서술형으로 중단원 마무리 포함'],
-  ['3-1. 일차부등식 개념·풀이 (22~26강)', '부등호 방향 바꾸기 주의'],
-  ['3-2. 일차부등식 중단원·서술형 (27~32강)', '★ 활용 식 세우기 연습'],
-  ['4-1. 연립일차방정식 개념·활용 (33~46강)', '가감법·대입법·활용'],
-  ['5-1. 일차함수와 그래프 (47~61강)', '기울기·절편·그래프 그리기'],
-  ['5-2. 일차함수와 방정식 관계 (62~70강)', '★ 최종 서술형 마무리']
+  ['0. [2주 완성] 수학2(상) 맛보기', '이은영 선생님 · 70강 겁날 때 먼저!', 'https://mid.ebs.co.kr/premium/product/view?clsfnSystId=58000494&productId=452787', '▶ 2주완성'],
+  ['0-1. [20일 완성] 뉴런 수학2(상) 단기특강', '노유영 선생님 · 20강 하루 30분', 'https://mid.ebs.co.kr/course/view?courseId=100006249', '▶ 20일특강'],
+  ['1-1. 유리수와 순환소수 개념 (1~4강)', '유리수 소수·순환소수 분수 표현', EBS_NEURON_URL, '▶ 강의'],
+  ['1-2. 유리수와 순환소수 서술형 (5~10강)', '★ 서술형으로 중단원 마무리 포함', EBS_NEURON_URL, '▶ 강의'],
+  ['2-1. 지수법칙·단항식·다항식 (11~15강)', '계산 실수 잡기 집중', EBS_NEURON_URL, '▶ 강의'],
+  ['2-2. 식의 계산 연습·서술형 (16~21강)', '★ 서술형으로 중단원 마무리 포함', EBS_NEURON_URL, '▶ 강의'],
+  ['3-1. 일차부등식 개념·풀이 (22~26강)', '부등호 방향 바꾸기 주의', EBS_NEURON_URL, '▶ 강의'],
+  ['3-2. 일차부등식 중단원·서술형 (27~32강)', '★ 활용 식 세우기 연습', EBS_NEURON_URL, '▶ 강의'],
+  ['4-1. 연립일차방정식 개념·활용 (33~46강)', '가감법·대입법·활용', EBS_NEURON_URL, '▶ 강의'],
+  ['5-1. 일차함수와 그래프 (47~61강)', '기울기·절편·그래프 그리기', EBS_NEURON_URL, '▶ 강의'],
+  ['5-2. 일차함수와 방정식 관계 (62~70강)', '★ 최종 서술형 마무리', EBS_NEURON_URL, '▶ 강의']
 ];
 function renderEbsList(items, prefix, listId, pctId, barId) {
   const el = document.getElementById(listId);
   let done = 0;
-  el.innerHTML = items.map(([t, s], i) => {
+  el.innerHTML = items.map(([t, s, url, lbl], i) => {
     const k = prefix + i;
     const isDone = localStorage.getItem(k) === '1';
     if (isDone) done++;
-    return `<div class="chk-row ${isDone ? 'done' : ''}" data-ebsk="${k}"><div class="chk-box">${isDone ? '✓' : ''}</div><div><div class="chk-txt">${t}</div><div class="chk-sub">${s}</div></div></div>`;
+    const btn = url ? `<a href="${url}" target="_blank" rel="noopener" onclick="event.stopPropagation();" style="margin-left:auto; flex-shrink:0; font-size:12px; font-weight:700; padding:6px 10px; border-radius:10px; background:#eff6ff; color:#1d4ed8; text-decoration:none; border:1px solid #bfdbfe;">${lbl}</a>` : '';
+    return `<div class="chk-row ${isDone ? 'done' : ''}" data-ebsk="${k}" style="align-items:center;"><div class="chk-box">${isDone ? '✓' : ''}</div><div style="flex:1; min-width:0;"><div class="chk-txt">${t}</div><div class="chk-sub">${s}</div></div>${btn}</div>`;
   }).join('');
   const pct = Math.round((done / items.length) * 100);
   document.getElementById(pctId).textContent = pct + '% (' + done + '/' + items.length + ')';
