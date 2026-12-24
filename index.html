@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>동한·지한 노트북 공부방</title>
+<title>하니방 공부방</title>
 <style>
   :root {
     --bg: #F5F6F8;
@@ -344,20 +344,20 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>동한·지한 노트북 공부방</h1>
+      <h1>하니방 공부방</h1>
       <p>인터넷 없어도 OK · 딴짓 차단 · 기록 자동 저장 · 하루 20~30분만!</p>
     </div>
     <span class="pill pill-green">오프라인 통합판</span>
   </header>
 
   <nav class="main-tabs">
-    <button class="main-tab active" data-main="jihan">지한이 (초4 영어 10분)</button>
-    <button class="main-tab" data-main="donghan">동한이 (중1·2 서술형·영어)</button>
+    <button class="main-tab active" data-main="jihan">둘째 (초4 영어 10분)</button>
+    <button class="main-tab" data-main="donghan">첫째 (중1·2 서술형·영어)</button>
     <button class="main-tab" data-main="ebs">EBS 진도 &amp; 링크</button>
     <button class="main-tab" data-main="board">공통 30분 체크판</button>
   </nav>
 
-  <!-- ==================== 지한이 ==================== -->
+  <!-- ==================== 둘째 ==================== -->
   <section class="section active" id="main-jihan">
     <div class="sub-tabs">
       <button class="sub-tab active" data-sub="jh-spell">1. 스펠링 타자 (25)</button>
@@ -365,7 +365,7 @@
       <button class="sub-tab" data-sub="jh-speak">3. 1분 스피킹 (10)</button>
     </div>
 
-    <!-- 지한 스펠링 -->
+    <!-- 둘째 스펠링 -->
     <div class="subsection active" id="sub-jh-spell">
       <div class="card">
         <h2>스펠링 타자 게임 <span class="pill pill-blue" id="jh-sp-idx">1 / 25</span></h2>
@@ -392,7 +392,7 @@
       </div>
     </div>
 
-    <!-- 지한 문법 -->
+    <!-- 둘째 문법 -->
     <div class="subsection" id="sub-jh-gram">
       <div class="card">
         <h2>기초 문법 빈칸 챌린지 <span class="pill pill-purple" id="jh-gr-idx">1 / 15</span></h2>
@@ -410,7 +410,7 @@
       </div>
     </div>
 
-    <!-- 지한 스피킹 -->
+    <!-- 둘째 스피킹 -->
     <div class="subsection" id="sub-jh-speak">
       <div class="card">
         <h2>오늘의 1분 스피킹 미션 <span class="pill pill-green" id="jh-spk-cnt">0 / 10</span></h2>
@@ -420,14 +420,14 @@
     </div>
   </section>
 
-  <!-- ==================== 동한이 ==================== -->
+  <!-- ==================== 첫째 ==================== -->
   <section class="section" id="main-donghan">
     <div class="sub-tabs">
       <button class="sub-tab active" data-sub="dh-math">1. 수학 서술형 3줄 규칙 (8)</button>
       <button class="sub-tab" data-sub="dh-vocab">2. 중등 필수 영단어 타자 (20)</button>
     </div>
 
-    <!-- 동한 수학 서술형 -->
+    <!-- 첫째 수학 서술형 -->
     <div class="subsection active" id="sub-dh-math">
       <div class="card">
         <h2>중1 수학 서술형 · 3줄 규칙 연습 <span class="pill pill-amber" id="dh-m-idx">1 / 8</span></h2>
@@ -469,7 +469,7 @@
       </div>
     </div>
 
-    <!-- 동한 영단어 -->
+    <!-- 첫째 영단어 -->
     <div class="subsection" id="sub-dh-vocab">
       <div class="card">
         <h2>중등 필수 영단어 타자 <span class="pill pill-blue" id="dh-v-idx">1 / 20</span></h2>
@@ -503,7 +503,7 @@
       <h2>원클릭 학습 바로가기</h2>
       <p class="desc">클릭하면 새 창으로 열려요. 브라우저 주소창 오른쪽 <strong>⋯ → 앱 → 설치</strong>로 바탕화면 아이콘으로 빼 두면 편해요!</p>
       <div class="btn-row" style="margin-top:8px;">
-        <a class="btn btn-green" style="text-decoration:none;" href="https://primary.ebs.co.kr" target="_blank" rel="noopener">EBS 초등 (지한)</a>
+        <a class="btn btn-green" style="text-decoration:none;" href="https://primary.ebs.co.kr" target="_blank" rel="noopener">EBS 초등 (둘째)</a>
         <a class="btn" style="text-decoration:none;" href="https://playentry.org" target="_blank" rel="noopener">엔트리 코딩 (무료)</a>
         <a class="btn" style="text-decoration:none;" href="https://algeomath.kr" target="_blank" rel="noopener">알지오매스 (도형·그래프)</a>
       </div>
@@ -519,14 +519,14 @@
     </div>
 
     <div class="card">
-      <h2>지한이 초4 영상·학습 진도 <span class="pill pill-green" id="ebs-jh-pct">0%</span></h2>
+      <h2>둘째 초4 영상·학습 진도 <span class="pill pill-green" id="ebs-jh-pct">0%</span></h2>
       <p class="desc">EBS 시청률은 사이트 <code>나의 학습방</code>에 자동 저장되고, 여기는 매일 완료 체크용이에요.</p>
       <div class="bar-track" style="margin-bottom:14px;"><div class="bar-fill" id="ebs-jh-bar" style="width:0%;"></div></div>
       <div id="ebs-jh-list"></div>
     </div>
 
     <div class="card">
-      <h2>동한이 뉴런 수학2(상) 단원 진도 <span class="pill pill-blue" id="ebs-dh-pct">0%</span></h2>
+      <h2>첫째 뉴런 수학2(상) 단원 진도 <span class="pill pill-blue" id="ebs-dh-pct">0%</span></h2>
       <p class="desc">70강 중 핵심 단원 + <strong>서술형으로 중단원 마무리</strong>까지 한 번에 체크해요!</p>
       <div class="bar-track" style="margin-bottom:14px;"><div class="bar-fill" id="ebs-dh-bar" style="width:0%; background:var(--blue);"></div></div>
       <div id="ebs-dh-list"></div>
@@ -542,7 +542,7 @@
       <div class="week-grid" id="week-grid"></div>
       <div style="margin-top:16px;">
         <div class="step-label">오늘의 한 줄 (잘한 점 / 내일 할 것)</div>
-        <input type="text" id="bd-memo" placeholder="예: 오늘 지한이 스펠링 10콤보! 동한이 서술형 2문제 끝!">
+        <input type="text" id="bd-memo" placeholder="예: 오늘 둘째 스펠링 10콤보! 첫째 서술형 2문제 끝!">
       </div>
       <div class="btn-row" style="margin-top:12px;">
         <button class="btn btn-sm" id="bd-reset">이번 주 체크 초기화</button>
@@ -879,7 +879,7 @@ showMath();
 
 // Weekly Shared Board
 const DAYS = ['월', '화', '수', '목', '금', '토', '일'];
-const TASKS = ['지한 영어 10분', '동한 서술형 1문제', '독서 20분'];
+const TASKS = ['둘째 영어 10분', '첫째 서술형 1문제', '독서 20분'];
 function renderBoard() {
   const grid = document.getElementById('week-grid');
   let total = DAYS.length * TASKS.length, done = 0;
@@ -917,10 +917,10 @@ renderBoard();
 // EBS Progress Checklists
 const EBS_JH = [
   ['1주 · EBS 초등 수학 1~2강', '개념 강의 1개 + 기본 문제 3개'],
-  ['1주 · 영어 스펠링 타자 + 스피킹 3문장', '오른쪽 탭 말고 지한이 탭 1·3번'],
+  ['1주 · 영어 스펠링 타자 + 스피킹 3문장', '오른쪽 탭 말고 둘째 탭 1·3번'],
   ['1주 · 엔트리 무료 코딩 1미션', '게임·작품 따라 만들기'],
   ['2주 · EBS 초등 수학 3~4강', '틀린 문제만 다시 보기'],
-  ['2주 · 기초 문법 빈칸 15문제 완주', '지한이 탭 2번에서 100% 도전'],
+  ['2주 · 기초 문법 빈칸 15문제 완주', '둘째 탭 2번에서 100% 도전'],
   ['2주 · 한자어 100선 / 과학 챌린지', '바탕화면 웹앱 하루 5분']
 ];
 const EBS_DH = [
