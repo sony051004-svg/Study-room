@@ -336,18 +336,90 @@
     box-shadow: 0 8px 24px rgba(0,0,0,0.25);
   }
   .toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+  /* Playful 하니방 Theme Upgrades */
+  body {
+    background: radial-gradient(circle at 15% 10%, rgba(96,165,250,0.16), transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(251,191,36,0.16), transparent 38%),
+                radial-gradient(circle at 50% 90%, rgba(52,211,153,0.14), transparent 45%),
+                var(--bg);
+  }
+  .hero {
+    background: linear-gradient(135deg, #4F46E5 0%, #2563EB 45%, #0D9488 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 28px rgba(37,99,235,0.22);
+    border-bottom: none;
+  }
+  .hero h1 { font-size: 24px; color: #fff; }
+  .hero p { color: rgba(255,255,255,0.88); font-size: 13px; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; width: 100%; }
+  .xp-wrap {
+    width: 100%;
+    background: rgba(255,255,255,0.16);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    backdrop-filter: blur(4px);
+  }
+  .xp-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; gap: 8px; flex-wrap: wrap; }
+  .xp-bar { height: 10px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; margin-top: 7px; }
+  .xp-fill { height: 100%; background: linear-gradient(90deg, #FDE047, #F97316); border-radius: 999px; transition: width 0.35s ease; }
+  .card { border-radius: 18px; box-shadow: 0 6px 20px rgba(15,23,42,0.06); }
+  .main-tab { border-radius: 12px; transition: transform 0.12s, background 0.15s; }
+  .main-tab:active, .btn:active, .choice-btn:active, .day-chip:active { transform: scale(0.96); }
+  .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+  @media (max-width: 600px) { .shop-grid { grid-template-columns: 1fr; } }
+  .shop-item {
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: var(--surface);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .shop-title { font-size: 14px; font-weight: 800; }
+  .shop-sub { font-size: 12px; color: var(--muted); }
+  .confetti-piece {
+    position: fixed;
+    top: -12px;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 1200;
+    animation: cf-fall 1.15s ease-out forwards;
+  }
+  @keyframes cf-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(75vh) rotate(540deg); opacity: 0; }
+  }
+  .spk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
 </style>
 </head>
 <body>
 <div class="toast" id="toast">⭐ 최고야! 스티커 획득!</div>
 
 <div class="wrap">
-  <header>
-    <div>
-      <h1>하니방 공부방</h1>
-      <p>인터넷 없어도 OK · 딴짓 차단 · 기록 자동 저장 · 하루 20~30분만!</p>
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>🚀 하니방 공부방</h1>
+        <p>매일 20분씩 레벨업! 스티커 · 포인트 · 발음 듣기까지 한 번에</p>
+      </div>
+      <span class="pill" style="background:rgba(255,255,255,0.22);color:#fff;font-size:13px;" id="hdr-pts">🪙 0P</span>
     </div>
-    <span class="pill pill-green">오프라인 통합판</span>
+    <div class="xp-wrap">
+      <div class="xp-head">
+        <span id="hdr-lv">Lv.1 🌱 새싹 탐험가</span>
+        <span id="hdr-xp">0 / 100 XP</span>
+      </div>
+      <div class="xp-bar"><div class="xp-fill" id="hdr-xp-fill" style="width:0%;"></div></div>
+    </div>
   </header>
 
   <nav class="main-tabs">
@@ -548,20 +620,83 @@
         <button class="btn btn-sm" id="bd-reset">이번 주 체크 초기화</button>
       </div>
     </div>
+
+    <div class="card">
+      <h2>🎁 포인트 상점 <span class="pill pill-amber" id="shop-pts">보유 0P</span></h2>
+      <p class="desc">단어(+5P) · 문법/스피킹/EBS/체크판(+10P)을 모아서 엄마한테 쿠폰으로 바꿔요!</p>
+      <div class="shop-grid" id="shop-grid"></div>
+      <div style="margin-top:14px;">
+        <div class="step-label">교환 기록 (보여 주기용)</div>
+        <div id="shop-log" style="font-size:13px;color:var(--muted);">아직 교환한 쿠폰이 없어요.</div>
+      </div>
+    </div>
   </section>
 </div>
 
 <script>
 const STICKERS = ['⭐', '🏆', '🚀', '🔥', '🌈', '🎉', '💎', '🐻', '🍀', '🎯'];
 const PRAISE = ['대박!', '완벽해!', '콤보 상승!', '멋져!', '핵고수!', '최고야!'];
+function burstConfetti() {
+  const colors = ['#FDE047', '#FB7185', '#34D399', '#60A5FA', '#C084FC', '#FB923C'];
+  for (let i = 0; i < 20; i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti-piece';
+    d.style.left = (15 + Math.random() * 70) + 'vw';
+    d.style.background = colors[i % colors.length];
+    d.style.animationDuration = (0.9 + Math.random() * 0.5) + 's';
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 1450);
+  }
+}
+const LEVELS = [
+  [0, 'Lv.1 🌱 새싹 탐험가'],
+  [100, 'Lv.2 ⭐ 별빛 도전자'],
+  [250, 'Lv.3 🚀 로켓 마스터'],
+  [500, 'Lv.4 🏆 우주 챔프']
+];
+function getNum(k) { return Math.max(0, parseInt(localStorage.getItem(k) || '0', 10)); }
+function addReward(pts) {
+  localStorage.setItem('nb_pts', String(getNum('nb_pts') + pts));
+  localStorage.setItem('nb_xp', String(getNum('nb_xp') + pts));
+  updateHero();
+}
+function updateHero() {
+  const pts = getNum('nb_pts');
+  const xp = getNum('nb_xp');
+  let lvIdx = 0;
+  for (let i = 0; i < LEVELS.length; i++) if (xp >= LEVELS[i][0]) lvIdx = i;
+  const curBase = LEVELS[lvIdx][0];
+  const nextBase = lvIdx < LEVELS.length - 1 ? LEVELS[lvIdx + 1][0] : curBase + 200;
+  const pct = Math.min(100, Math.round(((xp - curBase) / (nextBase - curBase)) * 100));
+  const hdrPts = document.getElementById('hdr-pts');
+  const shopPts = document.getElementById('shop-pts');
+  if (hdrPts) hdrPts.textContent = '🪙 ' + pts + 'P';
+  if (shopPts) shopPts.textContent = '보유 ' + pts + 'P';
+  const hdrLv = document.getElementById('hdr-lv');
+  const hdrXp = document.getElementById('hdr-xp');
+  const hdrFill = document.getElementById('hdr-xp-fill');
+  if (hdrLv) hdrLv.textContent = LEVELS[lvIdx][1];
+  if (hdrXp) hdrXp.textContent = xp + ' / ' + nextBase + ' XP';
+  if (hdrFill) hdrFill.style.width = pct + '%';
+}
 function popToast(msg) {
   const el = document.getElementById('toast');
   const s = STICKERS[Math.floor(Math.random() * STICKERS.length)];
   const p = PRAISE[Math.floor(Math.random() * PRAISE.length)];
   el.textContent = s + ' ' + (msg || p);
   el.classList.add('show');
+  burstConfetti();
   clearTimeout(window.__t);
   window.__t = setTimeout(() => el.classList.remove('show'), 1400);
+}
+function sayEnQuick(text, rate) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = rate || 0.88;
+  const v = window.speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith('en-us'));
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
 }
 
 // Main & Sub tabs
@@ -622,7 +757,8 @@ function makeSpelling(prefix, list, bestKey) {
       if (combo > best) { best = combo; localStorage.setItem(bestKey, String(best)); }
       elFb.className = 'feedback ok';
       elFb.textContent = '정답! ' + list[idx][0] + ' (' + list[idx][1] + ') — 엔터 누르면 다음 단어!';
-      popToast(combo >= 3 ? combo + '연속 콤보!' : '정답!');
+      popToast((combo >= 3 ? combo + '연속 콤보! ' : '정답! ') + '+5P');
+      addReward(5);
       elScore.textContent = score;
       elCombo.textContent = combo;
       elBest.textContent = best;
@@ -743,7 +879,8 @@ function showGram() {
         btn.classList.add('right');
         fb.className = 'feedback ok';
         fb.textContent = '정답! ' + item[4];
-        popToast('문법 정답!');
+        popToast('문법 정답! +10P');
+        addReward(10);
       } else {
         btn.classList.add('wrong');
         box.children[item[3]].classList.add('right');
@@ -778,16 +915,25 @@ function renderSpeak() {
     if (isDone) done++;
     return `<div class="chk-row ${isDone ? 'done' : ''}" data-k="${k}">
       <div class="chk-box">${isDone ? '✓' : ''}</div>
-      <div><div class="chk-txt">${s[0]}</div><div class="chk-sub">${s[1]} · 3번 소리 내어 읽기</div></div>
+      <div class="spk-row">
+        <div><div class="chk-txt">${s[0]}</div><div class="chk-sub">${s[1]} · 3번 소리 내어 읽기</div></div>
+        <button class="btn btn-sm btn-green spk-say" data-say="${i}" type="button">🔊 듣기</button>
+      </div>
     </div>`;
   }).join('');
   document.getElementById('jh-spk-cnt').textContent = done + ' / ' + JH_SPEAK.length;
+  document.querySelectorAll('#jh-speak-list .spk-say').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      sayEnQuick(JH_SPEAK[parseInt(btn.dataset.say, 10)][0], 0.85);
+    });
+  });
   document.querySelectorAll('#jh-speak-list .chk-row').forEach(row => {
     row.addEventListener('click', () => {
       const k = row.dataset.k;
       const now = localStorage.getItem(k) !== '1';
       localStorage.setItem(k, now ? '1' : '0');
-      if (now) popToast('스피킹 체크!');
+      if (now) { popToast('스피킹 체크! +10P'); addReward(10); }
       renderSpeak();
     });
   });
@@ -900,7 +1046,7 @@ function renderBoard() {
       const k = chip.dataset.k;
       const now = localStorage.getItem(k) !== '1';
       localStorage.setItem(k, now ? '1' : '0');
-      if (now) popToast('오늘 몫 완료!');
+      if (now) { popToast('오늘 몫 완료! +10P'); addReward(10); }
       renderBoard();
     });
   });
@@ -952,13 +1098,51 @@ function renderEbsList(items, prefix, listId, pctId, barId) {
       const k = row.dataset.ebsk;
       const now = localStorage.getItem(k) !== '1';
       localStorage.setItem(k, now ? '1' : '0');
-      if (now) popToast('진도 한 칸 클리어!');
+      if (now) { popToast('진도 한 칸 클리어! +10P'); addReward(10); }
       renderEbsList(items, prefix, listId, pctId, barId);
     });
   });
 }
 renderEbsList(EBS_JH, 'nb_ebs_jh_', 'ebs-jh-list', 'ebs-jh-pct', 'ebs-jh-bar');
 renderEbsList(EBS_DH, 'nb_ebs_dh_', 'ebs-dh-list', 'ebs-dh-pct', 'ebs-dh-bar');
+
+// Point Shop
+const SHOP_ITEMS = [
+  ['🎮 자유시간 20분', 100, '숙제 끝내고 20분 더!'],
+  ['🍦 편의점 간식', 300, '원하는 간식 1개 고르기'],
+  ['🍕 주말 메뉴 선택권', 500, '주말 저녁 내가 고른다!'],
+  ['📚 원하는 책·아이템', 1000, '1,000P 달성 빅 보상!']
+];
+function renderShop() {
+  const grid = document.getElementById('shop-grid');
+  const logEl = document.getElementById('shop-log');
+  if (!grid || !logEl) return;
+  const pts = getNum('nb_pts');
+  grid.innerHTML = SHOP_ITEMS.map((it, i) => `
+    <div class="shop-item">
+      <div><div class="shop-title">${it[0]}</div><div class="shop-sub">${it[2]}</div></div>
+      <button class="btn btn-sm ${pts >= it[1] ? 'btn-primary' : ''}" data-buy="${i}" ${pts >= it[1] ? '' : 'disabled'}>${it[1]}P 교환</button>
+    </div>
+  `).join('');
+  grid.querySelectorAll('[data-buy]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const it = SHOP_ITEMS[parseInt(btn.dataset.buy, 10)];
+      const cur = getNum('nb_pts');
+      if (cur < it[1]) return;
+      localStorage.setItem('nb_pts', String(cur - it[1]));
+      const logs = JSON.parse(localStorage.getItem('nb_shop_log') || '[]');
+      const d = new Date();
+      logs.unshift(`${d.getMonth() + 1}/${d.getDate()} ${it[0]} (-${it[1]}P)`);
+      localStorage.setItem('nb_shop_log', JSON.stringify(logs.slice(0, 12)));
+      popToast(it[0] + ' 교환 완료!');
+      updateHero(); renderShop();
+    });
+  });
+  const logs = JSON.parse(localStorage.getItem('nb_shop_log') || '[]');
+  logEl.innerHTML = logs.length ? logs.map(l => `<div>🎟️ ${l}</div>`).join('') : '아직 교환한 쿠폰이 없어요.';
+}
+updateHero();
+renderShop();
 </script>
 </body>
 </html>
