@@ -22,6 +22,10 @@
     --red-soft: rgba(220,38,38,0.10);
     --purple: #6D28D9;
     --purple-soft: rgba(109,40,217,0.10);
+    --kwb-chip-bg: #FEF3C7;
+    --kwb-chip-border: #EAB308;
+    --kwb-chip-text: #713F12;
+    --kwb-done-bg: rgba(13,148,104,0.12);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -41,6 +45,10 @@
       --red-soft: rgba(248,113,113,0.16);
       --purple: #A78BFA;
       --purple-soft: rgba(167,139,250,0.16);
+      --kwb-chip-bg: rgba(234,179,8,0.18);
+      --kwb-chip-border: #EAB308;
+      --kwb-chip-text: #FDE68A;
+      --kwb-done-bg: rgba(52,211,153,0.16);
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -81,7 +89,7 @@
 
   .main-tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 8px;
     background: var(--surface-2);
     padding: 6px;
@@ -104,6 +112,7 @@
     color: var(--ink);
     box-shadow: 0 2px 6px rgba(0,0,0,0.07);
   }
+  @media (max-width: 760px) { .main-tabs { grid-template-columns: repeat(2, 1fr); } }
   .sub-tabs {
     display: flex;
     gap: 8px;
@@ -399,6 +408,92 @@
     100% { transform: translateY(75vh) rotate(540deg); opacity: 0; }
   }
   .spk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+
+  /* ===== 주간 혼공 보드 (kwb) ===== */
+  .kwb-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .kwb-head h2 { margin-bottom: 0; font-size: 17px; }
+  .kwb-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .kwb-kid-switch { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 3px; gap: 2px; }
+  .kwb-kid-btn { border: none; background: transparent; color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 800; padding: 7px 16px; border-radius: 999px; cursor: pointer; transition: 0.15s; }
+  .kwb-kid-btn.active { background: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(37,99,235,0.28); }
+  .kwb-week-nav { display: inline-flex; align-items: center; gap: 4px; background: var(--surface-2); border-radius: 999px; padding: 3px 6px; }
+  .kwb-week-btn { border: 0; background: transparent; color: var(--ink); width: 30px; height: 30px; border-radius: 50%; font-size: 17px; font-weight: 800; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+  .kwb-week-btn:hover { background: var(--blue-soft); color: var(--blue); }
+  .kwb-week-label { font-size: 12.5px; font-weight: 800; padding: 0 6px; white-space: nowrap; text-align: center; min-width: 62px; }
+  .kwb-total { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .kwb-total .bar-track { flex: 1; margin-top: 0; height: 12px; }
+  .kwb-total-stat { font-size: 13px; font-weight: 800; white-space: nowrap; }
+  .kwb-hint { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .kwb-hint strong { color: var(--ink); }
+  .kwb-hint.active { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+  .kwb-hint.active strong { color: inherit; }
+  .kwb-hint-cancel { border: 0; background: rgba(0,0,0,0.08); color: inherit; font-family: inherit; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; cursor: pointer; display: none; flex-shrink: 0; }
+  .kwb-hint.active .kwb-hint-cancel { display: inline-block; }
+  .kwb-tray { background: var(--surface-2); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
+  .kwb-tray-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .kwb-tray-title { font-size: 13px; font-weight: 800; color: var(--blue); }
+  .kwb-add-form { display: flex; gap: 6px; align-items: center; }
+  .kwb-add-form input[type="text"] { width: 190px; height: 34px; padding: 0 10px; font-size: 13px; border-width: 1.5px; border-radius: 10px; }
+  .kwb-add-form .btn { padding: 0 14px; height: 34px; }
+  .kwb-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .kwb-chip { display: inline-flex; align-items: center; gap: 2px; background: var(--kwb-chip-bg); border: 1.5px solid var(--kwb-chip-border); color: var(--kwb-chip-text); border-radius: 999px; padding: 5px 6px 5px 12px; min-height: 36px; font-size: 13px; font-weight: 800; white-space: nowrap; cursor: grab; user-select: none; transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease; }
+  .kwb-chip:hover { box-shadow: 0 3px 10px rgba(234,179,8,0.25); }
+  .kwb-chip:active { cursor: grabbing; transform: scale(0.96); }
+  .kwb-chip.selected { box-shadow: 0 0 0 3px var(--blue); transform: translateY(-2px); }
+  .kwb-chip.dragging { opacity: 0.45; }
+  .kwb-chip-x { border: 0; background: rgba(0,0,0,0.08); color: inherit; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; font-weight: 800; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; font-family: inherit; }
+  .kwb-chip-x:hover { background: var(--red); color: #fff; }
+  .kwb-chips-empty { font-size: 12.5px; color: var(--muted); padding: 6px 2px; }
+  .kwb-board { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
+  @media (max-width: 860px) {
+    .kwb-board { grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); grid-template-columns: none; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  }
+  .kwb-col { background: var(--surface-2); border: 1.5px solid transparent; border-radius: 14px; display: flex; flex-direction: column; min-width: 0; min-height: 280px; overflow: hidden; scroll-snap-align: start; transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease; }
+  .kwb-col.today { border-color: var(--blue); box-shadow: 0 4px 14px rgba(37,99,235,0.14); }
+  .kwb-col.drop-ready { border-style: dashed; border-color: var(--amber); cursor: pointer; }
+  .kwb-col.drag-over { border-style: solid; border-color: var(--blue); background: var(--blue-soft); transform: translateY(-2px); }
+  .kwb-day-head { background: linear-gradient(135deg, #4F46E5 0%, #2563EB 55%, #0D9488 100%); color: #fff; padding: 7px 8px; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 4px; white-space: nowrap; }
+  .kwb-day-date { font-size: 10.5px; font-weight: 700; opacity: 0.9; margin-left: 2px; }
+  .kwb-today-dot { font-size: 9.5px; font-weight: 800; background: #FDE047; color: #3D2C02; padding: 1px 5px; border-radius: 999px; flex-shrink: 0; }
+  .kwb-day-body { flex: 1; padding: 5px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .kwb-empty { flex: 1; display: grid; place-items: center; text-align: center; font-size: 11.5px; color: var(--muted); padding: 12px 4px; border: 1.5px dashed transparent; border-radius: 10px; line-height: 1.4; }
+  .kwb-col.drop-ready .kwb-empty { border-color: var(--kwb-chip-border); color: var(--ink); background: var(--amber-soft); }
+  .kwb-task { position: relative; display: flex; align-items: flex-start; gap: 4px; background: var(--kwb-chip-bg); border: 1.5px solid var(--kwb-chip-border); color: var(--kwb-chip-text); border-radius: 10px; padding: 6px 5px; min-height: 38px; cursor: pointer; user-select: none; min-width: 0; transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease; }
+  .kwb-task:active { transform: scale(0.97); }
+  .kwb-task.done { background: var(--kwb-done-bg); border-color: var(--green); color: var(--ink); }
+  .kwb-task-check { width: 17px; height: 17px; flex-shrink: 0; border-radius: 5px; border: 2px solid rgba(61,44,2,0.45); background: rgba(255,255,255,0.9); display: grid; place-items: center; font-size: 10.5px; font-weight: 900; color: transparent; margin-top: 1px; }
+  .kwb-task.done .kwb-task-check { background: var(--green); border-color: var(--green); color: #fff; }
+  .kwb-task-label { flex: 1; min-width: 0; font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: -0.03em; word-break: keep-all; overflow-wrap: anywhere; }
+  .kwb-task.done .kwb-task-label { text-decoration: line-through; opacity: 0.72; }
+  .kwb-task-sticker { font-size: 11px; line-height: 1.25; flex-shrink: 0; }
+  .kwb-task-del { position: absolute; top: -7px; right: -7px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 800; line-height: 1; cursor: pointer; display: grid; place-items: center; opacity: 0; transition: opacity 0.12s ease; padding: 0; }
+  .kwb-task:hover .kwb-task-del, .kwb-task-del:focus { opacity: 1; }
+  .kwb-task-del:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  @media (hover: none) { .kwb-task-del { opacity: 0.85; } }
+  .kwb-day-foot { padding: 6px 8px 8px; border-top: 1px solid var(--line); background: var(--surface); }
+  .kwb-day-track { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .kwb-day-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.25s ease; }
+  .kwb-day-meta { margin-top: 4px; display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .kwb-day-pct { color: var(--green); }
+  .kwb-note { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .kwb-note-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .kwb-note-title { font-size: 13px; font-weight: 800; color: var(--blue); }
+  .kwb-note-saved { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .kwb-note input[type="text"] { min-height: 0; padding: 10px 12px; font-size: 14px; }
+  .kwb-toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-70px); background: var(--ink); color: var(--surface); padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; z-index: 1150; transition: transform 0.22s ease; pointer-events: none; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+  .kwb-toast.show { transform: translateX(-50%) translateY(0); }
+  .kwb-pop { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; pointer-events: none; }
+  .kwb-pop-burst { background: var(--surface); border: 3px solid var(--kwb-chip-border); border-radius: 26px; padding: 16px 28px 18px; text-align: center; box-shadow: 0 18px 48px rgba(0,0,0,0.25); animation: kwb-pop 1.25s cubic-bezier(.22,1.28,.36,1) forwards; }
+  .kwb-pop-emoji { font-size: 54px; line-height: 1.1; display: block; }
+  .kwb-pop-msg { margin-top: 4px; font-size: 17px; font-weight: 800; color: var(--blue); }
+  .kwb-pop-sub { margin-top: 3px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  @keyframes kwb-pop {
+    0% { opacity: 0; transform: scale(0.4) rotate(-10deg); }
+    25% { opacity: 1; transform: scale(1.14) rotate(4deg); }
+    50% { opacity: 1; transform: scale(0.98) rotate(-2deg); }
+    78% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.85) translateY(-18px); }
+  }
 </style>
 </head>
 <body>
@@ -427,6 +522,7 @@
     <button class="main-tab" data-main="donghan">첫째 (중1·2 서술형·영어)</button>
     <button class="main-tab" data-main="ebs">EBS 진도 &amp; 링크</button>
     <button class="main-tab" data-main="board">공통 30분 체크판</button>
+    <button class="main-tab" data-main="kwb">주간 혼공 보드</button>
   </nav>
 
   <!-- ==================== 둘째 ==================== -->
@@ -631,7 +727,61 @@
       </div>
     </div>
   </section>
+
+  <!-- ==================== 주간 혼공 보드 ==================== -->
+  <section class="section" id="main-kwb">
+    <div class="card">
+      <div class="kwb-head">
+        <h2>📅 주간 혼공 보드</h2>
+        <div class="kwb-controls">
+          <div class="kwb-kid-switch" role="group" aria-label="아이 선택">
+            <button class="kwb-kid-btn active" data-kid="jh" type="button" aria-pressed="true">둘째</button>
+            <button class="kwb-kid-btn" data-kid="dh" type="button" aria-pressed="false">첫째</button>
+          </div>
+          <div class="kwb-week-nav">
+            <button class="kwb-week-btn" id="kwb-prev" type="button" aria-label="지난주">‹</button>
+            <span class="kwb-week-label" id="kwb-week-label">이번 주</span>
+            <button class="kwb-week-btn" id="kwb-next" type="button" aria-label="다음주">›</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kwb-total">
+        <div class="bar-track"><div class="bar-fill" id="kwb-total-fill" style="width:0%;"></div></div>
+        <span class="kwb-total-stat" id="kwb-total-stat">0 / 0 · 0%</span>
+      </div>
+
+      <div class="kwb-hint" id="kwb-hint">
+        <span id="kwb-hint-text"><strong>과목 칩</strong>을 끌어다 놓거나, <strong>칩 클릭 → 요일 칸 클릭</strong>으로 추가하세요.</span>
+        <button class="kwb-hint-cancel" id="kwb-hint-cancel" type="button">취소</button>
+      </div>
+
+      <div class="kwb-tray">
+        <div class="kwb-tray-head">
+          <span class="kwb-tray-title">🧩 할 일 칩 <span class="pill pill-amber" id="kwb-chip-count">0개</span></span>
+          <form class="kwb-add-form" id="kwb-add-form">
+            <input type="text" id="kwb-new-chip" maxlength="14" placeholder="과목 추가 (예: 영단어)" aria-label="과목 칩 추가" autocomplete="off">
+            <button class="btn btn-primary" type="submit">추가</button>
+          </form>
+        </div>
+        <div class="kwb-chips" id="kwb-chips"></div>
+      </div>
+
+      <div class="kwb-board" id="kwb-board" aria-label="주간 혼공 보드"></div>
+
+      <div class="kwb-note">
+        <div class="kwb-note-head">
+          <span class="kwb-note-title" id="kwb-note-title">📝 오늘의 한 줄</span>
+          <span class="kwb-note-saved" id="kwb-note-saved">자동 저장</span>
+        </div>
+        <input type="text" id="kwb-note-input" maxlength="80" placeholder="오늘 제일 잘한 일이나 기억에 남는 일을 적어 봐요!" aria-label="오늘의 한 줄" autocomplete="off">
+      </div>
+    </div>
+  </section>
 </div>
+
+<div class="kwb-toast" id="kwb-toast"></div>
+<div class="kwb-pop" id="kwb-pop" aria-hidden="true"></div>
 
 <script>
 const STICKERS = ['⭐', '🏆', '🚀', '🔥', '🌈', '🎉', '💎', '🐻', '🍀', '🎯'];
@@ -1146,6 +1296,436 @@ function renderShop() {
 }
 updateHero();
 renderShop();
+
+// ===== 주간 혼공 보드 (아이별 분리 저장: kwb:jh / kwb:dh) =====
+(function () {
+  const K_DAYS = ['월', '화', '수', '목', '금', '토', '일'];
+  const KIDS = {
+    jh: {
+      chips: [
+        ['jh-math', '수학 문제집'], ['jh-eng', '영어 듣기'], ['jh-read', '독서 20분'], ['jh-hanja', '한자'],
+        ['jh-ebs', 'EBS 1강'], ['jh-diary', '영어 일기'], ['jh-voca', '영단어'], ['jh-coding', '코딩/엔트리']
+      ]
+    },
+    dh: {
+      chips: [
+        ['dh-neuron', '뉴런 수학2'], ['dh-voca', '영단어'], ['dh-engread', '영어 독해'], ['dh-korread', '국어 독해'],
+        ['dh-elem', '원소기호'], ['dh-ebs', 'EBS 1강'], ['dh-fix', '오답 정리'], ['dh-read', '독서']
+      ]
+    }
+  };
+  const K_STICKERS = ['🌻', '⭐', '🐻', '🚀', '🌈', '🏆', '🍀', '🎈', '🐼', '🦁'];
+  const K_PRAISE = ['완전 멋져!', '오늘도 한 걸음!', '스티커 획득!', '스스로 해냈다!', '최고야!'];
+  const BOARD_POINT = 5;
+
+  let activeKid = localStorage.getItem('kwb:activeKid');
+  if (activeKid !== 'jh' && activeKid !== 'dh') activeKid = 'jh';
+  let weekOffset = Number(sessionStorage.getItem('kwb:weekOffset') || '0') || 0;
+  let selectedChip = null;
+  let draggingLabel = null;
+  let popTimer = null;
+  let savedTimer = null;
+  let toastTimer = null;
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function dateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function getMonday(offsetWeeks) {
+    const now = new Date();
+    const day = now.getDay();
+    const diff = (day === 0 ? -6 : 1 - day) + offsetWeeks * 7;
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+  }
+  function getTodayKey() { return dateKey(new Date()); }
+  function prefix(kid) { return 'kwb:' + kid + ':'; }
+
+  // 칩 (아이별)
+  function defaultChips(kid) { return KIDS[kid].chips.map(c => ({ id: c[0], label: c[1] })); }
+  function loadChips(kid) {
+    try {
+      const raw = localStorage.getItem(prefix(kid) + 'chips');
+      if (!raw) return defaultChips(kid);
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : defaultChips(kid);
+    } catch (e) { return defaultChips(kid); }
+  }
+  function saveChips(kid, chips) { localStorage.setItem(prefix(kid) + 'chips', JSON.stringify(chips)); }
+
+  // 날짜별 할 일 (아이별)
+  function loadDayTasks(kid, dk) {
+    try {
+      const raw = localStorage.getItem(prefix(kid) + 'day:' + dk);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+  function saveDayTasks(kid, dk, tasks) { localStorage.setItem(prefix(kid) + 'day:' + dk, JSON.stringify(tasks)); }
+
+  // 완료 포인트 적립 기록 (아이별·날짜별·항목명 기준 — 중복 적립 방지)
+  function loadAwarded(kid, dk) {
+    try {
+      const raw = localStorage.getItem(prefix(kid) + 'awarded:' + dk);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+  function saveAwarded(kid, dk, arr) { localStorage.setItem(prefix(kid) + 'awarded:' + dk, JSON.stringify(arr)); }
+
+  // 오늘의 한 줄 (아이별·날짜별)
+  function loadNote(kid, dk) { return localStorage.getItem(prefix(kid) + 'note:' + dk) || ''; }
+  function saveNote(kid, dk, val) { localStorage.setItem(prefix(kid) + 'note:' + dk, val); }
+
+  function showKwbToast(msg) {
+    const el = document.getElementById('kwb-toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1400);
+  }
+
+  function showStickerPop(emoji, label, awardedNow) {
+    const host = document.getElementById('kwb-pop');
+    const praise = K_PRAISE[Math.floor(Math.random() * K_PRAISE.length)];
+    host.innerHTML =
+      '<div class="kwb-pop-burst">' +
+        '<span class="kwb-pop-emoji">' + emoji + '</span>' +
+        '<div class="kwb-pop-msg">' + praise + '</div>' +
+        '<div class="kwb-pop-sub">' + escapeHtml(label) + (awardedNow ? ' · +' + BOARD_POINT + 'P' : '') + '</div>' +
+      '</div>';
+    clearTimeout(popTimer);
+    popTimer = setTimeout(() => { host.innerHTML = ''; }, 1300);
+    burstConfetti();
+  }
+
+  function updateHint() {
+    const hint = document.getElementById('kwb-hint');
+    const txt = document.getElementById('kwb-hint-text');
+    if (selectedChip) {
+      hint.classList.add('active');
+      txt.innerHTML = '<strong>' + escapeHtml(selectedChip.label) + '</strong> 선택됨 — 넣을 <strong>요일 칸</strong>을 클릭하세요!';
+    } else {
+      hint.classList.remove('active');
+      txt.innerHTML = '<strong>과목 칩</strong>을 끌어다 놓거나, <strong>칩 클릭 → 요일 칸 클릭</strong>으로 추가하세요.';
+    }
+    document.querySelectorAll('#kwb-board .kwb-col').forEach(col => col.classList.toggle('drop-ready', Boolean(selectedChip)));
+    document.querySelectorAll('#kwb-board .kwb-empty').forEach(el => { el.innerHTML = selectedChip ? '여기를 클릭해서<br>추가!' : '여기에 할 일을<br>끌어다 놓아요'; });
+  }
+
+  function setSelectedChip(chip) {
+    selectedChip = chip;
+    updateHint();
+    renderChips();
+  }
+
+  function addTaskToDay(kid, dk, label, fromTap) {
+    const clean = String(label || '').trim();
+    if (!clean) return;
+    const tasks = loadDayTasks(kid, dk);
+    tasks.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      label: clean,
+      done: false,
+      sticker: ''
+    });
+    saveDayTasks(kid, dk, tasks);
+    if (fromTap) { selectedChip = null; updateHint(); renderChips(); }
+    showKwbToast(clean + ' 추가!');
+    renderBoard();
+  }
+
+  function renderKidSwitch() {
+    document.querySelectorAll('.kwb-kid-btn').forEach(b => {
+      const on = b.dataset.kid === activeKid;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function renderChips() {
+    const wrap = document.getElementById('kwb-chips');
+    const chips = loadChips(activeKid);
+    document.getElementById('kwb-chip-count').textContent = chips.length + '개';
+    wrap.innerHTML = '';
+    if (!chips.length) {
+      const empty = document.createElement('div');
+      empty.className = 'kwb-chips-empty';
+      empty.textContent = '칩이 없어요. 오른쪽에서 과목을 추가해 보세요.';
+      wrap.appendChild(empty);
+      return;
+    }
+    chips.forEach(chip => {
+      const el = document.createElement('div');
+      el.className = 'kwb-chip' + (selectedChip && selectedChip.id === chip.id ? ' selected' : '');
+      el.setAttribute('draggable', 'true');
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', chip.label + ' 칩 — 끌어다 놓거나 클릭해서 선택');
+      el.title = '끌어다 놓거나, 클릭한 뒤 요일 칸을 클릭하세요';
+      el.dataset.id = chip.id;
+      el.innerHTML = '<span>' + escapeHtml(chip.label) + '</span>';
+
+      const x = document.createElement('button');
+      x.className = 'kwb-chip-x';
+      x.type = 'button';
+      x.setAttribute('aria-label', chip.label + ' 칩 삭제');
+      x.textContent = '×';
+      x.addEventListener('click', (e) => {
+        e.stopPropagation();
+        saveChips(activeKid, loadChips(activeKid).filter(c => c.id !== chip.id));
+        const wasSelected = selectedChip && selectedChip.id === chip.id;
+        if (wasSelected) setSelectedChip(null);
+        else renderChips();
+      });
+      el.appendChild(x);
+
+      const toggle = () => {
+        if (selectedChip && selectedChip.id === chip.id) setSelectedChip(null);
+        else setSelectedChip(chip);
+      };
+      el.addEventListener('click', toggle);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+      el.addEventListener('dragstart', (e) => {
+        draggingLabel = chip.label;
+        el.classList.add('dragging');
+        try {
+          e.dataTransfer.effectAllowed = 'copy';
+          e.dataTransfer.setData('text/plain', chip.label);
+        } catch (err) {}
+      });
+      el.addEventListener('dragend', () => {
+        draggingLabel = null;
+        el.classList.remove('dragging');
+        document.querySelectorAll('#kwb-board .kwb-col').forEach(c => c.classList.remove('drag-over'));
+      });
+
+      wrap.appendChild(el);
+    });
+  }
+
+  function renderBoard() {
+    const kid = activeKid;
+    const monday = getMonday(weekOffset);
+    const todayKey = getTodayKey();
+    const board = document.getElementById('kwb-board');
+    board.innerHTML = '';
+
+    const end = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
+    const range = (monday.getMonth() + 1) + '/' + monday.getDate() + '~' + (end.getMonth() + 1) + '/' + end.getDate();
+    document.getElementById('kwb-week-label').textContent = weekOffset === 0
+      ? '이번 주'
+      : (weekOffset === -1 ? '지난주 ' : weekOffset === 1 ? '다음주 ' : '') + range;
+
+    let totalAll = 0;
+    let doneAll = 0;
+
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+      const dk = dateKey(d);
+      const tasks = loadDayTasks(kid, dk);
+      const doneCount = tasks.filter(t => t.done).length;
+      const pct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
+      totalAll += tasks.length;
+      doneAll += doneCount;
+
+      const col = document.createElement('div');
+      col.className = 'kwb-col' + (dk === todayKey ? ' today' : '') + (selectedChip ? ' drop-ready' : '');
+      col.dataset.day = dk;
+      col.innerHTML =
+        '<div class="kwb-day-head">' +
+          '<span>' + K_DAYS[i] + ' <span class="kwb-day-date">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span></span>' +
+          (dk === todayKey ? '<span class="kwb-today-dot">오늘</span>' : '') +
+        '</div>';
+
+      const body = document.createElement('div');
+      body.className = 'kwb-day-body';
+
+      if (tasks.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'kwb-empty';
+        empty.innerHTML = selectedChip ? '여기를 클릭해서<br>추가!' : '여기에 할 일을<br>끌어다 놓아요';
+        body.appendChild(empty);
+      } else {
+        tasks.forEach(t => {
+          const card = document.createElement('div');
+          card.className = 'kwb-task' + (t.done ? ' done' : '');
+          card.dataset.taskId = t.id;
+          const badge = t.done && t.sticker ? '<span class="kwb-task-sticker">' + t.sticker + '</span>' : '';
+          card.innerHTML =
+            '<span class="kwb-task-check">' + (t.done ? '✓' : '') + '</span>' +
+            '<span class="kwb-task-label">' + escapeHtml(t.label) + '</span>' +
+            badge;
+
+          const del = document.createElement('button');
+          del.className = 'kwb-task-del';
+          del.type = 'button';
+          del.setAttribute('aria-label', t.label + ' 빼기');
+          del.textContent = '×';
+          del.addEventListener('click', (e) => {
+            e.stopPropagation();
+            saveDayTasks(kid, dk, loadDayTasks(kid, dk).filter(x => x.id !== t.id));
+            renderBoard();
+          });
+          card.appendChild(del);
+
+          card.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (selectedChip) { addTaskToDay(kid, dk, selectedChip.label, true); return; }
+            let popped = null;
+            const next = loadDayTasks(kid, dk).map(x => {
+              if (x.id !== t.id) return x;
+              const willDone = !x.done;
+              if (!willDone) return Object.assign({}, x, { done: false, sticker: '' });
+              const sticker = x.sticker || K_STICKERS[Math.floor(Math.random() * K_STICKERS.length)];
+              popped = sticker;
+              return Object.assign({}, x, { done: true, sticker });
+            });
+            saveDayTasks(kid, dk, next);
+            if (popped) {
+              const ledger = loadAwarded(kid, dk);
+              let awardedNow = false;
+              if (ledger.indexOf(t.label) === -1) {
+                ledger.push(t.label);
+                saveAwarded(kid, dk, ledger);
+                addReward(BOARD_POINT);
+                awardedNow = true;
+              }
+              showStickerPop(popped, t.label, awardedNow);
+            }
+            renderBoard();
+          });
+
+          body.appendChild(card);
+        });
+      }
+
+      const foot = document.createElement('div');
+      foot.className = 'kwb-day-foot';
+      foot.innerHTML =
+        '<div class="kwb-day-track"><div class="kwb-day-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="kwb-day-meta"><span>' + (tasks.length ? doneCount + '/' + tasks.length : '할 일 없음') + '</span><span class="kwb-day-pct">' + pct + '%</span></div>';
+
+      col.appendChild(body);
+      col.appendChild(foot);
+
+      col.addEventListener('click', () => {
+        if (selectedChip) addTaskToDay(kid, dk, selectedChip.label, true);
+      });
+      col.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        try { e.dataTransfer.dropEffect = 'copy'; } catch (err) {}
+        col.classList.add('drag-over');
+      });
+      col.addEventListener('dragleave', (e) => {
+        if (!e.relatedTarget || !col.contains(e.relatedTarget)) col.classList.remove('drag-over');
+      });
+      col.addEventListener('drop', (e) => {
+        e.preventDefault();
+        col.classList.remove('drag-over');
+        let label = draggingLabel;
+        try { label = e.dataTransfer.getData('text/plain') || label; } catch (err) {}
+        draggingLabel = null;
+        if (label) addTaskToDay(kid, dk, label, false);
+      });
+
+      board.appendChild(col);
+    }
+
+    const totalPct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+    document.getElementById('kwb-total-fill').style.width = totalPct + '%';
+    document.getElementById('kwb-total-stat').textContent = doneAll + ' / ' + totalAll + ' · ' + totalPct + '%';
+  }
+
+  function renderNote() {
+    const now = new Date();
+    const dk = dateKey(now);
+    document.getElementById('kwb-note-title').textContent = '📝 오늘의 한 줄 (' + (now.getMonth() + 1) + '/' + now.getDate() + ')';
+    document.getElementById('kwb-note-input').value = loadNote(activeKid, dk);
+    document.getElementById('kwb-note-saved').textContent = '자동 저장';
+  }
+
+  function setKid(kid) {
+    if (!KIDS[kid] || kid === activeKid) { renderKidSwitch(); return; }
+    activeKid = kid;
+    localStorage.setItem('kwb:activeKid', kid);
+    selectedChip = null;
+    renderKidSwitch();
+    updateHint();
+    renderChips();
+    renderBoard();
+    renderNote();
+  }
+
+  // 이벤트 연결
+  document.querySelectorAll('.kwb-kid-btn').forEach(btn => {
+    btn.addEventListener('click', () => setKid(btn.dataset.kid));
+  });
+  document.querySelectorAll('.main-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.main === 'jihan' && activeKid !== 'jh') setKid('jh');
+      if (btn.dataset.main === 'donghan' && activeKid !== 'dh') setKid('dh');
+      if (btn.dataset.main === 'kwb') {
+        renderKidSwitch();
+        renderChips();
+        renderBoard();
+        renderNote();
+      } else if (selectedChip) {
+        setSelectedChip(null);
+      }
+    });
+  });
+
+  document.getElementById('kwb-prev').addEventListener('click', () => {
+    weekOffset -= 1;
+    sessionStorage.setItem('kwb:weekOffset', String(weekOffset));
+    renderBoard();
+  });
+  document.getElementById('kwb-next').addEventListener('click', () => {
+    weekOffset += 1;
+    sessionStorage.setItem('kwb:weekOffset', String(weekOffset));
+    renderBoard();
+  });
+  document.getElementById('kwb-hint-cancel').addEventListener('click', () => setSelectedChip(null));
+
+  document.getElementById('kwb-add-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('kwb-new-chip');
+    const val = input.value.trim();
+    if (!val) return;
+    const chips = loadChips(activeKid);
+    if (chips.some(c => c.label === val)) {
+      showKwbToast('이미 있는 칩이에요!');
+      return;
+    }
+    const chip = { id: 'c' + Date.now().toString(36), label: val };
+    chips.push(chip);
+    saveChips(activeKid, chips);
+    input.value = '';
+    setSelectedChip(chip);
+    showKwbToast(val + ' 칩 추가!');
+  });
+
+  const noteInput = document.getElementById('kwb-note-input');
+  const noteSaved = document.getElementById('kwb-note-saved');
+  noteInput.addEventListener('input', () => {
+    saveNote(activeKid, getTodayKey(), noteInput.value);
+    noteSaved.textContent = '저장됨 ✓';
+    clearTimeout(savedTimer);
+    savedTimer = setTimeout(() => { noteSaved.textContent = '자동 저장'; }, 1000);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && selectedChip) setSelectedChip(null);
+  });
+
+  renderKidSwitch();
+  renderChips();
+  renderBoard();
+  renderNote();
+})();
 </script>
 </body>
 </html>
