@@ -128,7 +128,9 @@
   }
   .main-tab-link:hover { filter: brightness(1.06); }
   .main-tab-link:active { transform: scale(0.98); }
-  @media (max-width: 760px) { .main-tabs { grid-template-columns: repeat(2, 1fr); } }
+  .main-links { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .main-links .main-tab-link { grid-column: auto; }
+  @media (max-width: 760px) { .main-tabs { grid-template-columns: repeat(2, 1fr); } .main-links { grid-template-columns: 1fr; } }
   .sub-tabs {
     display: flex;
     gap: 8px;
@@ -539,7 +541,10 @@
     <button class="main-tab" data-main="ebs">EBS 진도 &amp; 링크</button>
     <button class="main-tab" data-main="board">공통 30분 체크판</button>
     <button class="main-tab" data-main="kwb">주간 혼공 보드</button>
-    <a class="main-tab main-tab-link" href="history.html">🕵️ 한국사 탐정단 · 초등 한국사 9사건 →</a>
+    <div class="main-links">
+      <a class="main-tab main-tab-link" href="history.html">🕵️ 한국사 탐정단 · 초등 한국사 9사건 →</a>
+      <a class="main-tab main-tab-link" href="japanese.html">🇯🇵 일본어 첫걸음 · 히라가나 46자 →</a>
+    </div>
   </nav>
 
   <!-- ==================== 둘째 ==================== -->
