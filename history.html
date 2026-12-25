@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="한국사 탐정단">
+<meta name="description" content="초등 한국사 탐정단 — 구석기·신석기·청동기·고조선 9개 사건을 풀며 유물 카드를 모으는 무료 학습 놀이">
+<title>🕵️ 한국사 탐정단 · 초등 한국사 9사건</title>
+<style>
+/* ── tokens ───────────────────────────────────────────── */
+:root{
+  --cream:#F7F1E3; --cream2:#EFE5D0; --paper:#FFFDF7; --paper2:#FBF6EA;
+  --ink:#243027; --ink2:#4B5B4F; --mute:#7E8A80; --line:#E2D7C0;
+  --forest:#1F4D3A; --forest2:#2E6B52; --forest-soft:#E2EFE5; --forest-line:#C4DAC9;
+  --gold:#B9832A; --gold-soft:#FBF0D8; --gold-line:#EBD6A8;
+  --red:#BF3B2E; --red-soft:#F9E5E1; --red-line:#EBC1BA;
+  --r:22px;
+  --serif:"Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Apple SD Gothic Neo",serif;
+  --sh:0 16px 34px -24px rgba(36,48,39,.6), 0 2px 6px -2px rgba(36,48,39,.08);
+  --sh-sm:0 6px 16px -10px rgba(36,48,39,.42);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+  background:var(--cream); color:var(--ink); overflow-x:hidden;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  background-image:radial-gradient(rgba(36,48,39,.05) 1px, transparent 1px);
+  background-size:16px 16px; background-position:0 0;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.app{max-width:560px;margin:0 auto;position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+@media (min-width:960px){ .app{max-width:760px} .bnav{max-width:760px} }
+@media (min-width:1200px){ .app{max-width:860px} .bnav{max-width:860px} }
+
+/* ── header ───────────────────────────────────────────── */
+.hdr{
+  position:sticky;top:0;z-index:40;padding:calc(env(safe-area-inset-top) + 9px) 16px 9px;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(247,241,227,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(36,48,39,.08);
+}
+.brand{font-size:11.5px;font-weight:800;letter-spacing:.01em;color:var(--forest);background:var(--forest-soft);padding:6px 10px;border-radius:999px;white-space:nowrap;text-decoration:none;border:1px solid var(--forest-line)}
+.hdr-t{font-size:14px;font-weight:800;letter-spacing:-.02em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-t em{font-family:var(--serif);font-style:normal;color:var(--gold)}
+.ico{width:36px;height:36px;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:var(--sh-sm);font-size:16px;line-height:1}
+.ico:active{transform:scale(.94)}
+.ico.off{opacity:.55}
+
+/* ── layout ───────────────────────────────────────────── */
+main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
+.tab{display:none;animation:fade .26s ease both}
+.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.title{font-size:24px;font-weight:800;letter-spacing:-.045em;line-height:1.22;margin-top:5px}
+.title em{font-family:var(--serif);font-style:normal;color:var(--forest)}
+.title small{display:block;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:-.01em;margin-top:6px;word-break:keep-all}
+.progline{display:flex;align-items:center;gap:10px;margin-top:12px}
+.prog{flex:1;height:8px;border-radius:99px;background:#E7DFCC;overflow:hidden}
+.prog i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--forest),#3C7A5E);transition:width .5s cubic-bezier(.3,1,.4,1)}
+.prog-txt{font-size:11.5px;font-weight:800;color:var(--ink2);letter-spacing:-.01em;white-space:nowrap}
+.prog-txt b{color:var(--forest);font-size:13px}
+.tip{margin-top:12px;font-size:11.5px;font-weight:700;color:var(--mute);line-height:1.55;word-break:keep-all;background:var(--paper2);border:1px dashed var(--line);border-radius:12px;padding:9px 11px}
+
+/* ── stats + EBS ──────────────────────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:10px 8px;text-align:center;box-shadow:var(--sh-sm)}
+.stat b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--forest)}
+.stat span{display:block;font-size:10.5px;font-weight:700;color:var(--mute);margin-top:2px}
+.ebs{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:16px;background:linear-gradient(120deg,#EEF4EC,#E8F0F5);border:1px solid #D6E2D5;text-decoration:none;box-shadow:var(--sh-sm)}
+.ebs-ic{width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:17px;flex:none}
+.ebs-txt{flex:1;min-width:0}
+.ebs-txt b{display:block;font-size:12.5px;font-weight:800;color:var(--forest);letter-spacing:-.02em}
+.ebs-txt span{display:block;font-size:10.5px;font-weight:600;color:#5F7A68;margin-top:1px}
+.ebs-go{flex:none;font-size:11px;font-weight:800;color:#fff;background:var(--forest);padding:6px 10px;border-radius:9px;white-space:nowrap}
+
+/* ── stage seg ────────────────────────────────────────── */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#E9E1CE;padding:4px;border-radius:16px;margin-top:14px}
+.seg-i{border-radius:12px;padding:7px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;transition:background .2s,color .2s;min-width:0}
+.seg-i .seg-top{font-size:9.5px;font-weight:700;color:#7C7765;letter-spacing:-.01em;white-space:nowrap}
+.seg-i b{font-size:12.5px;font-weight:800;color:#4E5548;letter-spacing:-.02em;white-space:nowrap}
+.seg-i .seg-sub{font-size:9.5px;font-weight:800;color:#8A8470;white-space:nowrap}
+.seg-i.on{background:var(--forest);box-shadow:0 6px 14px -8px rgba(31,77,58,.8)}
+.seg-i.on .seg-top{color:rgba(255,255,255,.72)}
+.seg-i.on b{color:#fff}
+.seg-i.on .seg-sub{color:rgba(255,255,255,.78)}
+.seg-i.locked{opacity:.8}
+.stage-desc{font-size:12px;font-weight:700;color:var(--ink2);margin-top:12px;letter-spacing:-.01em;word-break:keep-all}
+.stage-note{font-size:12px;font-weight:800;color:var(--gold);margin-top:10px;word-break:keep-all}
+.stage-note:empty{display:none}
+
+/* ── case list ────────────────────────────────────────── */
+.caselist{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.casecard{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:12px 13px;box-shadow:var(--sh-sm);transition:transform .12s,border-color .15s,box-shadow .15s}
+.casecard:not(:disabled):hover{border-color:var(--forest-line);transform:translateY(-1px)}
+.casecard.solved{border-color:var(--forest-line);background:linear-gradient(120deg,#FCFDF8,#F0F6EE)}
+.casecard:disabled{opacity:.62;cursor:not-allowed;border-style:dashed;box-shadow:none}
+.cc-num{width:40px;height:40px;border-radius:13px;background:var(--forest-soft);color:var(--forest);display:grid;place-items:center;font-size:16px;font-weight:800;flex:none;font-family:var(--serif)}
+.casecard.solved .cc-num{background:var(--forest);color:#fff}
+.casecard:disabled .cc-num{background:#EAE3D2;color:#9B9785}
+.cc-body{flex:1;min-width:0}
+.cc-t{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.28;word-break:keep-all}
+.cc-s{font-size:11px;font-weight:700;color:var(--mute);margin-top:2px}
+.cc-pill{flex:none;font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-line);white-space:nowrap}
+.casecard.solved .cc-pill{background:var(--forest-soft);color:var(--forest);border-color:var(--forest-line)}
+.casecard:disabled .cc-pill{background:#EFE9DA;color:#9B9785;border-color:#E0D8C2}
+
+/* ── case view ────────────────────────────────────────── */
+.case-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.back-btn{font-size:12px;font-weight:800;color:var(--forest);background:var(--forest-soft);border:1px solid var(--forest-line);padding:7px 11px;border-radius:999px}
+.back-btn:active{transform:scale(.96)}
+.case-chip{font-size:11px;font-weight:800;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.sheet{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:24px;padding:16px 15px 18px;box-shadow:var(--sh);background-image:linear-gradient(rgba(36,48,39,.035) 1px,transparent 1px);background-size:100% 30px}
+.sheet-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sheet.is-solved .sheet-head{padding-right:62px}
+.sheet-no{font-family:var(--serif);font-size:12px;font-weight:800;color:var(--forest);background:var(--forest-soft);padding:3px 9px;border-radius:8px;border:1px solid var(--forest-line);white-space:nowrap}
+.sheet-title{font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.25;word-break:keep-all}
+.sheet .solved-stamp{position:absolute;top:10px;right:12px;width:60px;height:60px;border-radius:50%;border:3px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:10.5px;font-weight:900;text-align:center;line-height:1.12;transform:rotate(12deg);opacity:.82;background:rgba(255,253,247,.7)}
+.q{font-size:15px;font-weight:800;line-height:1.55;letter-spacing:-.02em;margin-top:12px;word-break:keep-all}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fig{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--paper2);border:2px solid var(--line);border-radius:18px;padding:10px 7px 9px;transition:transform .12s,border-color .15s,box-shadow .15s;width:100%}
+.fig:not(:disabled):hover{border-color:var(--forest-line);box-shadow:var(--sh-sm);transform:translateY(-1px)}
+.fig svg{width:100%;height:auto;display:block;max-height:190px}
+.fig-tag{font-size:12px;font-weight:800;color:var(--ink2);background:#EFE7D4;padding:3px 10px;border-radius:999px}
+.fig:disabled{cursor:default}
+.fig .mark{position:absolute;top:-8px;right:-6px;width:26px;height:26px;border-radius:50%;display:none;place-items:center;font-size:15px;font-weight:900;color:#fff;background:var(--red);box-shadow:var(--sh-sm)}
+.fig.wrong{border-color:var(--red);background:var(--red-soft);animation:shake .32s}
+.fig.wrong .mark{display:grid}
+.fig.right{border-color:var(--forest);background:var(--forest-soft);box-shadow:0 0 0 3px rgba(31,77,58,.12)}
+.fig.right .mark{display:grid;background:var(--forest)}
+.evidence.single{background:var(--paper2);border:1.5px solid var(--line);border-radius:18px;padding:8px 10px 6px;margin-top:12px}
+.evidence.single svg{width:100%;height:auto;display:block;max-height:230px;margin:0 auto}
+.ev-cap{display:block;text-align:center;font-size:10.5px;font-weight:700;color:var(--mute);margin-top:2px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;width:100%;background:var(--paper);border:2px solid var(--line);border-radius:15px;padding:11px 12px;font-size:14px;font-weight:700;line-height:1.4;letter-spacing:-.02em;word-break:keep-all;transition:.14s}
+.opt .k{width:26px;height:26px;border-radius:50%;background:#EEE7D5;color:var(--ink2);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.opt:not(:disabled):hover{border-color:var(--forest-line);transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.opt.wrong{border-color:var(--red);background:var(--red-soft);animation:shake .32s}
+.opt.wrong .k{background:var(--red);color:#fff}
+.opt.right{border-color:var(--forest);background:var(--forest-soft)}
+.opt.right .k{background:var(--forest);color:#fff}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hint-row{display:flex;justify-content:flex-end;margin-top:10px}
+.hint-btn{font-size:12px;font-weight:800;color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:7px 12px}
+.hint-btn:active{transform:scale(.96)}
+.hint-box{margin-top:8px;background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:14px;padding:10px 12px;font-size:13px;font-weight:700;color:#6B4E16;line-height:1.55;word-break:keep-all;animation:fade .25s ease both}
+.feedback{margin-top:12px}
+.fb{border-radius:16px;padding:12px 13px;font-size:13.5px;font-weight:700;line-height:1.55;word-break:keep-all;animation:fade .25s ease both}
+.fb.wrong{background:var(--red-soft);border:1px solid var(--red-line);color:#7E2C22}
+.fb.good{background:var(--forest-soft);border:1px solid var(--forest-line);color:#1F3D2E}
+.fb .fb-t{display:block;font-size:14px;font-weight:800;margin-bottom:3px}
+.relic-mini{display:flex;align-items:center;gap:10px;margin-top:10px;background:var(--paper);border:1.5px dashed var(--forest-line);border-radius:14px;padding:9px 10px}
+.relic-mini .ric{width:44px;height:44px;flex:none;border-radius:12px;background:var(--paper2);border:1px solid var(--line);display:grid;place-items:center;padding:5px}
+.relic-mini .ric svg{width:100%;height:100%}
+.relic-mini b{font-size:13px;display:block;color:var(--forest)}
+.relic-mini span.rl{font-size:11px;font-weight:700;color:var(--ink2);display:block;line-height:1.35;word-break:keep-all}
+.next-row{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.btn-primary{background:var(--forest);color:#fff;font-size:14px;font-weight:800;padding:12px 18px;border-radius:14px;box-shadow:0 8px 18px -10px rgba(31,77,58,.9);transition:transform .12s;letter-spacing:-.01em}
+.btn-primary:active{transform:scale(.97)}
+.btn-ghost{background:var(--paper);border:1.5px solid var(--line);color:var(--ink2);font-size:13px;font-weight:800;padding:12px 16px;border-radius:14px}
+
+/* ── stamp + confetti ─────────────────────────────────── */
+.stamp-pop{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;pointer-events:none}
+.stamp{width:172px;height:172px;border-radius:50%;border:6px solid var(--red);display:grid;place-items:center;text-align:center;color:var(--red);background:rgba(255,253,247,.95);box-shadow:0 18px 50px rgba(0,0,0,.22), inset 0 0 0 4px rgba(191,59,46,.14);transform:rotate(-12deg);animation:stampIn 1.95s cubic-bezier(.2,1.4,.3,1) forwards}
+.stamp .st-chk{font-size:20px;line-height:1;font-weight:900}
+.stamp .st-t{font-size:22px;font-weight:900;letter-spacing:-.03em;line-height:1.15}
+.stamp .st-p{font-size:15px;font-weight:900;margin-top:3px;background:var(--red);color:#fff;padding:2px 10px;border-radius:999px;display:inline-block}
+@keyframes stampIn{
+  0%{opacity:0;transform:scale(2.6) rotate(-30deg)}
+  14%{opacity:1;transform:scale(.92) rotate(-12deg)}
+  24%{transform:scale(1.07) rotate(-12deg)}
+  34%{transform:scale(1) rotate(-12deg)}
+  82%{opacity:1;transform:scale(1) rotate(-12deg)}
+  100%{opacity:0;transform:scale(.94) rotate(-12deg) translateY(-10px)}
+}
+.cfp{position:fixed;inset:0;pointer-events:none;z-index:1150;overflow:hidden}
+.cf{position:absolute;top:-14px;border-radius:2px;animation:cf-fall 1.5s ease-out forwards}
+@keyframes cf-fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(106vh) rotate(560deg);opacity:0}}
+
+/* ── book (relic cards) ───────────────────────────────── */
+.relic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+@media (max-width:370px){ .relic-grid{grid-template-columns:repeat(2,1fr)} }
+.relic{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:8px 8px 10px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--sh-sm);min-width:0}
+.relic .ric{aspect-ratio:1/1;max-height:170px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);display:grid;place-items:center;padding:8px}
+.relic .ric svg{width:100%;height:100%}
+.relic .re{font-size:9px;font-weight:800;color:var(--gold);letter-spacing:.02em;margin-top:3px}
+.relic .rn{font-size:12px;font-weight:800;letter-spacing:-.02em;line-height:1.25;word-break:keep-all}
+.relic .rl{font-size:10px;font-weight:700;color:var(--mute);line-height:1.4;word-break:keep-all}
+.relic.locked{border-style:dashed;background:transparent;box-shadow:none;opacity:.72}
+.relic.locked .ric{background:transparent;color:#B9B09B;font-size:22px;font-weight:800}
+.relic.locked .rn{color:#9B9785}
+.relic.locked .rl{color:#ABA693}
+
+/* ── certificate ──────────────────────────────────────── */
+.cert-lock{background:var(--paper);border:1.5px dashed var(--line);border-radius:22px;padding:22px 16px;text-align:center;margin-top:14px}
+.cert-lock .em{font-size:44px;line-height:1.1}
+.cert-lock h3{font-size:16px;font-weight:800;margin-top:8px;letter-spacing:-.02em}
+.cert-lock p{font-size:12.5px;font-weight:600;color:var(--mute);margin-top:6px;line-height:1.55;word-break:keep-all}
+.cert-lock b{color:var(--forest)}
+.cert{position:relative;margin-top:14px;background:#FFFCF2;border:2px solid #D9C79B;border-radius:8px;padding:24px 18px 22px;box-shadow:var(--sh);text-align:center;background-image:radial-gradient(rgba(185,131,42,.07) 1px,transparent 1px);background-size:10px 10px}
+.cert::before{content:"";position:absolute;inset:8px;border:1.5px solid #D9C79B;border-radius:4px;pointer-events:none}
+.cert .ce{font-size:9.5px;font-weight:800;letter-spacing:.22em;color:var(--gold)}
+.cert h2{font-family:var(--serif);font-size:25px;letter-spacing:-.02em;margin-top:6px;color:#3A2C12}
+.cert .line{width:46px;height:3px;background:var(--gold);border-radius:99px;margin:10px auto}
+.cert .who{font-size:14px;font-weight:800;margin-top:8px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;color:#5A4A26}
+.cert .who input{font:inherit;font-weight:800;color:var(--forest);border:0;border-bottom:2px dashed var(--gold);background:transparent;text-align:center;width:8.5em;padding:1px 4px;outline:none}
+.cert .who input:focus{border-bottom-style:solid;background:rgba(185,131,42,.08);border-radius:6px 6px 0 0}
+.cert .body{font-size:13px;font-weight:700;line-height:1.75;color:#4B3D22;margin-top:12px;word-break:keep-all;padding:0 12px 26px}
+.cert .body b{color:var(--forest)}
+.cert .date{font-size:12px;font-weight:700;color:#6B5A32;margin-top:14px}
+.cert .sign{font-family:var(--serif);font-size:14px;font-weight:800;color:#3A2C12;margin-top:4px}
+.cert .seal{position:absolute;right:16px;bottom:18px;width:60px;height:60px;border-radius:50%;border:3px solid var(--red);color:var(--red);display:grid;place-items:center;font-family:var(--serif);font-size:13px;font-weight:800;transform:rotate(-10deg);opacity:.85;background:rgba(255,252,242,.6)}
+.cert-actions{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+
+/* ── bottom nav ───────────────────────────────────────── */
+.bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;z-index:45;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(255,253,247,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px rgba(36,48,39,.55)}
+.nv{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:14px;color:#8C8B7C}
+.nv svg{width:21px;height:21px;display:block}
+.nv b{font-size:11px;letter-spacing:-.02em;font-weight:800}
+.nv.on{color:var(--forest);background:var(--forest-soft)}
+.nv:active{transform:scale(.96)}
+
+@media print{
+  body{background:#fff!important}
+  .hdr,.bnav,.cert-actions,.tip,.stamp-pop,.cfp{display:none!important}
+  .app{max-width:none}
+  .tab{display:none!important}
+  #tab-cert{display:block!important}
+  #tab-cert .eyebrow,#tab-cert .title,.cert-lock{display:none!important}
+  .cert{box-shadow:none;border-color:#999;margin-top:0}
+  main{padding:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hdr">
+    <a class="brand" href="index.html" style="text-decoration:none;">← 공부방</a>
+    <span class="hdr-t">🕵️ 한국사 <em>탐정단</em></span>
+    <button class="ico" id="soundBtn" type="button" aria-label="효과음 끄기" title="효과음 켜기/끄기">🔊</button>
+  </header>
+
+  <main>
+    <!-- ══════════ 수사 (사건 풀기) ══════════ -->
+    <section class="tab on" id="tab-case">
+      <div id="viewHome">
+        <div class="eyebrow">CASE FILE · 초등 한국사 9사건</div>
+        <h1 class="title">🕵️ <em>한국사 탐정단</em><small>석기 탐정 → 토기 탐정 → 청동 탐정! 9개 사건을 해결하고 유물 카드를 모아 봐요.</small></h1>
+        <div class="progline">
+          <div class="prog"><i id="progFill"></i></div>
+          <span class="prog-txt"><b id="progNum">0</b> / 9 사건</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="statSolved">0/9</b><span>해결한 사건</span></div>
+          <div class="stat"><b id="statRelics">0/9</b><span>모은 유물</span></div>
+          <div class="stat"><b id="statPts">0P</b><span>모은 포인트</span></div>
+        </div>
+
+        <a class="ebs" href="https://primary.ebs.co.kr/course/view?courseId=100007163&amp;left=series" target="_blank" rel="noopener">
+          <span class="ebs-ic">🎬</span>
+          <span class="ebs-txt"><b>EBS 초등 한국사 무료 강좌</b><span>매일 쉬운 스토리 한국사① · 이상윤 선생님 · 30강 (무료)</span></span>
+          <span class="ebs-go">보러 가기 ▶</span>
+        </a>
+
+        <div class="seg" id="stageSeg"></div>
+        <p class="stage-desc" id="stageDesc"></p>
+        <div class="caselist" id="caseList"></div>
+        <p class="stage-note" id="stageNote"></p>
+        <p class="tip">💡 힌트는 몇 번이든 볼 수 있어요. 틀려도 괜찮아요 — 다시 보는 탐정이 진짜 탐정이에요!</p>
+      </div>
+
+      <div id="viewCase" hidden>
+        <div class="case-top">
+          <button class="back-btn" id="backToList" type="button">← 사건 목록</button>
+          <span class="case-chip" id="caseStageChip"></span>
+        </div>
+        <article class="sheet" id="sheet">
+          <div class="solved-stamp" id="solvedStamp" hidden><span>수사<br>완료</span></div>
+          <div class="sheet-head">
+            <span class="sheet-no" id="caseNo">사건 1 / 9</span>
+            <h2 class="sheet-title" id="caseTitle"></h2>
+          </div>
+          <p class="q" id="caseQuestion"></p>
+          <div id="caseEvidence"></div>
+          <div class="hint-row" id="hintRow"><button class="hint-btn" id="hintBtn" type="button">💡 힌트 보기</button></div>
+          <div class="hint-box" id="hintBox" hidden></div>
+          <div class="opts" id="caseOptions"></div>
+          <div class="feedback" id="caseFeedback"></div>
+          <div class="next-row"><button class="btn-primary" id="nextCaseBtn" type="button" hidden>다음 사건 →</button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ 탐정 수첩 (유물 도감) ══════════ -->
+    <section class="tab" id="tab-book">
+      <div class="eyebrow">DETECTIVE NOTEBOOK · 9 RELICS</div>
+      <h1 class="title">📔 탐정 <em>수첩</em><small>사건을 해결할 때마다 유물 카드가 한 장씩 열려요.</small></h1>
+      <div class="progline">
+        <div class="prog"><i id="bookFill"></i></div>
+        <span class="prog-txt"><b id="bookNum">0</b> / 9 수집</span>
+      </div>
+      <div class="relic-grid" id="relicGrid"></div>
+      <p class="tip">잠긴 카드는 사건을 풀면 저절로 열려요. 카드마다 유물 그림과 핵심 설명이 한 줄씩 들어 있어요.</p>
+    </section>
+
+    <!-- ══════════ 수석 탐정 임명장 ══════════ -->
+    <section class="tab" id="tab-cert">
+      <div class="eyebrow">CERTIFICATE · 수석 한국사 탐정</div>
+      <h1 class="title">🎖️ 수석 <em>탐정 임명장</em><small>9개 사건을 모두 해결하면 임명장이 열려요.</small></h1>
+
+      <div class="cert-lock" id="certLock">
+        <div class="em">🔒🎖️</div>
+        <h3>아직 임명장이 잠겨 있어요</h3>
+        <p>사건을 하나씩 풀어 보세요. 9개를 모두 해결하면 여기에 <b>수석 한국사 탐정 임명장</b>이 나타나요!</p>
+        <div class="progline">
+          <div class="prog"><i id="certFill"></i></div>
+          <span class="prog-txt"><b id="certCnt">0 / 9</b></span>
+        </div>
+      </div>
+
+      <div id="certWrap" hidden>
+        <div class="cert" id="cert">
+          <div class="ce">KOREAN HISTORY DETECTIVE CLUB</div>
+          <h2>수석 한국사 탐정 임명장</h2>
+          <div class="line"></div>
+          <div class="who"><span>이름</span><input id="detName" type="text" maxlength="12" value="탐정 대원" aria-label="탐정 이름" spellcheck="false" autocomplete="off"><span>대원</span></div>
+          <p class="body">위 대원은 <b>한국사 탐정단</b>의 9개 사건을 모두 해결하고, 뛰어난 수사 실력과 끈기를 보여 주었으므로 이에 <b>수석 한국사 탐정</b>으로 임명합니다.</p>
+          <div class="date" id="certDate"></div>
+          <div class="sign">한국사 탐정단 단장</div>
+          <div class="seal">임명</div>
+        </div>
+        <div class="cert-actions">
+          <button class="btn-primary" id="printBtn" type="button">🖨️ 인쇄 · PDF 저장</button>
+        </div>
+        <p class="tip">이름 칸을 눌러 원하는 이름으로 바꿔 보세요. (기본값: 탐정 대원)</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bnav" id="bnav" aria-label="탐정단 메뉴">
+    <button class="nv on" data-tab="case" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <b>수사</b>
+    </button>
+    <button class="nv" data-tab="book" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"/></svg>
+      <b>탐정 수첩</b>
+    </button>
+    <button class="nv" data-tab="cert" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-2 7 5.5-3 5.5 3-2-7"/><path d="m10 9 1.5 1.5L14 7.8"/></svg>
+      <b>임명장</b>
+    </button>
+  </nav>
+</div>
+
+<div class="stamp-pop" id="stampPop" hidden></div>
+<div class="cfp" id="cfp"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ══════════════ 그림 (전부 직접 그린 인라인 SVG) ══════════════ */
+  const ART = {
+    handaxe: '<svg viewBox="0 0 200 170" role="img" aria-label="주먹도끼 그림"><defs><linearGradient id="gHx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8C8A8"/><stop offset="1" stop-color="#9A8563"/></linearGradient></defs><ellipse cx="100" cy="152" rx="58" ry="9" fill="#243027" opacity=".10"/><path d="M104 14 C 124 34 154 60 160 92 C 166 124 136 150 100 150 C 64 150 36 122 42 90 C 48 58 82 34 104 14 Z" fill="url(#gHx)" stroke="#5E5140" stroke-width="4" stroke-linejoin="round"/><path d="M100 30 L 120 60 L 100 72 L 86 48 Z" fill="#EFE3C8" opacity=".75"/><path d="M58 104 L 92 82 L 100 110 L 72 128 Z" fill="#EFE3C8" opacity=".55"/><path d="M142 100 L 116 82 L 108 112 L 134 126 Z" fill="#B49E78" opacity=".7"/><path d="M88 132 L 102 110 L 120 130 L 102 146 Z" fill="#F4EAD2" opacity=".55"/><path d="M48 76 l-9 3 M44 94 l-9 2 M46 112 l-8 4 M62 130 l-6 6 M134 140 l4 7 M152 126 l7 5 M160 108 l8 3 M162 88 l8 0" stroke="#5E5140" stroke-width="2.6" stroke-linecap="round" opacity=".5"/></svg>',
+    riverstone: '<svg viewBox="0 0 200 170" role="img" aria-label="매끈하게 둥근 강돌 그림"><defs><radialGradient id="gGd" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#DCE2E6"/><stop offset=".6" stop-color="#A8B3BB"/><stop offset="1" stop-color="#76828C"/></radialGradient></defs><ellipse cx="100" cy="146" rx="62" ry="9" fill="#243027" opacity=".10"/><path d="M30 108 C 30 72 60 44 100 44 C 142 44 172 70 172 106 C 172 132 142 146 100 146 C 58 146 30 134 30 108 Z" fill="url(#gGd)" stroke="#5F6A73" stroke-width="4"/><path d="M64 64 C 76 54 90 50 104 50" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".55"/><ellipse cx="74" cy="94" rx="16" ry="9" fill="#FFFFFF" opacity=".22" transform="rotate(-20 74 94)"/></svg>',
+    chop: '<svg viewBox="0 0 240 170" role="img" aria-label="돌을 깨서 뗀석기를 만드는 그림"><ellipse cx="120" cy="156" rx="104" ry="10" fill="#243027" opacity=".08"/><path d="M52 146 L 40 112 L 58 82 L 96 74 L 122 96 L 118 132 L 86 150 Z" fill="#B7A789" stroke="#5E5140" stroke-width="4" stroke-linejoin="round"/><path d="M58 84 L 92 80 L 108 98 L 82 112 Z" fill="#EFE3C8" opacity=".55"/><g stroke="#C08A2E" stroke-width="4" stroke-linecap="round"><path d="M118 78 l16 -12"/><path d="M124 92 l20 0"/><path d="M116 66 l6 -16"/></g><g transform="rotate(-32 168 46)"><ellipse cx="168" cy="46" rx="34" ry="24" fill="#9AA7B1" stroke="#5F6A73" stroke-width="4"/><path d="M148 36 C 158 28 172 26 184 30" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".5"/></g><path d="M196 74 C 188 88 172 100 150 108" fill="none" stroke="#7C877C" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M182 132 l16 -6 l4 12 z" fill="#D8C8A8" stroke="#5E5140" stroke-width="3" stroke-linejoin="round"/><path d="M158 130 l14 -4 M152 140 l16 -2" stroke="#7C877C" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>',
+    cave: '<svg viewBox="0 0 240 170" role="img" aria-label="동굴과 막집에서 사는 구석기 사람들의 그림"><circle cx="206" cy="34" r="15" fill="#F0C56A"/><path d="M0 150 Q 60 128 120 142 Q 180 152 240 136 L240 170 L0 170 Z" fill="#A9BE97"/><path d="M128 150 C 126 84 156 40 196 46 C 228 52 240 104 236 150 Z" fill="#BCB49C" stroke="#6B6455" stroke-width="4" stroke-linejoin="round"/><path d="M170 150 C 168 114 182 94 200 98 C 218 102 222 128 220 150 Z" fill="#3E3A35"/><path d="M182 116 q8 -8 16 -2" stroke="#6B6455" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M26 148 L 64 74 L 102 148 Z" fill="#D8B36C" stroke="#8A6A34" stroke-width="4" stroke-linejoin="round"/><path d="M64 74 L 62 150" stroke="#8A6A34" stroke-width="3"/><path d="M44 112 L 84 112 M34 130 L 94 130" stroke="#B08C4C" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M52 148 V 130 Q 64 120 76 130 V 148 Z" fill="#4A3A2A"/><g transform="translate(118 128)"><path d="M-16 20 L16 12 M-16 12 L16 20" stroke="#7A5636" stroke-width="5" stroke-linecap="round"/><path d="M0 -14 C 8 -4 12 4 6 12 C 2 16 -6 16 -10 10 C -14 4 -8 -2 0 -14 Z" fill="#F08A3C"/><path d="M0 0 C 4 6 4 10 0 13 C -4 10 -4 6 0 0 Z" fill="#F7D35C"/></g></svg>',
+    potA: '<svg viewBox="0 0 200 170" role="img" aria-label="밑이 뾰족하고 빗살 무늬가 새겨진 토기 그림"><defs><linearGradient id="gPa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9A56E"/><stop offset="1" stop-color="#A8733E"/></linearGradient><pattern id="pComb" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><line x1="0" y1="0" x2="0" y2="11" stroke="#7A4F2A" stroke-width="2.4"/></pattern><clipPath id="cPa"><path d="M52 46 C 84 39 116 39 148 46 C 148 82 128 116 100 152 C 72 116 52 82 52 46 Z"/></clipPath></defs><ellipse cx="100" cy="156" rx="46" ry="8" fill="#243027" opacity=".10"/><path d="M52 46 C 84 39 116 39 148 46 C 148 82 128 116 100 152 C 72 116 52 82 52 46 Z" fill="url(#gPa)" stroke="#7A4F2A" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#cPa)"><rect x="40" y="44" width="120" height="112" fill="url(#pComb)" opacity=".8"/></g><ellipse cx="100" cy="45" rx="48" ry="9" fill="#8F5E32" stroke="#7A4F2A" stroke-width="3.5"/><ellipse cx="100" cy="45" rx="36" ry="5.5" fill="#5A3A1E"/></svg>',
+    potB: '<svg viewBox="0 0 200 170" role="img" aria-label="바닥이 평평하고 무늬가 없는 토기 그림"><defs><linearGradient id="gPb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2A87C"/><stop offset="1" stop-color="#A47A52"/></linearGradient></defs><ellipse cx="100" cy="154" rx="56" ry="8" fill="#243027" opacity=".10"/><path d="M41 52 L 50 120 C 54 140 74 150 100 150 C 126 150 146 140 150 120 L 159 52 Z" fill="url(#gPb)" stroke="#7A5636" stroke-width="4" stroke-linejoin="round"/><ellipse cx="100" cy="52" rx="59" ry="10" fill="#93683F" stroke="#7A5636" stroke-width="3.5"/><ellipse cx="100" cy="52" rx="45" ry="6" fill="#5A3A1E"/><path d="M62 86 q10 5 0 10 M138 86 q-10 5 0 10" fill="none" stroke="#7A5636" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg>',
+    hut: '<svg viewBox="0 0 240 170" role="img" aria-label="움집 그림"><circle cx="34" cy="34" r="14" fill="#F0C56A"/><ellipse cx="120" cy="150" rx="112" ry="12" fill="#A9BE97"/><path d="M28 128 L 120 36 L 212 128 Z" fill="#E0BC72" stroke="#8A6A34" stroke-width="4" stroke-linejoin="round"/><path d="M120 36 L 120 128 M120 44 L 84 128 M120 44 L 156 128 M120 56 L 52 128 M120 56 L 188 128" stroke="#B08C4C" stroke-width="2.5" opacity=".8"/><path d="M46 128 L 46 142 Q 120 156 194 142 L 194 128 Z" fill="#B98E58" stroke="#7A5636" stroke-width="4" stroke-linejoin="round"/><path d="M102 148 V 132 Q 120 122 138 132 V 148 Z" fill="#4A3A2A"/><path d="M118 30 C 110 16 128 12 122 2" fill="none" stroke="#9AA39A" stroke-width="4" stroke-linecap="round" opacity=".55"/><g stroke="#4F7A45" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M214 146 v-18"/><path d="M208 134 l6 -6 l6 6"/><path d="M228 150 v-14"/><path d="M223 142 l5 -5 l5 5"/></g></svg>',
+    spindle: '<svg viewBox="0 0 240 170" role="img" aria-label="가락바퀴와 뼈바늘 그림"><ellipse cx="120" cy="156" rx="104" ry="9" fill="#243027" opacity=".08"/><g fill="#FFFDF7" stroke="#C9B79A" stroke-width="3"><circle cx="30" cy="78" r="15"/><circle cx="46" cy="66" r="13"/><circle cx="44" cy="90" r="13"/></g><path d="M48 74 C 70 70 78 62 96 66" fill="none" stroke="#8A6A34" stroke-width="3" stroke-linecap="round"/><path d="M104 22 L 104 150" stroke="#8A6A34" stroke-width="6" stroke-linecap="round"/><ellipse cx="104" cy="118" rx="46" ry="18" fill="#D2BE9C" stroke="#6E5B42" stroke-width="4"/><ellipse cx="104" cy="112" rx="46" ry="18" fill="#E3D3B6" stroke="#6E5B42" stroke-width="4"/><ellipse cx="104" cy="112" rx="9" ry="4.5" fill="#6E5B42"/><path d="M58 112 q46 20 92 0" fill="none" stroke="#8A6A34" stroke-width="2.5" opacity=".75"/><path d="M196 24 C 204 30 206 40 204 52 C 200 86 188 128 168 156 C 176 124 184 80 184 46 C 184 34 190 26 196 24 Z" fill="#F3E9D2" stroke="#A08B6C" stroke-width="4" stroke-linejoin="round"/><ellipse cx="193" cy="40" rx="3.5" ry="7" fill="#FFFDF7" stroke="#A08B6C" stroke-width="2.5" transform="rotate(18 193 40)"/><path d="M196 52 C 218 80 216 118 188 140" fill="none" stroke="#B0563D" stroke-width="3" stroke-linecap="round"/></svg>',
+    bipa: '<svg viewBox="0 0 200 170" role="img" aria-label="비파형 동검 그림"><defs><linearGradient id="gBp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9DBEA8"/><stop offset=".5" stop-color="#6E9C85"/><stop offset="1" stop-color="#4E7A66"/></linearGradient></defs><ellipse cx="100" cy="158" rx="40" ry="7" fill="#243027" opacity=".10"/><path d="M100 10 C 108 34 116 58 118 82 C 119 96 130 98 132 112 C 134 126 122 132 114 128 L 100 146 L 86 128 C 78 132 66 126 68 112 C 70 98 81 96 82 82 C 84 58 92 34 100 10 Z" fill="url(#gBp)" stroke="#335244" stroke-width="4" stroke-linejoin="round"/><path d="M100 24 L 100 132" stroke="#DDEBE1" stroke-width="3" opacity=".7" stroke-linecap="round"/><path d="M90 142 L 110 142 L 114 162 L 86 162 Z" fill="#5B846F" stroke="#335244" stroke-width="4" stroke-linejoin="round"/><path d="M90 152 L 110 152" stroke="#335244" stroke-width="2.5" opacity=".6"/></svg>',
+    stoneSword: '<svg viewBox="0 0 200 170" role="img" aria-label="돌검 그림"><defs><linearGradient id="gSd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D3D8DC"/><stop offset="1" stop-color="#8A949C"/></linearGradient></defs><ellipse cx="100" cy="158" rx="40" ry="7" fill="#243027" opacity=".10"/><path d="M100 12 C 114 40 122 74 118 108 C 116 126 108 138 100 144 C 92 138 84 126 82 108 C 78 74 86 40 100 12 Z" fill="url(#gSd)" stroke="#5F6A73" stroke-width="4" stroke-linejoin="round"/><path d="M100 30 L 100 126" stroke="#FFFFFF" stroke-width="3" opacity=".5" stroke-linecap="round"/><path d="M92 56 L 100 46 L 108 56 M88 84 L 100 72 L 112 84" fill="none" stroke="#5F6A73" stroke-width="2" opacity=".45"/><path d="M88 144 L 112 144 L 114 162 L 86 162 Z" fill="#C2A882" stroke="#6E5B42" stroke-width="4" stroke-linejoin="round"/><path d="M88 152 L 112 152 M87 158 L 113 158" stroke="#6E5B42" stroke-width="2.5"/></svg>',
+    dolmen: '<svg viewBox="0 0 240 170" role="img" aria-label="고인돌 그림"><circle cx="30" cy="32" r="14" fill="#F0C56A"/><path d="M0 148 Q 120 132 240 148 L240 170 L0 170 Z" fill="#A9BE97"/><path d="M52 92 L 120 92 L 118 138 L 54 138 Z" fill="#B8B2A0" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><path d="M30 74 L 204 62 L 212 84 L 34 96 Z" fill="#CFC8B4" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><path d="M34 96 L 34 108 L 212 96 L 212 84 Z" fill="#A9A390" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><path d="M78 108 L 98 106 L 100 140 L 80 142 Z" fill="#ABA593" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><path d="M130 104 L 150 102 L 152 138 L 132 140 Z" fill="#ABA593" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><g fill="#5E5140"><circle cx="208" cy="128" r="5"/><path d="M208 133 L 208 148 M200 138 L 216 138" stroke="#5E5140" stroke-width="4" stroke-linecap="round"/></g><path d="M40 142 l4 -10 l4 10 M170 140 l4 -10 l4 10 M114 142 l4 -8 l4 8" fill="none" stroke="#4F7A45" stroke-width="3" stroke-linecap="round"/></svg>',
+    law: '<svg viewBox="0 0 240 170" role="img" aria-label="고조선 8조법 두루마리 그림"><circle cx="204" cy="32" r="15" fill="#F0C56A"/><path d="M14 76 L 60 34 L 96 70 L 132 36 L 206 78 L 206 98 L 14 98 Z" fill="#93AE8F" stroke="#5E7A5A" stroke-width="4" stroke-linejoin="round"/><rect x="40" y="78" width="160" height="70" rx="8" fill="#FBF3DE" stroke="#B79B62" stroke-width="4"/><ellipse cx="40" cy="113" rx="9" ry="35" fill="#E7D6AE" stroke="#B79B62" stroke-width="4"/><ellipse cx="200" cy="113" rx="9" ry="35" fill="#E7D6AE" stroke="#B79B62" stroke-width="4"/><text x="120" y="104" text-anchor="middle" font-size="17" font-weight="800" fill="#5A4326">고조선 8조법</text><g stroke="#8A6B3C" stroke-width="3.5" stroke-linecap="round"><path d="M62 120 H 178"/><path d="M62 133 H 160"/></g><g fill="#C0392B"><circle cx="55" cy="120" r="3"/><circle cx="55" cy="133" r="3"/></g><circle cx="184" cy="138" r="11" fill="#C0392B" opacity=".9"/><text x="184" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFDF7">법</text></svg>'
+  };
+
+  const ICON = {
+    handaxe: '<svg viewBox="0 0 64 64"><path d="M32 5 C 40 12 52 24 53 38 C 54 50 44 58 32 58 C 20 58 10 50 11 38 C 12 24 24 12 32 5 Z" fill="#C9B58F" stroke="#5E5140" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 14 L 40 26 L 32 32 L 25 22 Z" fill="#F1E6CC" opacity=".8"/><path d="M18 42 L 30 34 L 32 46 L 22 52 Z" fill="#B5A07B" opacity=".8"/></svg>',
+    chop: '<svg viewBox="0 0 64 64"><path d="M10 50 L 8 34 L 18 18 L 36 14 L 50 26 L 48 44 L 32 56 Z" fill="#C9B58F" stroke="#5E5140" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 32 L 30 20 L 42 28 L 30 36 Z" fill="#F1E6CC" opacity=".75"/><path d="M46 12 l4 -6 M52 20 l8 -2 M39 10 l0 -6" stroke="#C08A2E" stroke-width="3" stroke-linecap="round"/></svg>',
+    cave: '<svg viewBox="0 0 64 64"><path d="M4 54 L 22 14 L 60 54 Z" fill="#D8B36C" stroke="#8A6A34" stroke-width="3.5" stroke-linejoin="round"/><path d="M26 54 V 44 Q 32 38 38 44 V 54 Z" fill="#4A3A2A"/><circle cx="12" cy="14" r="6" fill="#F0C56A"/></svg>',
+    pot: '<svg viewBox="0 0 64 64"><path d="M14 14 L 50 14 C 48 30 42 44 32 56 C 22 44 16 30 14 14 Z" fill="#C9925A" stroke="#7A4F2A" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 24 l10 8 M30 22 l10 8 M22 36 l10 8 M34 34 l8 6" stroke="#7A4F2A" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="32" cy="14" rx="18" ry="4.5" fill="#8F5E32" stroke="#7A4F2A" stroke-width="3"/></svg>',
+    hut: '<svg viewBox="0 0 64 64"><path d="M4 40 L 32 8 L 60 40 Z" fill="#E0BC72" stroke="#8A6A34" stroke-width="3.5" stroke-linejoin="round"/><path d="M10 40 V 54 Q 32 60 54 54 V 40 Z" fill="#B98E58" stroke="#7A5636" stroke-width="3.5" stroke-linejoin="round"/><path d="M26 56 V 46 Q 32 42 38 46 V 56 Z" fill="#4A3A2A"/></svg>',
+    spindle: '<svg viewBox="0 0 64 64"><path d="M32 4 V 60" stroke="#8A6A34" stroke-width="4" stroke-linecap="round"/><ellipse cx="32" cy="38" rx="22" ry="10" fill="#E3D3B6" stroke="#6E5B42" stroke-width="3.5"/><ellipse cx="32" cy="38" rx="5" ry="2.5" fill="#6E5B42"/><path d="M10 30 q8 -10 16 -2" fill="none" stroke="#8A6A34" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    sword: '<svg viewBox="0 0 64 64"><path d="M32 4 C 36 14 39 24 40 34 C 41 40 46 41 46 47 C 46 52 42 54 39 52 L 32 58 L 25 52 C 22 54 18 52 18 47 C 18 41 23 40 24 34 C 25 24 28 14 32 4 Z" fill="#6E9C85" stroke="#335244" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 10 V 52" stroke="#DDEBE1" stroke-width="2"/></svg>',
+    dolmen: '<svg viewBox="0 0 64 64"><path d="M6 24 L 50 16 L 58 28 L 10 38 Z" fill="#CFC8B4" stroke="#6B6557" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 38 L 28 36 L 28 54 L 18 56 Z" fill="#ABA593" stroke="#6B6557" stroke-width="3.5"/><path d="M38 34 L 48 32 L 48 50 L 38 52 Z" fill="#ABA593" stroke="#6B6557" stroke-width="3.5"/><path d="M4 56 H 60" stroke="#8FA88B" stroke-width="4" stroke-linecap="round"/></svg>',
+    law: '<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="38" rx="5" fill="#FBF3DE" stroke="#B79B62" stroke-width="3.5"/><path d="M18 26 H 46 M18 36 H 38" stroke="#8A6B3C" stroke-width="3.5" stroke-linecap="round"/><circle cx="46" cy="44" r="7" fill="#C0392B"/></svg>'
+  };
+
+  /* ══════════════ 단계 · 유물 · 사건 데이터 ══════════════ */
+  const STAGES = [
+    { i:0, no:'1단계', emoji:'🪨', name:'석기 탐정', era:'구석기', desc:'돌을 깨서 도구를 만들던 아주 먼 옛날의 사건이에요.' },
+    { i:1, no:'2단계', emoji:'🏺', name:'토기 탐정', era:'신석기', desc:'흙으로 그릇을 빚고 농사를 시작한 때의 사건이에요.' },
+    { i:2, no:'3단계', emoji:'⚔️', name:'청동 탐정', era:'청동기·고조선', desc:'청동으로 검을 만들고 나라가 처음 생긴 때의 사건이에요.' }
+  ];
+
+  const RELICS = {
+    r1: { name:'주먹도끼', era:'구석기', icon: ICON.handaxe, line:'돌을 깨서 날을 세운 도끼 — 사냥·고기 자르기에 썼어요.' },
+    r2: { name:'뗀석기', era:'구석기', icon: ICON.chop, line:'돌을 깨뜨려 날을 만든 도구 — 구석기의 대표 석기예요.' },
+    r3: { name:'동굴·막집', era:'구석기', icon: ICON.cave, line:'동굴이나 막집에 살며 사냥·채집을 하러 옮겨 다녔어요.' },
+    r4: { name:'빗살무늬 토기', era:'신석기', icon: ICON.pot, line:'밑이 뾰족한 토기에 빗살 무늬를 새겼어요.' },
+    r5: { name:'움집', era:'신석기', icon: ICON.hut, line:'땅을 파고 지붕을 얹은 집 — 농사를 지으며 정착했어요.' },
+    r6: { name:'가락바퀴', era:'신석기', icon: ICON.spindle, line:'솜·삼을 꼬아 실을 뽑던 도구 — 뼈바늘로 옷을 지었어요.' },
+    r7: { name:'비파형 동검', era:'청동기', icon: ICON.sword, line:'비파처럼 생긴 청동 검 — 지배자의 힘을 보여 줘요.' },
+    r8: { name:'고인돌', era:'청동기', icon: ICON.dolmen, line:'큰 돌을 올린 무덤 — 계급이 생겼음을 알려 줘요.' },
+    r9: { name:'고조선 8조법', era:'고조선', icon: ICON.law, line:'단군왕검이 세운 나라의 법 — 홍익인간의 뜻을 담았어요.' }
+  };
+  const RELIC_ORDER = ['r1','r2','r3','r4','r5','r6','r7','r8','r9'];
+
+  const CASES = [
+    /* ── 1단계 · 구석기 ── */
+    {
+      id:'s1c1', stage:0, n:1, kind:'compare', title:'주먹도끼 vs 둥근 강돌',
+      question:'구석기 사람들이 돌을 깨서 날카로운 날을 만든 ‘주먹도끼’는 어느 그림일까요?',
+      figures:[ {key:'A', svg:ART.riverstone}, {key:'B', svg:ART.handaxe} ],
+      answer:'B',
+      hint:'둥근 강돌은 사람이 손대지 않은 그냥 돌이에요. 주먹도끼는 가장자리에 깨진 자국이 줄줄이 있어요.',
+      wrongNote:'그림 A는 매끈하고 둥근 강돌이에요. 사람이 깨서 만든 흔적이 없지요.',
+      explain:'주먹도끼는 돌을 깨서 가장자리에 날카로운 날을 세운 도구예요. 사냥할 때, 고기를 자를 때, 나무를 다듬을 때 두루 썼어요.',
+      relic:'r1'
+    },
+    {
+      id:'s1c2', stage:0, n:2, kind:'choice', title:'뗀석기 vs 간석기', svg:ART.chop,
+      question:'돌을 깨뜨려 날카로운 날을 만든 ‘뗀석기’에 대한 설명으로 알맞은 것은?',
+      options:[
+        '돌을 갈아서 매끈하고 날카롭게 만든 도구',
+        '돌을 깨뜨려 날카로운 날을 만든 도구',
+        '흙을 구워서 만든 그릇',
+        '쇠를 녹여 만든 농기구'
+      ],
+      answer:1,
+      hint:'‘뗀’은 ‘떼어 내다’에서 온 말이에요. 돌을 깨뜨려 조각을 떼어 냈어요.',
+      wrongNotes:{
+        '0':'그건 돌을 갈아서 만든 ‘간석기’예요. 신석기 시대에 많이 썼어요.',
+        '2':'그건 흙을 구워 만든 토기예요. 돌로 만든 도구가 아니지요.',
+        '3':'쇠 농기구는 훨씬 뒤인 철기 시대에 나왔어요.'
+      },
+      explain:'뗀석기는 돌을 깨뜨려 날카로운 날을 만든 구석기의 도구예요. 신석기 시대에는 돌을 갈아 만든 간석기도 함께 썼어요.',
+      relic:'r2'
+    },
+    {
+      id:'s1c3', stage:0, n:3, kind:'choice', title:'동굴·막집과 이동 생활', svg:ART.cave,
+      question:'구석기 사람들의 생활 모습으로 알맞은 것은?',
+      options:[
+        '한곳에 집을 짓고 농사를 지으며 살았다',
+        '동굴이나 막집에 살며 사냥·채집을 하러 옮겨 다녔다',
+        '기와집에 살며 가축을 키웠다',
+        '고인돌을 만들고 계급을 나누어 살았다'
+      ],
+      answer:1,
+      hint:'구석기에는 아직 농사가 없었어요. 먹을 것을 찾아 계속 옮겨 다녔지요.',
+      wrongNotes:{
+        '0':'농사와 정착은 신석기 시대부터 시작됐어요.',
+        '2':'기와집은 아주 훗날 이야기예요.',
+        '3':'고인돌은 청동기 시대의 무덤이에요.'
+      },
+      explain:'구석기 사람들은 동굴이나 바람을 막는 막집에서 살며, 사냥·채집을 하러 옮겨 다녔어요. 불을 피우고 가족끼리 함께 움직였지요.',
+      relic:'r3'
+    },
+    /* ── 2단계 · 신석기 ── */
+    {
+      id:'s2c1', stage:1, n:4, kind:'compare', title:'빗살무늬 토기 vs 평평한 토기',
+      question:'신석기 시대를 대표하는 ‘빗살무늬 토기’는 어느 그림일까요?',
+      figures:[ {key:'A', svg:ART.potA}, {key:'B', svg:ART.potB} ],
+      answer:'A',
+      hint:'이름에 ‘빗살’이 들어 있지요? 빗처럼 생긴 줄무늬가 새겨져 있어요.',
+      wrongNote:'그림 B는 무늬가 없고 바닥이 평평해요. 청동기 시대에 쓴 민무늬 토기의 모습이에요.',
+      explain:'빗살무늬 토기는 밑이 뾰족하고 빗살처럼 생긴 무늬가 새겨져 있어요. 불 위에 세워서 굽기 좋았지요. 청동기 시대에는 바닥이 평평한 민무늬 토기를 썼어요.',
+      relic:'r4'
+    },
+    {
+      id:'s2c2', stage:1, n:5, kind:'choice', title:'농사와 움집 정착', svg:ART.hut,
+      question:'신석기 시대에 새로 생긴 생활 모습으로 알맞은 것은?',
+      options:[
+        '농사를 짓기 시작하고 움집에 정착했다',
+        '동굴을 찾아 계속 옮겨 다녔다',
+        '청동으로 무기를 만들었다',
+        '글자를 만들어 기록을 남겼다'
+      ],
+      answer:0,
+      hint:'먹을 것을 찾아 옮겨 다니지 않고, 한곳에 집을 짓고 머물기 시작했어요.',
+      wrongNotes:{
+        '1':'옮겨 다닌 건 구석기 시대 이야기예요.',
+        '2':'청동 무기는 청동기 시대에 나와요.',
+        '3':'글자는 훨씬 뒤에 만들어졌어요.'
+      },
+      explain:'신석기 사람들은 조·피 같은 곡식을 심고 가축을 기르며, 움집을 짓고 한곳에 정착했어요. 그래서 ‘농경의 시작’이라고 부르지요.',
+      relic:'r5'
+    },
+    {
+      id:'s2c3', stage:1, n:6, kind:'choice', title:'가락바퀴와 뼈바늘', svg:ART.spindle,
+      question:'신석기 사람들이 쓴 ‘가락바퀴’는 무엇을 할 때 쓰는 도구일까요?',
+      options:[
+        '실을 뽑을 때',
+        '곡식을 빻을 때',
+        '불을 붙일 때',
+        '물고기를 잡을 때'
+      ],
+      answer:0,
+      hint:'솜이나 삼을 감아서 뱅글뱅글 돌리면 ‘실’이 만들어져요.',
+      wrongNotes:{
+        '1':'곡식을 빻는 도구는 ‘갈돌과 갈판’이에요.',
+        '2':'불을 붙이는 데 쓰는 도구가 아니에요.',
+        '3':'물고기는 뼈로 만든 작살·바늘로 잡았지, 가락바퀴로는 안 잡아요.'
+      },
+      explain:'가락바퀴는 솜·삼 같은 섬유를 꼬아 실을 뽑던 도구예요. 뽑은 실로 옷을 짜고, 뼈바늘에 꿰어 옷을 지었어요.',
+      relic:'r6'
+    },
+    /* ── 3단계 · 청동기·고조선 ── */
+    {
+      id:'s3c1', stage:2, n:7, kind:'compare', title:'비파형 동검 vs 돌검',
+      question:'청동기 시대 지배자들이 힘을 뽐낼 때 가졌던 ‘비파형 동검’은 어느 그림일까요?',
+      figures:[ {key:'A', svg:ART.bipa}, {key:'B', svg:ART.stoneSword} ],
+      answer:'A',
+      hint:'‘비파’는 옛날 악기 이름이에요. 검의 아래쪽이 악기처럼 옆으로 볼록해요.',
+      wrongNote:'그림 B는 돌을 갈아 만든 돌검이에요. 청동으로 만든 검은 녹청색이 살짝 돌지요.',
+      explain:'비파형 동검은 비파(옛날 악기)처럼 생긴 청동 검으로, 청동기 시대 지배자의 무기이자 힘의 상징이었어요. 고조선 지역에서 많이 나왔어요.',
+      relic:'r7'
+    },
+    {
+      id:'s3c2', stage:2, n:8, kind:'choice', title:'고인돌과 계급의 등장', svg:ART.dolmen,
+      question:'청동기 시대에 사람들 사이에 계급이 생겼음을 알려 주는 무덤 유적은?',
+      options:['고인돌','움집','빗살무늬 토기','막집'],
+      answer:0,
+      hint:'커다란 돌을 힘센 지배자의 무덤으로 올려놓았어요. 지금도 여러 곳에 남아 있지요.',
+      wrongNotes:{
+        '1':'움집은 신석기 사람들이 살던 집이에요.',
+        '2':'빗살무늬 토기는 신석기 시대의 그릇이에요.',
+        '3':'막집은 구석기 시대의 임시 거처예요.'
+      },
+      explain:'고인돌은 큰 돌을 받침돌 위에 올린 지배자의 무덤이에요. 힘 있는 사람만 큰 무덤을 만들 수 있어서, 계급이 생겼음을 보여 줘요.',
+      relic:'r8'
+    },
+    {
+      id:'s3c3', stage:2, n:9, kind:'choice', title:'단군왕검 · 홍익인간 · 8조법', svg:ART.law,
+      question:'‘널리 사람을 이롭게 하라(홍익인간)’는 뜻으로 고조선을 세운 임금은 누구일까요?',
+      options:['단군왕검','주몽','박혁거세','세종대왕'],
+      answer:0,
+      hint:'‘단군’은 하늘에 제사 지내는 제사장, ‘왕검’은 나라를 다스리는 임금이라는 뜻이에요.',
+      wrongNotes:{
+        '1':'주몽은 고구려를 세운 사람이에요.',
+        '2':'박혁거세는 신라를 세운 사람이에요.',
+        '3':'세종대왕은 한글을 만든 조선의 임금이에요.'
+      },
+      explain:'단군왕검이 고조선을 세웠어요. 고조선은 우리나라 최초의 나라이고, ‘사람을 죽인 자는 사형에 처한다’ 같은 8조의 법이 있었어요.',
+      relic:'r9'
+    }
+  ];
+
+  /* ══════════════ 저장 ══════════════ */
+  const KEY = 'history_detective_v1';
+  const memStore = {};
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return Object.prototype.hasOwnProperty.call(memStore,k) ? memStore[k] : null; } }
+  function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){ memStore[k] = v; } }
+
+  let S = { v:1, solved:{}, pts:0, sound:true, name:'탐정 대원', view:{ tab:'case', caseId:null, stage:0 } };
+  try {
+    const raw = lsGet(KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && typeof p === 'object') {
+        S = Object.assign(S, p);
+        if (!S.solved || typeof S.solved !== 'object') S.solved = {};
+        if (typeof S.pts !== 'number' || !isFinite(S.pts)) S.pts = 0;
+        if (typeof S.sound !== 'boolean') S.sound = true;
+        if (typeof S.name !== 'string' || !S.name.trim()) S.name = '탐정 대원';
+        if (!S.view || typeof S.view !== 'object') S.view = { tab:'case', caseId:null, stage:0 };
+      }
+    }
+  } catch(e){}
+  function save(){ lsSet(KEY, JSON.stringify(S)); }
+
+  /* ══════════════ 상태 계산 ══════════════ */
+  function totalSolved(){ let n = 0; for (let i=0;i<CASES.length;i++) if (S.solved[CASES[i].id]) n++; return n; }
+  function stageCases(si){ return CASES.filter(function(c){ return c.stage === si; }); }
+  function stageSolved(si){ const list = stageCases(si); let n = 0; for (let i=0;i<list.length;i++) if (S.solved[list[i].id]) n++; return n; }
+  function stageUnlocked(si){ return si === 0 || stageSolved(si-1) === stageCases(si-1).length; }
+  function isCaseUnlocked(c){
+    if (!stageUnlocked(c.stage)) return false;
+    const list = stageCases(c.stage);
+    const i = list.findIndex(function(x){ return x.id === c.id; });
+    return i <= 0 || !!S.solved[list[i-1].id];
+  }
+  function findCase(id){ return CASES.find(function(c){ return c.id === id; }) || null; }
+  function nextCase(id){ const i = CASES.findIndex(function(c){ return c.id === id; }); return (i >= 0 && i + 1 < CASES.length) ? CASES[i+1] : null; }
+
+  /* ══════════════ 효과음 (Web Audio API · 외부 파일 0) ══════════════ */
+  const Snd = (function(){
+    let ctx = null;
+    function getCtx(){
+      try {
+        if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = new AC(); }
+        if (ctx.state === 'suspended') { try { ctx.resume(); } catch(e){} }
+        return ctx;
+      } catch(e){ return null; }
+    }
+    function beep(freq, start, dur, type, vol, slideTo){
+      const c = getCtx(); if (!c) return;
+      try {
+        const t0 = c.currentTime + (start || 0);
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = type || 'sine';
+        o.frequency.setValueAtTime(freq, t0);
+        if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g); g.connect(c.destination);
+        o.start(t0); o.stop(t0 + dur + 0.04);
+      } catch(e){}
+    }
+    function thud(start, dur, vol, cut){
+      const c = getCtx(); if (!c) return;
+      try {
+        const len = Math.max(1, Math.floor(c.sampleRate * dur));
+        const buf = c.createBuffer(1, len, c.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i=0;i<len;i++) d[i] = (Math.random()*2 - 1) * (1 - i/len);
+        const src = c.createBufferSource(); src.buffer = buf;
+        const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cut || 700;
+        const g = c.createGain(); g.gain.value = vol || 0.14;
+        src.connect(f); f.connect(g); g.connect(c.destination);
+        src.start(c.currentTime + (start || 0));
+      } catch(e){}
+    }
+    function on(){ return !!S.sound; }
+    return {
+      click: function(){ if (!on()) return; beep(700, 0, 0.06, 'triangle', 0.05); },
+      stamp: function(){ if (!on()) return; thud(0, 0.09, 0.16, 600); beep(170, 0, 0.2, 'sine', 0.16, 70); },
+      dingdong: function(){ if (!on()) return;
+        beep(659.25, 0.00, 0.24, 'sine', 0.09);
+        beep(783.99, 0.13, 0.24, 'sine', 0.09);
+        beep(1046.5, 0.26, 0.55, 'sine', 0.10);
+        beep(1318.5, 0.36, 0.55, 'sine', 0.055);
+      },
+      wrong: function(){ if (!on()) return; beep(349.23, 0, 0.15, 'sine', 0.06); beep(293.66, 0.13, 0.24, 'sine', 0.06); },
+      fanfare: function(){ if (!on()) return;
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function(f, i){ beep(f, i * 0.11, 0.5, 'sine', 0.09); });
+        beep(523.25, 0.72, 0.8, 'triangle', 0.06);
+      },
+      toggle: function(){ beep(880, 0, 0.09, 'triangle', 0.05); }
+    };
+  })();
+
+  /* ══════════════ 도장 · 꽃가루 ══════════════ */
+  let stampTimer = null;
+  function showStamp(){
+    const el = document.getElementById('stampPop');
+    el.innerHTML = '<div class="stamp"><div><div class="st-chk">✔</div><div class="st-t">수사 완료!</div><div class="st-p">+10P</div></div></div>';
+    el.hidden = false;
+    clearTimeout(stampTimer);
+    stampTimer = setTimeout(function(){ el.hidden = true; el.innerHTML = ''; }, 2000);
+  }
+  function confetti(n){
+    const host = document.getElementById('cfp'); if (!host) return;
+    const colors = ['#1F4D3A','#B9832A','#BF3B2E','#3C7A5E','#E0BC72','#6E9C85','#F0C56A'];
+    const cnt = n || 36;
+    for (let i=0;i<cnt;i++){
+      const el = document.createElement('i');
+      el.className = 'cf';
+      el.style.left = (Math.random() * 100) + 'vw';
+      el.style.background = colors[i % colors.length];
+      el.style.animationDelay = (Math.random() * 0.25) + 's';
+      el.style.animationDuration = (1.15 + Math.random() * 0.65) + 's';
+      el.style.width = (6 + Math.random() * 6) + 'px';
+      el.style.height = (9 + Math.random() * 8) + 'px';
+      host.appendChild(el);
+      setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 2100);
+    }
+  }
+
+  /* ══════════════ 렌더 ══════════════ */
+  const $ = function(id){ return document.getElementById(id); };
+
+  function renderProgress(){
+    const done = totalSolved();
+    $('progFill').style.width = Math.round(done / CASES.length * 100) + '%';
+    $('progNum').textContent = done;
+    $('statSolved').textContent = done + '/9';
+    $('statRelics').textContent = done + '/9';
+    $('statPts').textContent = S.pts + 'P';
+  }
+
+  function renderStageSeg(){
+    const seg = $('stageSeg');
+    seg.innerHTML = STAGES.map(function(st){
+      const un = stageUnlocked(st.i);
+      const n = stageSolved(st.i);
+      const cls = 'seg-i' + (S.view.stage === st.i ? ' on' : '') + (un ? '' : ' locked');
+      return '<button class="' + cls + '" type="button" data-stage="' + st.i + '">' +
+        '<span class="seg-top">' + st.no + ' · ' + st.era + (un ? '' : ' 🔒') + '</span>' +
+        '<b>' + st.emoji + ' ' + st.name + '</b>' +
+        '<span class="seg-sub">' + n + '/3 해결</span></button>';
+    }).join('');
+    seg.querySelectorAll('.seg-i').forEach(function(b){
+      b.addEventListener('click', function(){
+        const si = parseInt(b.dataset.stage, 10);
+        if (!stageUnlocked(si)) {
+          Snd.wrong();
+          const note = $('stageNote');
+          note.textContent = '🔒 ' + STAGES[si].no + '는 앞 단계 사건 3개를 모두 해결하면 열려요!';
+          return;
+        }
+        Snd.click();
+        S.view.stage = si; save();
+        renderStageSeg(); renderStageDesc(); renderCaseList();
+      });
+    });
+  }
+
+  function renderStageDesc(){
+    const st = STAGES[S.view.stage];
+    $('stageDesc').textContent = st.emoji + ' ' + st.no + ' · ' + st.era + ' — ' + st.desc;
+    $('stageNote').textContent = '';
+  }
+
+  function renderCaseList(){
+    const list = stageCases(S.view.stage);
+    const host = $('caseList');
+    host.innerHTML = list.map(function(c){
+      const solved = !!S.solved[c.id];
+      const un = isCaseUnlocked(c);
+      const cls = 'casecard' + (solved ? ' solved' : '');
+      const pill = solved ? '해결 ✓' : (un ? '수사 시작 →' : '🔒 잠김');
+      const kindTxt = c.kind === 'compare' ? '그림 비교' : '단서 고르기';
+      return '<button class="' + cls + '" type="button" data-case="' + c.id + '"' + (un ? '' : ' disabled') + '>' +
+        '<div class="cc-num">' + (solved ? '✓' : c.n) + '</div>' +
+        '<div class="cc-body"><div class="cc-t">' + c.title + '</div>' +
+        '<div class="cc-s">사건 ' + c.n + ' · ' + kindTxt + ' · 정답 +10P</div></div>' +
+        '<span class="cc-pill">' + pill + '</span></button>';
+    }).join('');
+    host.querySelectorAll('.casecard').forEach(function(b){
+      b.addEventListener('click', function(){
+        if (b.disabled) return;
+        Snd.click();
+        openCase(b.dataset.case);
+      });
+    });
+  }
+
+  function renderHome(){
+    renderProgress();
+    renderStageSeg();
+    renderStageDesc();
+    renderCaseList();
+  }
+
+  let currentCase = null;
+
+  function renderCase(id){
+    const c = findCase(id); if (!c) return;
+    currentCase = c;
+    const solved = !!S.solved[c.id];
+    const st = STAGES[c.stage];
+
+    $('caseStageChip').textContent = st.no + ' · ' + st.era + ' · ' + st.name;
+    $('caseNo').textContent = '사건 ' + c.n + ' / 9';
+    $('caseTitle').textContent = c.title;
+    $('caseQuestion').textContent = c.question;
+    $('sheet').classList.toggle('is-solved', solved);
+    $('solvedStamp').hidden = !solved;
+
+    const ev = $('caseEvidence');
+    const opts = $('caseOptions');
+    const hintBox = $('hintBox');
+    hintBox.hidden = true; hintBox.textContent = '';
+    $('hintBtn').textContent = '💡 힌트 보기';
+    $('hintRow').hidden = solved;
+    $('caseFeedback').innerHTML = '';
+    $('nextCaseBtn').hidden = true;
+
+    if (c.kind === 'compare') {
+      ev.className = 'compare';
+      ev.innerHTML = c.figures.map(function(f){
+        return '<button class="fig" type="button" data-key="' + f.key + '"' + (solved ? ' disabled' : '') + '>' +
+          '<span class="mark">✗</span>' + f.svg + '<span class="fig-tag">그림 ' + f.key + '</span></button>';
+      }).join('');
+      ev.querySelectorAll('.fig').forEach(function(b){
+        b.addEventListener('click', function(){ answer(b.dataset.key, b); });
+      });
+      opts.hidden = true; opts.innerHTML = '';
+    } else {
+      ev.className = 'evidence single';
+      ev.innerHTML = c.svg + '<span class="ev-cap">탐정이 직접 그린 현장 그림</span>';
+      opts.hidden = false;
+      opts.innerHTML = c.options.map(function(t, i){
+        return '<button class="opt" type="button" data-i="' + i + '"' + (solved ? ' disabled' : '') + '>' +
+          '<span class="k">' + (i + 1) + '</span><span>' + t + '</span></button>';
+      }).join('');
+      opts.querySelectorAll('.opt').forEach(function(b){
+        b.addEventListener('click', function(){ answer(parseInt(b.dataset.i, 10), b); });
+      });
+    }
+
+    if (solved) {
+      if (c.kind === 'compare') {
+        const b = ev.querySelector('.fig[data-key="' + c.answer + '"]');
+        if (b) { b.classList.add('right'); b.querySelector('.mark').textContent = '✓'; }
+      } else {
+        const b = opts.querySelector('.opt[data-i="' + c.answer + '"]');
+        if (b) b.classList.add('right');
+      }
+      showSolvedState(c, false);
+    }
+  }
+
+  function showSolvedState(c, fresh){
+    const r = RELICS[c.relic];
+    $('caseFeedback').innerHTML =
+      '<div class="fb good"><span class="fb-t">' + (fresh ? '정답! 수사 완료! +10P 획득 🎉' : '이미 해결한 사건이에요 ✅') + '</span>' +
+      c.explain +
+      '<div class="relic-mini"><span class="ric">' + r.icon + '</span>' +
+      '<span><b>유물 카드 · ' + r.name + (fresh ? ' (+10P)' : '') + '</b>' +
+      '<span class="rl">' + r.line + '</span></span></div></div>';
+
+    const nx = nextCase(c.id);
+    const nextBtn = $('nextCaseBtn');
+    nextBtn.hidden = false;
+    nextBtn.disabled = false;
+    nextBtn.textContent = nx ? '다음 사건 →' : '🎖️ 수석 탐정 임명장 보기';
+  }
+
+  function answer(val, el){
+    const c = currentCase; if (!c) return;
+    if (S.solved[c.id]) return;
+    const correct = (val === c.answer);
+
+    if (!correct) {
+      el.classList.remove('wrong');
+      void el.offsetWidth;
+      el.classList.add('wrong');
+      Snd.wrong();
+      const note = (c.kind === 'compare' ? c.wrongNote : (c.wrongNotes && c.wrongNotes[String(val)])) || '';
+      $('caseFeedback').innerHTML =
+        '<div class="fb wrong"><span class="fb-t">아깝다! 거의 다 왔어요 💪</span>' +
+        (note ? note + ' ' : '') +
+        '다시 한 번 생각해 보고 골라 봐요. 힌트 버튼을 눌러도 좋아요!</div>';
+      return;
+    }
+
+    el.classList.remove('wrong');
+    el.classList.add('right');
+    const mark = el.querySelector('.mark'); if (mark) mark.textContent = '✓';
+    document.querySelectorAll('#caseEvidence .fig, #caseOptions .opt').forEach(function(b){ b.disabled = true; });
+
+    S.solved[c.id] = true;
+    S.pts = (S.pts || 0) + 10;
+    save();
+
+    Snd.stamp();
+    setTimeout(function(){ Snd.dingdong(); }, 100);
+    showStamp();
+    confetti(42);
+    showSolvedState(c, true);
+    renderProgress();
+    renderStageSeg();
+    renderCaseList();
+
+    if (totalSolved() === CASES.length) {
+      setTimeout(function(){ Snd.fanfare(); confetti(80); }, 950);
+    }
+  }
+
+  function openCase(id){
+    const c = findCase(id); if (!c) return;
+    S.view.caseId = id; save();
+    renderCase(id);
+    $('viewHome').hidden = true;
+    $('viewCase').hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function backToList(){
+    S.view.caseId = null; save();
+    $('viewCase').hidden = true;
+    $('viewHome').hidden = false;
+    renderHome();
+    window.scrollTo(0, 0);
+  }
+
+  /* ══════════════ 수첩 · 임명장 ══════════════ */
+  function renderBook(){
+    const done = totalSolved();
+    $('bookNum').textContent = done;
+    $('bookFill').style.width = Math.round(done / RELIC_ORDER.length * 100) + '%';
+    $('relicGrid').innerHTML = RELIC_ORDER.map(function(rid){
+      const r = RELICS[rid];
+      const found = CASES.some(function(c){ return c.relic === rid && S.solved[c.id]; });
+      if (!found) {
+        return '<div class="relic locked"><div class="ric">?</div><div class="rn">아직 못 찾음</div><div class="rl">사건을 풀면 열려요</div></div>';
+      }
+      return '<div class="relic"><div class="ric">' + r.icon + '</div><div class="re">' + r.era + '</div><div class="rn">' + r.name + '</div><div class="rl">' + r.line + '</div></div>';
+    }).join('');
+  }
+
+  function renderCert(){
+    const done = totalSolved();
+    $('certCnt').textContent = done + ' / 9';
+    $('certFill').style.width = Math.round(done / CASES.length * 100) + '%';
+    const lock = $('certLock'), wrap = $('certWrap');
+    if (done < CASES.length) { lock.hidden = false; wrap.hidden = true; return; }
+    lock.hidden = true; wrap.hidden = false;
+    const inp = $('detName');
+    if (document.activeElement !== inp) inp.value = S.name || '탐정 대원';
+    const now = new Date();
+    $('certDate').textContent = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일';
+  }
+
+  /* ══════════════ 탭 ══════════════ */
+  function showTab(name){
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t.id === 'tab-' + name); });
+    document.querySelectorAll('.nv').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === name); });
+    S.view.tab = name; save();
+    if (name === 'case') {
+      const vc = S.view.caseId ? findCase(S.view.caseId) : null;
+      if (vc && isCaseUnlocked(vc)) {
+        renderHome(); renderCase(vc.id);
+        $('viewHome').hidden = true; $('viewCase').hidden = false;
+      } else {
+        S.view.caseId = null; save();
+        $('viewCase').hidden = true; $('viewHome').hidden = false;
+        renderHome();
+      }
+    }
+    if (name === 'book') renderBook();
+    if (name === 'cert') renderCert();
+    window.scrollTo(0, 0);
+  }
+
+  /* ══════════════ 이벤트 ══════════════ */
+  function renderSoundBtn(){
+    const b = $('soundBtn');
+    b.textContent = S.sound ? '🔊' : '🔇';
+    b.classList.toggle('off', !S.sound);
+    b.setAttribute('aria-label', S.sound ? '효과음 끄기' : '효과음 켜기');
+  }
+  $('soundBtn').addEventListener('click', function(){
+    S.sound = !S.sound; save(); renderSoundBtn();
+    if (S.sound) Snd.toggle();
+  });
+
+  $('backToList').addEventListener('click', function(){ Snd.click(); backToList(); });
+  document.querySelectorAll('.nv').forEach(function(b){
+    b.addEventListener('click', function(){ Snd.click(); showTab(b.dataset.tab); });
+  });
+  $('hintBtn').addEventListener('click', function(){
+    if (!currentCase) return;
+    const hb = $('hintBox');
+    if (hb.hidden) {
+      hb.textContent = '💡 ' + currentCase.hint;
+      hb.hidden = false;
+      $('hintBtn').textContent = '힌트 숨기기';
+      Snd.click();
+    } else {
+      hb.hidden = true;
+      $('hintBtn').textContent = '💡 힌트 보기';
+    }
+  });
+  $('nextCaseBtn').addEventListener('click', function(){
+    if (!currentCase) return;
+    const nx = nextCase(currentCase.id);
+    if (nx) { Snd.click(); openCase(nx.id); }
+    else { Snd.click(); showTab('cert'); }
+  });
+  $('detName').addEventListener('input', function(e){
+    S.name = e.target.value.slice(0, 12); save();
+  });
+  $('detName').addEventListener('blur', function(e){
+    if (!e.target.value.trim()) { e.target.value = '탐정 대원'; S.name = '탐정 대원'; save(); }
+  });
+  $('printBtn').addEventListener('click', function(){ try { window.print(); } catch(e){} });
+
+  /* ══════════════ 시작 ══════════════ */
+  function init(){
+    renderSoundBtn();
+    if (!STAGES[S.view.stage]) S.view.stage = 0;
+    if (S.view.tab !== 'case' && S.view.tab !== 'book' && S.view.tab !== 'cert') S.view.tab = 'case';
+    if (S.view.tab === 'case') {
+      const vc = S.view.caseId ? findCase(S.view.caseId) : null;
+      if (vc && isCaseUnlocked(vc)) {
+        renderHome(); renderCase(vc.id);
+        $('viewHome').hidden = true; $('viewCase').hidden = false;
+      } else {
+        S.view.caseId = null; save();
+        $('viewCase').hidden = true; $('viewHome').hidden = false;
+        renderHome();
+      }
+      document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t.id === 'tab-case'); });
+      document.querySelectorAll('.nv').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === 'case'); });
+    } else {
+      renderHome();
+      showTab(S.view.tab);
+    }
+    renderBook();
+    renderCert();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

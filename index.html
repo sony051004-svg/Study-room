@@ -112,6 +112,22 @@
     color: var(--ink);
     box-shadow: 0 2px 6px rgba(0,0,0,0.07);
   }
+  .main-tab-link {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    background: linear-gradient(120deg, #1F4D3A, #2E6B52);
+    color: #FFFDF7;
+    border-radius: 12px;
+    font-size: 14.5px;
+    padding: 11px 12px;
+    box-shadow: 0 6px 16px -10px rgba(31,77,58,0.9);
+  }
+  .main-tab-link:hover { filter: brightness(1.06); }
+  .main-tab-link:active { transform: scale(0.98); }
   @media (max-width: 760px) { .main-tabs { grid-template-columns: repeat(2, 1fr); } }
   .sub-tabs {
     display: flex;
@@ -523,6 +539,7 @@
     <button class="main-tab" data-main="ebs">EBS 진도 &amp; 링크</button>
     <button class="main-tab" data-main="board">공통 30분 체크판</button>
     <button class="main-tab" data-main="kwb">주간 혼공 보드</button>
+    <a class="main-tab main-tab-link" href="history.html">🕵️ 한국사 탐정단 · 초등 한국사 9사건 →</a>
   </nav>
 
   <!-- ==================== 둘째 ==================== -->
@@ -678,6 +695,7 @@
       <div class="btn-row" style="margin-top:10px;">
         <a class="btn" style="text-decoration:none;" href="hanja.html">📚 교과서 한자어 100선 챌린지</a>
         <a class="btn" style="text-decoration:none;" href="science.html">🔥 원소기호 · 불꽃반응 챌린지</a>
+        <a class="btn" style="text-decoration:none;" href="history.html">🕵️ 한국사 탐정단 · 초등 한국사 9사건</a>
       </div>
       <div class="btn-row" style="margin-top:10px;">
         <a class="btn btn-primary" style="text-decoration:none;" href="https://mid.ebs.co.kr/premium/freeFreePassApplication" target="_blank" rel="noopener">EBS 중학프리미엄 0원 프리패스</a>
@@ -852,6 +870,7 @@ function sayEnQuick(text, rate) {
 // Main & Sub tabs
 document.querySelectorAll('.main-tab').forEach(btn => {
   btn.addEventListener('click', () => {
+    if (!btn.dataset.main) return;
     document.querySelectorAll('.main-tab').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     btn.classList.add('active');
@@ -1666,6 +1685,7 @@ renderShop();
   });
   document.querySelectorAll('.main-tab').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (!btn.dataset.main) return;
       if (btn.dataset.main === 'jihan' && activeKid !== 'jh') setKid('jh');
       if (btn.dataset.main === 'donghan' && activeKid !== 'dh') setKid('dh');
       if (btn.dataset.main === 'kwb') {
