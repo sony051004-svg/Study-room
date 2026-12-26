@@ -551,18 +551,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s1c2', stage:0, n:2, kind:'choice', title:'뗀석기 vs 간석기', svg:ART.chop,
       question:'돌을 깨뜨려 날카로운 날을 만든 ‘뗀석기’에 대한 설명으로 알맞은 것은?',
-      options:[
-        '돌을 갈아서 매끈하고 날카롭게 만든 도구',
-        '돌을 깨뜨려 날카로운 날을 만든 도구',
-        '흙을 구워서 만든 그릇',
-        '쇠를 녹여 만든 농기구'
-      ],
-      answer:1,
+      options:[ '돌을 깨뜨려 날카로운 날을 만든 도구', '흙을 구워서 만든 그릇', '쇠를 녹여 만든 농기구', '돌을 갈아서 매끈하고 날카롭게 만든 도구' ],
+      answer:0,
       hint:'‘뗀’은 ‘떼어 내다’에서 온 말이에요. 돌을 깨뜨려 조각을 떼어 냈어요.',
       wrongNotes:{
-        '0':'그건 돌을 갈아서 만든 ‘간석기’예요. 신석기 시대에 많이 썼어요.',
-        '2':'그건 흙을 구워 만든 토기예요. 돌로 만든 도구가 아니지요.',
-        '3':'쇠 농기구는 훨씬 뒤인 철기 시대에 나왔어요.'
+        '1': '그건 흙을 구워 만든 토기예요. 돌로 만든 도구가 아니지요.',
+        '2': '쇠 농기구는 훨씬 뒤인 철기 시대에 나왔어요.',
+        '3': '그건 돌을 갈아서 만든 ‘간석기’예요. 신석기 시대에 많이 썼어요.'
       },
       explain:'뗀석기는 돌을 깨뜨려 날카로운 날을 만든 구석기의 도구예요. 신석기 시대에는 돌을 갈아 만든 간석기도 함께 썼어요.',
       relic:'r2'
@@ -572,16 +567,16 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
       question:'구석기 사람들의 생활 모습으로 알맞은 것은?',
       options:[
         '한곳에 집을 짓고 농사를 지으며 살았다',
-        '동굴이나 막집에 살며 사냥·채집을 하러 옮겨 다녔다',
         '기와집에 살며 가축을 키웠다',
+        '동굴이나 막집에 살며 사냥·채집을 하러 옮겨 다녔다',
         '고인돌을 만들고 계급을 나누어 살았다'
       ],
-      answer:1,
+      answer:2,
       hint:'구석기에는 아직 농사가 없었어요. 먹을 것을 찾아 계속 옮겨 다녔지요.',
       wrongNotes:{
-        '0':'농사와 정착은 신석기 시대부터 시작됐어요.',
-        '2':'기와집은 아주 훗날 이야기예요.',
-        '3':'고인돌은 청동기 시대의 무덤이에요.'
+        '0': '농사와 정착은 신석기 시대부터 시작됐어요.',
+        '1': '기와집은 아주 훗날 이야기예요.',
+        '3': '고인돌은 청동기 시대의 무덤이에요.'
       },
       explain:'구석기 사람들은 동굴이나 바람을 막는 막집에서 살며, 사냥·채집을 하러 옮겨 다녔어요. 불을 피우고 가족끼리 함께 움직였지요.',
       relic:'r3'
@@ -600,18 +595,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s2c2', stage:1, n:5, kind:'choice', title:'농사와 움집 정착', svg:ART.hut,
       question:'신석기 시대에 새로 생긴 생활 모습으로 알맞은 것은?',
-      options:[
-        '농사를 짓기 시작하고 움집에 정착했다',
-        '동굴을 찾아 계속 옮겨 다녔다',
-        '청동으로 무기를 만들었다',
-        '글자를 만들어 기록을 남겼다'
-      ],
-      answer:0,
+      options:[ '글자를 만들어 기록을 남겼다', '농사를 짓기 시작하고 움집에 정착했다', '청동으로 무기를 만들었다', '동굴을 찾아 계속 옮겨 다녔다' ],
+      answer:1,
       hint:'먹을 것을 찾아 옮겨 다니지 않고, 한곳에 집을 짓고 머물기 시작했어요.',
       wrongNotes:{
-        '1':'옮겨 다닌 건 구석기 시대 이야기예요.',
-        '2':'청동 무기는 청동기 시대에 나와요.',
-        '3':'글자는 훨씬 뒤에 만들어졌어요.'
+        '0': '글자는 훨씬 뒤에 만들어졌어요.',
+        '2': '청동 무기는 청동기 시대에 나와요.',
+        '3': '옮겨 다닌 건 구석기 시대 이야기예요.'
       },
       explain:'신석기 사람들은 조·피 같은 곡식을 심고 가축을 기르며, 움집을 짓고 한곳에 정착했어요. 그래서 ‘농경의 시작’이라고 부르지요.',
       relic:'r5'
@@ -619,18 +609,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s2c3', stage:1, n:6, kind:'choice', title:'가락바퀴와 뼈바늘', svg:ART.spindle,
       question:'신석기 사람들이 쓴 ‘가락바퀴’는 무엇을 할 때 쓰는 도구일까요?',
-      options:[
-        '실을 뽑을 때',
-        '곡식을 빻을 때',
-        '불을 붙일 때',
-        '물고기를 잡을 때'
-      ],
+      options:[ '실을 뽑을 때', '물고기를 잡을 때', '곡식을 빻을 때', '불을 붙일 때' ],
       answer:0,
       hint:'솜이나 삼을 감아서 뱅글뱅글 돌리면 ‘실’이 만들어져요.',
       wrongNotes:{
-        '1':'곡식을 빻는 도구는 ‘갈돌과 갈판’이에요.',
-        '2':'불을 붙이는 데 쓰는 도구가 아니에요.',
-        '3':'물고기는 뼈로 만든 작살·바늘로 잡았지, 가락바퀴로는 안 잡아요.'
+        '1': '물고기는 뼈로 만든 작살·바늘로 잡았지, 가락바퀴로는 안 잡아요.',
+        '2': '곡식을 빻는 도구는 ‘갈돌과 갈판’이에요.',
+        '3': '불을 붙이는 데 쓰는 도구가 아니에요.'
       },
       explain:'가락바퀴는 솜·삼 같은 섬유를 꼬아 실을 뽑던 도구예요. 뽑은 실로 옷을 짜고, 뼈바늘에 꿰어 옷을 지었어요.',
       relic:'r6'
@@ -649,13 +634,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s3c2', stage:2, n:8, kind:'choice', title:'고인돌과 계급의 등장', svg:ART.dolmen,
       question:'청동기 시대에 사람들 사이에 계급이 생겼음을 알려 주는 무덤 유적은?',
-      options:['고인돌','움집','빗살무늬 토기','막집'],
-      answer:0,
+      options:[ '빗살무늬 토기', '막집', '움집', '고인돌' ],
+      answer:3,
       hint:'커다란 돌을 힘센 지배자의 무덤으로 올려놓았어요. 지금도 여러 곳에 남아 있지요.',
       wrongNotes:{
-        '1':'움집은 신석기 사람들이 살던 집이에요.',
-        '2':'빗살무늬 토기는 신석기 시대의 그릇이에요.',
-        '3':'막집은 구석기 시대의 임시 거처예요.'
+        '0': '빗살무늬 토기는 신석기 시대의 그릇이에요.',
+        '1': '막집은 구석기 시대의 임시 거처예요.',
+        '2': '움집은 신석기 사람들이 살던 집이에요.'
       },
       explain:'고인돌은 큰 돌을 받침돌 위에 올린 지배자의 무덤이에요. 힘 있는 사람만 큰 무덤을 만들 수 있어서, 계급이 생겼음을 보여 줘요.',
       relic:'r8'
@@ -663,13 +648,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s3c3', stage:2, n:9, kind:'choice', title:'단군왕검 · 홍익인간 · 8조법', svg:ART.law,
       question:'‘널리 사람을 이롭게 하라(홍익인간)’는 뜻으로 고조선을 세운 임금은 누구일까요?',
-      options:['단군왕검','주몽','박혁거세','세종대왕'],
-      answer:0,
+      options:[ '박혁거세', '단군왕검', '주몽', '세종대왕' ],
+      answer:1,
       hint:'‘단군’은 하늘에 제사 지내는 제사장, ‘왕검’은 나라를 다스리는 임금이라는 뜻이에요.',
       wrongNotes:{
-        '1':'주몽은 고구려를 세운 사람이에요.',
-        '2':'박혁거세는 신라를 세운 사람이에요.',
-        '3':'세종대왕은 한글을 만든 조선의 임금이에요.'
+        '0': '박혁거세는 신라를 세운 사람이에요.',
+        '2': '주몽은 고구려를 세운 사람이에요.',
+        '3': '세종대왕은 한글을 만든 조선의 임금이에요.'
       },
       explain:'단군왕검이 고조선을 세웠어요. 고조선은 우리나라 최초의 나라이고, ‘사람을 죽인 자는 사형에 처한다’ 같은 8조의 법이 있었어요.',
       relic:'r9'
@@ -677,13 +662,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s4c1', stage:3, n:10, kind:'choice', title:'광개토대왕비와 고구려의 힘', svg:ART.gwanggaeto,
       question:'고구려의 영토를 넓힌 광개토대왕의 업적을 기리기 위해 장수왕이 세운 비석은?',
-      options:[ '광개토대왕비', '무령왕릉', '첨성대', '석굴암' ],
-      answer:0,
+      options:[ '무령왕릉', '석굴암', '광개토대왕비', '첨성대' ],
+      answer:2,
       hint:'고구려의 도읍이 있던 국내성 근처에 서 있어요. 비석에는 광개토대왕이 영토를 넓힌 이야기가 새겨져 있지요.',
       wrongNotes:{
-        '1': '무령왕릉은 백제 무령왕의 벽돌 무덤이에요.',
-        '2': '첨성대는 신라 선덕여왕 때 만든 천문대예요.',
-        '3': '석굴암은 통일신라 때 경주에 만든 석굴 사원이에요.'
+        '0': '무령왕릉은 백제 무령왕의 벽돌 무덤이에요.',
+        '1': '석굴암은 통일신라 때 경주에 만든 석굴 사원이에요.',
+        '3': '첨성대는 신라 선덕여왕 때 만든 천문대예요.'
       },
       explain:'광개토대왕비는 장수왕이 아버지 광개토대왕의 업적을 기리려고 414년에 세웠어요. 고구려가 영토를 크게 넓혔음을 알려 주지요.',
       relic:'r10'
@@ -691,13 +676,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s4c2', stage:3, n:11, kind:'choice', title:'벽돌 무덤 무령왕릉', svg:ART.muryeong,
       question:'벽돌로 쌓은 무덤으로, 중국 남조의 영향을 받은 백제의 대표 무덤은?',
-      options:[ '무령왕릉', '고인돌', '천마총', '움집' ],
+      options:[ '무령왕릉', '고인돌', '움집', '천마총' ],
       answer:0,
       hint:'공주 송산리에서 1971년에 발견되었어요. 무덤 안에서 주인이 누구인지 적힌 지석이 나왔지요.',
       wrongNotes:{
         '1': '고인돌은 청동기 시대 지배자의 무덤이에요.',
-        '2': '천마총은 경주에 있는 신라의 무덤이에요.',
-        '3': '움집은 신석기 사람들이 살던 집이에요.'
+        '2': '움집은 신석기 사람들이 살던 집이에요.',
+        '3': '천마총은 경주에 있는 신라의 무덤이에요.'
       },
       explain:'무령왕릉은 백제 무령왕과 왕비의 무덤으로, 벽돌로 쌓아 만든 것이 특징이에요. 중국 남조와 활발히 교류했음을 보여 줘요.',
       relic:'r11'
@@ -705,13 +690,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s4c3', stage:3, n:12, kind:'choice', title:'금동대향로의 산과 봉황', svg:ART.incense,
       question:'뚜껑에 산과 봉황, 연꽃이 새겨진 백제의 금속 공예품으로, 향을 피우던 그릇은?',
-      options:[ '백제 금동대향로', '고려 청자', '빗살무늬 토기', '비파형 동검' ],
-      answer:0,
+      options:[ '비파형 동검', '고려 청자', '빗살무늬 토기', '백제 금동대향로' ],
+      answer:3,
       hint:'부여 능산리 절터에서 발견되었어요. 뚜껑이 산봉우리처럼 뾰족하고 꼭대기에 봉황이 앉아 있어요.',
       wrongNotes:{
+        '0': '비파형 동검은 청동기 시대의 검으로, 향을 피우는 그릇이 아니에요.',
         '1': '고려 청자는 고려 시대에 만든 비취빛 도자기예요.',
-        '2': '빗살무늬 토기는 신석기 시대의 그릇이에요.',
-        '3': '비파형 동검은 청동기 시대의 검으로, 향을 피우는 그릇이 아니에요.'
+        '2': '빗살무늬 토기는 신석기 시대의 그릇이에요.'
       },
       explain:'백제 금동대향로는 부여 능산리 절터에서 나온 향로예요. 산·봉황·연꽃 등 정교한 무늬로 백제 금속 공예의 뛰어난 솜씨를 보여 줘요.',
       relic:'r12'
@@ -719,13 +704,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s5c1', stage:4, n:13, kind:'choice', title:'별을 보던 첨성대', svg:ART.cheomseongdae,
       question:'신라 선덕여왕 때 경주에 세운, 별을 관측하던 천문대로 알려진 돌 구조물은?',
-      options:[ '첨성대', '석가탑', '팔만대장경', '수원 화성' ],
+      options:[ '첨성대', '석가탑', '수원 화성', '팔만대장경' ],
       answer:0,
       hint:'병 모양으로 돌을 쌓아 올렸어요. 가운데에 네모난 창문이 있고, 꼭대기에는 우물 정(井) 자 모양 돌이 있어요.',
       wrongNotes:{
         '1': '석가탑은 불국사에 있는 3층 석탑이에요.',
-        '2': '팔만대장경은 고려 때 만든 목판 불교 경전이에요.',
-        '3': '수원 화성은 조선 정조 때 쌓은 성곽이에요.'
+        '2': '수원 화성은 조선 정조 때 쌓은 성곽이에요.',
+        '3': '팔만대장경은 고려 때 만든 목판 불교 경전이에요.'
       },
       explain:'첨성대는 신라 선덕여왕 때 경주에 세운 천문대로, 동양에서 가장 오래된 천문대 가운데 하나예요.',
       relic:'r13'
@@ -733,13 +718,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s5c2', stage:4, n:14, kind:'choice', title:'신라 금관의 나뭇가지 장식', svg:ART.goldcrown,
       question:'신라 왕과 귀족의 무덤에서 나온, 나뭇가지·사슴뿔 모양 장식이 달린 유물은?',
-      options:[ '금관', '고인돌', '빗살무늬 토기', '직지심체요절' ],
-      answer:0,
+      options:[ '직지심체요절', '금관', '빗살무늬 토기', '고인돌' ],
+      answer:1,
       hint:'경주 금관총·천마총 같은 신라의 큰 무덤에서 나왔어요. 황금으로 반짝이지요.',
       wrongNotes:{
-        '1': '고인돌은 청동기 시대의 돌무덤이에요.',
+        '0': '직지심체요절은 고려 때 금속 활자로 찍은 책이에요.',
         '2': '빗살무늬 토기는 신석기 시대의 그릇이에요.',
-        '3': '직지심체요절은 고려 때 금속 활자로 찍은 책이에요.'
+        '3': '고인돌은 청동기 시대의 돌무덤이에요.'
       },
       explain:'신라 금관은 황금 판에 나뭇가지와 사슴뿔 모양 장식을 세우고, 곱은옥과 금 장식을 달았어요. 신라 지배자의 권위를 보여 주지요.',
       relic:'r14'
@@ -747,13 +732,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s5c3', stage:4, n:15, kind:'choice', title:'철의 나라 가야', svg:ART.gayaarmor,
       question:'철이 많이 나서 철로 무기와 농기구를 만들고, 이웃 나라에 팔기도 한 나라는?',
-      options:[ '가야', '고조선', '발해', '고려' ],
-      answer:0,
+      options:[ '고려', '발해', '가야', '고조선' ],
+      answer:2,
       hint:'낙동강 아래쪽에 여러 나라가 모여 있었어요. 철판으로 만든 갑옷과 투구를 만들었지요.',
       wrongNotes:{
-        '1': '고조선은 청동기 문화를 바탕으로 세워진 우리나라 최초의 나라예요.',
-        '2': '발해는 고구려를 이어 대조영이 세운 나라예요.',
-        '3': '고려는 고려청자와 팔만대장경을 남긴 나라예요.'
+        '0': '고려는 고려청자와 팔만대장경을 남긴 나라예요.',
+        '1': '발해는 고구려를 이어 대조영이 세운 나라예요.',
+        '3': '고조선은 청동기 문화를 바탕으로 세워진 우리나라 최초의 나라예요.'
       },
       explain:'가야는 낙동강 하류의 풍부한 철로 무기·농기구·철갑옷을 만들고 덩이쇠를 화폐처럼 썼어요. 철을 이웃 나라에 팔기도 했지요.',
       relic:'r15'
@@ -761,13 +746,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s6c1', stage:5, n:16, kind:'choice', title:'불국사 석가탑과 석굴암', svg:ART.seokgatap,
       question:'통일신라 때 경주 불국사에 세운, 돌을 층층이 쌓아 올린 3층 석탑의 이름은?',
-      options:[ '석가탑', '첨성대', '무령왕릉', '광개토대왕비' ],
-      answer:0,
+      options:[ '첨성대', '무령왕릉', '광개토대왕비', '석가탑' ],
+      answer:3,
       hint:'불국사 대웅전 앞에 다보탑과 나란히 서 있어요. 석가여래의 사리를 모신 탑이에요.',
       wrongNotes:{
-        '1': '첨성대는 별을 관측하던 천문대예요.',
-        '2': '무령왕릉은 백제의 벽돌 무덤이에요.',
-        '3': '광개토대왕비는 고구려의 비석이에요.'
+        '0': '첨성대는 별을 관측하던 천문대예요.',
+        '1': '무령왕릉은 백제의 벽돌 무덤이에요.',
+        '2': '광개토대왕비는 고구려의 비석이에요.'
       },
       explain:'석가탑은 불국사에 있는 3층 석탑으로, 석가여래의 사리를 모셨어요. 불국사와 석굴암은 통일신라 불교 문화의 걸작으로 유네스코 세계유산이에요.',
       relic:'r16'
@@ -775,13 +760,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s6c2', stage:5, n:17, kind:'choice', title:'발해의 연꽃무늬 수막새', svg:ART.rooftile,
       question:'발해의 궁궐터에서 나온, 고구려 문화를 이어받았음을 보여 주는 지붕 기와는?',
-      options:[ '연꽃무늬 수막새', '빗살무늬 토기', '비파형 동검', '고려 청자' ],
-      answer:0,
+      options:[ '빗살무늬 토기', '연꽃무늬 수막새', '고려 청자', '비파형 동검' ],
+      answer:1,
       hint:'지붕의 끝을 장식하는 둥근 기와예요. 고구려 터에서 나오는 기와와 무늬가 아주 비슷해요.',
       wrongNotes:{
-        '1': '빗살무늬 토기는 신석기 시대의 그릇이에요.',
-        '2': '비파형 동검은 청동기 시대의 검으로 주로 고조선 지역에서 나왔어요.',
-        '3': '고려 청자는 고려 시대에 만든 도자기예요.'
+        '0': '빗살무늬 토기는 신석기 시대의 그릇이에요.',
+        '2': '고려 청자는 고려 시대에 만든 도자기예요.',
+        '3': '비파형 동검은 청동기 시대의 검으로 주로 고조선 지역에서 나왔어요.'
       },
       explain:'발해는 698년 대조영이 고구려 사람들을 이끌고 세운 나라예요. 궁궐터에서 나온 연꽃무늬 수막새와 온돌 시설은 발해가 고구려의 문화를 이어받았음을 보여 줘요.',
       relic:'r17'
@@ -789,12 +774,12 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s6c3', stage:5, n:18, kind:'choice', title:'바다의 왕 장보고', svg:ART.ship,
       question:'통일신라 때 전남 완도에 청해진을 세우고 바다 무역을 이끈 인물은?',
-      options:[ '장보고', '대조영', '김정호', '세종대왕' ],
+      options:[ '장보고', '김정호', '대조영', '세종대왕' ],
       answer:0,
       hint:'당나라와 일본을 오가는 배들의 안전을 지켜 주었어요. 완도에 청해진을 세웠지요.',
       wrongNotes:{
-        '1': '대조영은 고구려 사람들을 이끌고 발해를 세웠어요.',
-        '2': '김정호는 조선 후기에 대동여지도를 만들었어요.',
+        '1': '김정호는 조선 후기에 대동여지도를 만들었어요.',
+        '2': '대조영은 고구려 사람들을 이끌고 발해를 세웠어요.',
         '3': '세종대왕은 훈민정음을 만든 조선의 임금이에요.'
       },
       explain:'장보고는 완도에 청해진을 세워 해적을 물리치고, 당·일본과 바다 무역을 활발히 이끌었어요.',
@@ -803,12 +788,12 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s7c1', stage:6, n:19, kind:'choice', title:'고려청자 상감 기법', svg:ART.celadon,
       question:'고려 청자에 무늬를 새긴 뒤 다른 흙을 채워 넣어 무늬를 나타내는 기법은?',
-      options:[ '상감 기법', '금속 활자', '목판 인쇄', '거중기' ],
-      answer:0,
+      options:[ '금속 활자', '목판 인쇄', '상감 기법', '거중기' ],
+      answer:2,
       hint:'그릇 표면을 파서 홈을 만들고, 흰 흙이나 검은 흙을 채워 넣어요. 그래서 무늬가 또렷하게 보여요.',
       wrongNotes:{
-        '1': '금속 활자는 쇠붙이로 글자를 만들어 책을 찍는 방법이에요.',
-        '2': '목판 인쇄는 나무 판에 글자를 새겨 찍는 방법이에요.',
+        '0': '금속 활자는 쇠붙이로 글자를 만들어 책을 찍는 방법이에요.',
+        '1': '목판 인쇄는 나무 판에 글자를 새겨 찍는 방법이에요.',
         '3': '거중기는 무거운 물건을 들어 올리는 기계로, 조선 정약용이 만들었어요.'
       },
       explain:'고려 중기부터 청자에 상감 기법을 써서 무늬를 새겼어요. 흰 흙과 검은 흙을 채워 넣어 무늬가 비취빛 바탕 위에 또렷하게 보이지요.',
@@ -817,13 +802,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s7c2', stage:6, n:20, kind:'choice', title:'팔만대장경과 부처의 힘', svg:ART.tripitaka,
       question:'몽골의 침입을 부처님의 힘으로 막으려고 고려 사람들이 만든 목판 불교 경전은?',
-      options:[ '팔만대장경', '직지심체요절', '훈민정음', '삼국사기' ],
-      answer:0,
+      options:[ '삼국사기', '직지심체요절', '훈민정음', '팔만대장경' ],
+      answer:3,
       hint:'합천 해인사에 보관되어 있어요. 목판이 8만여 장이라서 이런 이름이 붙었지요.',
       wrongNotes:{
+        '0': '삼국사기는 신라·고구려·백제의 역사를 적은 책이에요.',
         '1': '직지심체요절은 금속 활자로 찍은 책이에요.',
-        '2': '훈민정음은 조선 세종대왕이 만든 우리 글자예요.',
-        '3': '삼국사기는 신라·고구려·백제의 역사를 적은 책이에요.'
+        '2': '훈민정음은 조선 세종대왕이 만든 우리 글자예요.'
       },
       explain:'고려는 몽골 침입을 부처의 힘으로 이겨 내려고 팔만대장경을 만들었어요. 목판은 지금도 합천 해인사에 보관되어 있어요.',
       relic:'r20'
@@ -831,13 +816,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s7c3', stage:6, n:21, kind:'choice', title:'금속 활자 직지심체요절', svg:ART.jikji,
       question:'고려 말 청주 흥덕사에서 금속 활자로 찍어 낸, 현존하는 세계에서 가장 오래된 금속 활자본은?',
-      options:[ '직지심체요절', '팔만대장경', '무구정광대다라니경', '훈민정음' ],
-      answer:0,
+      options:[ '팔만대장경', '훈민정음', '직지심체요절', '무구정광대다라니경' ],
+      answer:2,
       hint:'1377년에 찍었어요. 지금은 프랑스 국립도서관에 보관되어 있지요.',
       wrongNotes:{
-        '1': '팔만대장경은 목판에 새겨 찍은 불교 경전이에요.',
-        '2': '무구정광대다라니경은 통일신라 때 만든 목판 인쇄물이에요.',
-        '3': '훈민정음은 조선 세종 때 만든 한글 책이에요.'
+        '0': '팔만대장경은 목판에 새겨 찍은 불교 경전이에요.',
+        '1': '훈민정음은 조선 세종 때 만든 한글 책이에요.',
+        '3': '무구정광대다라니경은 통일신라 때 만든 목판 인쇄물이에요.'
       },
       explain:'직지심체요절은 1377년 청주 흥덕사에서 금속 활자로 찍었어요. 현존하는 세계에서 가장 오래된 금속 활자본으로 유네스코 세계기록유산이에요.',
       relic:'r21'
@@ -845,13 +830,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s8c1', stage:7, n:22, kind:'choice', title:'세종대왕과 훈민정음', svg:ART.hunmin,
       question:'세종대왕이 백성들이 누구나 쉽게 읽고 쓸 수 있도록 새로 만든 글자는?',
-      options:[ '훈민정음(한글)', '이두', '향찰', '금속 활자' ],
-      answer:0,
+      options:[ '향찰', '훈민정음(한글)', '금속 활자', '이두' ],
+      answer:1,
       hint:'1443년에 만들고, 1446년에 책으로 펴냈어요. 《훈민정음》이라는 책의 이름이 곧 글자 이름이 되었지요.',
       wrongNotes:{
-        '1': '이두는 한자를 빌려 우리말을 적던 옛 글쓰기 방식이에요.',
-        '2': '향찰도 신라 때 한자로 우리말을 적던 방식이에요.',
-        '3': '금속 활자는 글자를 찍는 도구이지, 새로 만든 글자가 아니에요.'
+        '0': '향찰도 신라 때 한자로 우리말을 적던 방식이에요.',
+        '2': '금속 활자는 글자를 찍는 도구이지, 새로 만든 글자가 아니에요.',
+        '3': '이두는 한자를 빌려 우리말을 적던 옛 글쓰기 방식이에요.'
       },
       explain:'세종대왕은 1443년 훈민정음을 만들고 1446년에 반포했어요. 오늘날 우리가 쓰는 한글이 바로 훈민정음이에요.',
       relic:'r22'
@@ -859,13 +844,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s8c2', stage:7, n:23, kind:'choice', title:'세종의 과학 기구 측우기', svg:ART.raingauge,
       question:'세종 때 장영실이 만들어, 비가 얼마나 왔는지 재는 데 쓴 기구는?',
-      options:[ '측우기', '앙부일구', '거중기', '거북선' ],
+      options:[ '측우기', '거북선', '앙부일구', '거중기' ],
       answer:0,
       hint:'비가 온 뒤 대나무 자로 물의 높이를 쟀어요. 세계에서 처음으로 만든 강우량 측정 기구예요.',
       wrongNotes:{
-        '1': '앙부일구는 해 그림자로 시간을 재는 해시계예요.',
-        '2': '거중기는 조선 정약용이 만든 무거운 물건을 들어 올리는 기계예요.',
-        '3': '거북선은 임진왜란 때 이순신 장군이 활약한 철갑선이에요.'
+        '1': '거북선은 임진왜란 때 이순신 장군이 활약한 철갑선이에요.',
+        '2': '앙부일구는 해 그림자로 시간을 재는 해시계예요.',
+        '3': '거중기는 조선 정약용이 만든 무거운 물건을 들어 올리는 기계예요.'
       },
       explain:'측우기는 세종 때 장영실이 만든 비의 양을 재는 기구로, 세계에서 가장 먼저 만든 강우량 측정 기구예요.',
       relic:'r23'
@@ -873,13 +858,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s8c3', stage:7, n:24, kind:'choice', title:'이순신 장군과 거북선', svg:ART.turtleship,
       question:'임진왜란 때 이순신 장군이 이끈 수군이 타고 왜군을 물리친, 철갑으로 덮인 배는?',
-      options:[ '거북선', '판옥선', '청해진 무역선', '화차' ],
-      answer:0,
+      options:[ '판옥선', '화차', '청해진 무역선', '거북선' ],
+      answer:3,
       hint:'등이 거북처럼 생겼고, 앞머리에는 용머리가 있어 연기를 뿜었어요.',
       wrongNotes:{
-        '1': '판옥선은 조선 수군의 기본 군함이지만, 철갑으로 덮지는 않았어요.',
-        '2': '청해진 무역선은 통일신라 장보고의 바다 무역 배예요.',
-        '3': '화차는 조선의 신기전을 여러 발 쏘던 수레예요.'
+        '0': '판옥선은 조선 수군의 기본 군함이지만, 철갑으로 덮지는 않았어요.',
+        '1': '화차는 조선의 신기전을 여러 발 쏘던 수레예요.',
+        '2': '청해진 무역선은 통일신라 장보고의 바다 무역 배예요.'
       },
       explain:'거북선은 등에 철판과 쇠뿔을 달고, 앞의 용머리에서 연기를 뿜어 왜군을 놀라게 했어요. 이순신 장군은 거북선을 이끌고 한산도 등에서 큰 승리를 거두었지요.',
       relic:'r24'
@@ -887,12 +872,12 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s9c1', stage:8, n:25, kind:'choice', title:'정조의 수원 화성', svg:ART.hwaseong,
       question:'조선 정조가 아버지 사도세자의 무덤을 옮긴 자리에 짓게 한, 거중기를 이용해 만든 성곽은?',
-      options:[ '수원 화성', '한양 도성', '첨성대', '독립신문' ],
-      answer:0,
+      options:[ '한양 도성', '첨성대', '수원 화성', '독립신문' ],
+      answer:2,
       hint:'지금 경기도 수원에 있어요. 정약용이 만든 거중기로 무거운 돌을 들어 올려 쌓았지요.',
       wrongNotes:{
-        '1': '한양 도성은 조선 초기에 서울을 둘러싸고 쌓은 성곽이에요.',
-        '2': '첨성대는 신라의 천문대예요.',
+        '0': '한양 도성은 조선 초기에 서울을 둘러싸고 쌓은 성곽이에요.',
+        '1': '첨성대는 신라의 천문대예요.',
         '3': '독립신문은 1896년에 창간한 신문이에요.'
       },
       explain:'수원 화성은 정조가 1794~1796년에 쌓은 성곽으로, 정약용이 고안한 거중기를 이용했어요. 과학과 건축 기술이 잘 어우러진 유산으로 유네스코 세계유산이에요.',
@@ -901,13 +886,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s9c2', stage:8, n:26, kind:'choice', title:'김정호의 대동여지도', svg:ART.map,
       question:'조선 후기 김정호가 전국을 22첩으로 나누어 목판에 새긴 지도는?',
-      options:[ '대동여지도', '직지심체요절', '조선왕조실록', '훈민정음' ],
-      answer:0,
+      options:[ '조선왕조실록', '대동여지도', '훈민정음', '직지심체요절' ],
+      answer:1,
       hint:'10리마다 눈금을 새겼고, 산줄기·하천·도로를 자세히 그렸어요. 한 장씩 이어 붙이면 큰 지도가 돼요.',
       wrongNotes:{
-        '1': '직지심체요절은 고려의 금속 활자본 책이에요.',
-        '2': '조선왕조실록은 조선 시대 임금들의 기록이에요.',
-        '3': '훈민정음은 세종대왕이 만든 글자와 그 책이에요.'
+        '0': '조선왕조실록은 조선 시대 임금들의 기록이에요.',
+        '2': '훈민정음은 세종대왕이 만든 글자와 그 책이에요.',
+        '3': '직지심체요절은 고려의 금속 활자본 책이에요.'
       },
       explain:'대동여지도는 1861년 김정호가 만든 지도로, 목판에 새겨 여러 장으로 찍었어요. 산줄기와 하천, 도로와 10리 눈금이 자세히 그려져 있어요.',
       relic:'r26'
@@ -915,13 +900,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s9c3', stage:8, n:27, kind:'choice', title:'서재필과 독립신문', svg:ART.newspaper,
       question:'1896년 서재필이 창간한, 우리나라 최초의 민간 신문은?',
-      options:[ '독립신문', '대동여지도', '조선왕조실록', '반계수록' ],
-      answer:0,
+      options:[ '대동여지도', '반계수록', '조선왕조실록', '독립신문' ],
+      answer:3,
       hint:'한글로 쓴 신문이었어요. 정부가 아니라 민간에서 처음으로 펴냈지요.',
       wrongNotes:{
-        '1': '대동여지도는 김정호가 만든 지도예요.',
-        '2': '조선왕조실록은 조선 시대 역사를 기록한 책이에요.',
-        '3': '반계수록은 조선 후기 유형원이 쓴 책이에요.'
+        '0': '대동여지도는 김정호가 만든 지도예요.',
+        '1': '반계수록은 조선 후기 유형원이 쓴 책이에요.',
+        '2': '조선왕조실록은 조선 시대 역사를 기록한 책이에요.'
       },
       explain:'독립신문은 1896년 서재필이 창간한 최초의 민간 신문이에요. 한글과 영어로 만들어 나라의 독립과 새로운 문물을 알렸지요.',
       relic:'r27'
@@ -929,13 +914,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s10c1', stage:9, n:28, kind:'choice', title:'전봉준과 동학 농민 운동', svg:ART.drum,
       question:'1894년 전봉준을 중심으로 탐관오리를 몰아내고 외세를 물리치려고 일어난 농민 운동은?',
-      options:[ '동학 농민 운동', '3·1 운동', '4·19 혁명', '6·25 전쟁' ],
+      options:[ '동학 농민 운동', '3·1 운동', '6·25 전쟁', '4·19 혁명' ],
       answer:0,
       hint:'고부에서 시작되었어요. “보국안민”, “제폭구민”을 외치며 농민들이 봉기했지요.',
       wrongNotes:{
         '1': '3·1 운동은 1919년 일제에 맞서 독립을 외친 만세운동이에요.',
-        '2': '4·19 혁명은 1960년 부정 선거에 맞서 학생과 시민이 일어난 사건이에요.',
-        '3': '6·25 전쟁은 1950년에 시작된 전쟁이에요.'
+        '2': '6·25 전쟁은 1950년에 시작된 전쟁이에요.',
+        '3': '4·19 혁명은 1960년 부정 선거에 맞서 학생과 시민이 일어난 사건이에요.'
       },
       explain:'동학 농민 운동은 1894년 전봉준이 이끄는 농민들이 일어나 탐관오리를 몰아내고 농민의 권리를 지키려 한 운동이에요. 집강소를 세워 마을을 다스리기도 했지요.',
       relic:'r28'
@@ -943,12 +928,12 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s10c2', stage:9, n:29, kind:'choice', title:'1919년 3·1 운동', svg:ART.declaration,
       question:'1919년 3월 1일, 일제에 맞서 독립을 외치며 전국 곳곳에서 만세운동을 벌인 사건은?',
-      options:[ '3·1 운동', '동학 농민 운동', '갑오개혁', '8·15 광복' ],
-      answer:0,
+      options:[ '동학 농민 운동', '갑오개혁', '3·1 운동', '8·15 광복' ],
+      answer:2,
       hint:'서울 탑골공원에서 독립선언서를 낭독하며 시작되었어요. “대한 독립 만세!”를 외쳤지요.',
       wrongNotes:{
-        '1': '동학 농민 운동은 1894년에 일어났어요.',
-        '2': '갑오개혁은 1894년 정부가 추진한 개혁이에요.',
+        '0': '동학 농민 운동은 1894년에 일어났어요.',
+        '1': '갑오개혁은 1894년 정부가 추진한 개혁이에요.',
         '3': '8·15 광복은 1945년 일제 지배에서 벗어난 일이에요.'
       },
       explain:'3·1 운동은 1919년 3월 1일 탑골공원에서 독립선언서를 낭독하며 시작된 만세운동이에요. 전국과 해외로 퍼져 대한민국 임시정부가 세워지는 계기가 되었어요.',
@@ -957,13 +942,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     {
       id:'s10c3', stage:9, n:30, kind:'choice', title:'8·15 광복과 태극기', svg:ART.taegukgi,
       question:'1945년 8월 15일, 우리나라가 일제의 지배에서 벗어나 다시 빛을 되찾은 날은?',
-      options:[ '광복절(8·15 광복)', '삼일절', '개천절', '한글날' ],
-      answer:0,
+      options:[ '삼일절', '광복절(8·15 광복)', '한글날', '개천절' ],
+      answer:1,
       hint:'“빛을 되찾다”라는 뜻의 이 날은 8월 15일이에요.',
       wrongNotes:{
-        '1': '삼일절은 3·1 운동이 일어난 3월 1일을 기념하는 날이에요.',
-        '2': '개천절은 단군왕검이 고조선을 세운 날을 기념해요.',
-        '3': '한글날은 세종대왕이 훈민정음을 만든 것을 기념하는 10월 9일이에요.'
+        '0': '삼일절은 3·1 운동이 일어난 3월 1일을 기념하는 날이에요.',
+        '2': '한글날은 세종대왕이 훈민정음을 만든 것을 기념하는 10월 9일이에요.',
+        '3': '개천절은 단군왕검이 고조선을 세운 날을 기념해요.'
       },
       explain:'1945년 8월 15일 우리나라는 35년 동안 이어진 일제의 지배에서 벗어났어요. 이날을 기념해 8월 15일을 광복절로 정했지요.',
       relic:'r30'
@@ -1006,6 +991,29 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
   }
   function findCase(id){ return CASES.find(function(c){ return c.id === id; }) || null; }
   function nextCase(id){ const i = CASES.findIndex(function(c){ return c.id === id; }); return (i >= 0 && i + 1 < CASES.length) ? CASES[i+1] : null; }
+
+  /* ══════════════ 보기 순서 섞기 ══════════════ */
+  // 사건을 열거나 복습 퀴즈를 낼 때마다 4지선다 보기 순서를 무작위로 다시 섞는다.
+  // 정답 번호와 오답별 해설(wrongNotes)도 새 자리에 맞춰 함께 옮겨서,
+  // 해설이 엉뚱한 보기에 붙지 않게 한다.
+  function shuffleChoiceView(c){
+    if (c.kind !== 'choice') return null;
+    const n = c.options.length;
+    const order = [];                       // order[newPos] = 원래 보기 번호
+    for (let i = 0; i < n; i++) order.push(i);
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = order[i]; order[i] = order[j]; order[j] = t;
+    }
+    const options = order.map(function(o){ return c.options[o]; });
+    const answer = order.indexOf(c.answer);
+    const wrongNotes = {};
+    Object.keys(c.wrongNotes || {}).forEach(function(k){
+      const pos = order.indexOf(Number(k));
+      if (pos >= 0) wrongNotes[pos] = c.wrongNotes[k];
+    });
+    return { options: options, answer: answer, wrongNotes: wrongNotes };
+  }
 
   /* ══════════════ 효과음 (Web Audio API · 외부 파일 0) ══════════════ */
   const Snd = (function(){
@@ -1173,10 +1181,12 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
   }
 
   let currentCase = null;
+  let caseChoiceView = null;   // 지금 화면에 그려진 보기 순서(섞인 결과)
 
   function renderCase(id){
     const c = findCase(id); if (!c) return;
     currentCase = c;
+    caseChoiceView = shuffleChoiceView(c);
     const solved = !!S.solved[c.id];
     const st = STAGES[c.stage];
 
@@ -1210,7 +1220,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
       ev.className = 'evidence single';
       ev.innerHTML = c.svg + '<span class="ev-cap">탐정이 직접 그린 현장 그림</span>';
       opts.hidden = false;
-      opts.innerHTML = c.options.map(function(t, i){
+      opts.innerHTML = caseChoiceView.options.map(function(t, i){
         return '<button class="opt" type="button" data-i="' + i + '"' + (solved ? ' disabled' : '') + '>' +
           '<span class="k">' + (i + 1) + '</span><span>' + t + '</span></button>';
       }).join('');
@@ -1224,7 +1234,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
         const b = ev.querySelector('.fig[data-key="' + c.answer + '"]');
         if (b) { b.classList.add('right'); b.querySelector('.mark').textContent = '✓'; }
       } else {
-        const b = opts.querySelector('.opt[data-i="' + c.answer + '"]');
+        const b = opts.querySelector('.opt[data-i="' + caseChoiceView.answer + '"]');
         if (b) b.classList.add('right');
       }
       showSolvedState(c, false);
@@ -1250,14 +1260,15 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
   function answer(val, el){
     const c = currentCase; if (!c) return;
     if (S.solved[c.id]) return;
-    const correct = (val === c.answer);
+    const view = caseChoiceView;
+    const correct = (c.kind === 'compare') ? (val === c.answer) : (val === view.answer);
 
     if (!correct) {
       el.classList.remove('wrong');
       void el.offsetWidth;
       el.classList.add('wrong');
       Snd.wrong();
-      const note = (c.kind === 'compare' ? c.wrongNote : (c.wrongNotes && c.wrongNotes[String(val)])) || '';
+      const note = (c.kind === 'compare' ? c.wrongNote : (view && view.wrongNotes[String(val)])) || '';
       $('caseFeedback').innerHTML =
         '<div class="fb wrong"><span class="fb-t">아깝다! 거의 다 왔어요 💪</span>' +
         (note ? note + ' ' : '') +
@@ -1400,7 +1411,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
   $('printBtn').addEventListener('click', function(){ try { window.print(); } catch(e){} });
 
   /* ══════════════ 랜덤 복습 퀴즈 (30개 사건 전체에서 무작위 출제) ══════════════ */
-  const QZ = { deck: [], lastIdx: -1, done: 0, right: 0, streak: 0, cur: null, firstTry: true, answered: false };
+  const QZ = { deck: [], lastIdx: -1, done: 0, right: 0, streak: 0, cur: null, view: null, firstTry: true, answered: false };
 
   function qzShuffleDeck(){
     const arr = CASES.map(function(_, i){ return i; });
@@ -1419,7 +1430,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     $('quizDone').textContent = QZ.done;
   }
   function qzShow(c){
-    QZ.cur = c; QZ.firstTry = true; QZ.answered = false;
+    QZ.cur = c; QZ.view = shuffleChoiceView(c); QZ.firstTry = true; QZ.answered = false;
     const st = STAGES[c.stage];
     $('quizChip').textContent = '🎲 랜덤 복습 · ' + st.no + ' ' + st.era;
     $('quizNo').textContent = '복습 ' + (QZ.done + 1) + ' · 원래 사건 ' + c.n;
@@ -1441,7 +1452,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
       ev.className = 'evidence single';
       ev.innerHTML = c.svg + '<span class="ev-cap">탐정이 직접 그린 현장 그림</span>';
       opts.hidden = false;
-      opts.innerHTML = c.options.map(function(t, i){
+      opts.innerHTML = QZ.view.options.map(function(t, i){
         return '<button class="opt" type="button" data-i="' + i + '"><span class="k">' + (i + 1) + '</span><span>' + t + '</span></button>';
       }).join('');
       opts.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click', function(){ qzAnswer(parseInt(b.dataset.i, 10), b); }); });
@@ -1450,12 +1461,13 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
   }
   function qzAnswer(val, el){
     const c = QZ.cur; if (!c || QZ.answered) return;
-    const correct = (val === c.answer);
+    const view = QZ.view;
+    const correct = (c.kind === 'compare') ? (val === c.answer) : (val === view.answer);
     if (!correct) {
       QZ.firstTry = false;
       el.classList.remove('wrong'); void el.offsetWidth; el.classList.add('wrong');
       Snd.wrong();
-      const note = (c.kind === 'compare' ? c.wrongNote : (c.wrongNotes && c.wrongNotes[String(val)])) || '';
+      const note = (c.kind === 'compare' ? c.wrongNote : (view && view.wrongNotes[String(val)])) || '';
       $('quizFeedback').innerHTML = '<div class="fb wrong"><span class="fb-t">아깝다! 한 번 더 생각해 봐요 💪</span>' + (note ? note + ' ' : '') + '복습이니까 몇 번이든 다시 골라도 돼요!</div>';
       return;
     }
