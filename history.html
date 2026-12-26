@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="한국사 탐정단">
-<meta name="description" content="초등 한국사 탐정단 — 구석기·신석기·청동기·고조선 9개 사건을 풀며 유물 카드를 모으는 무료 학습 놀이">
-<title>🕵️ 한국사 탐정단 · 초등 한국사 9사건</title>
+<meta name="description" content="초등 한국사 탐정단 — 구석기부터 광복까지 10단계 30개 사건을 풀며 유물 카드를 모으는 무료 학습 놀이">
+<title>🕵️ 한국사 탐정단 · 초등 한국사 30사건</title>
 <style>
 /* ── tokens ───────────────────────────────────────────── */
 :root{
@@ -83,9 +83,9 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
 .ebs-go{flex:none;font-size:11px;font-weight:800;color:#fff;background:var(--forest);padding:6px 10px;border-radius:9px;white-space:nowrap}
 
 /* ── stage seg ────────────────────────────────────────── */
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#E9E1CE;padding:4px;border-radius:16px;margin-top:14px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;background:#E9E1CE;padding:4px;border-radius:16px;margin-top:14px}
 .seg-i{border-radius:12px;padding:7px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;transition:background .2s,color .2s;min-width:0}
-.seg-i .seg-top{font-size:9.5px;font-weight:700;color:#7C7765;letter-spacing:-.01em;white-space:nowrap}
+.seg-i .seg-top{display:block;max-width:100%;font-size:9.5px;font-weight:700;color:#7C7765;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg-i b{font-size:12.5px;font-weight:800;color:#4E5548;letter-spacing:-.02em;white-space:nowrap}
 .seg-i .seg-sub{font-size:9.5px;font-weight:800;color:#8A8470;white-space:nowrap}
 .seg-i.on{background:var(--forest);box-shadow:0 6px 14px -8px rgba(31,77,58,.8)}
@@ -93,9 +93,23 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
 .seg-i.on b{color:#fff}
 .seg-i.on .seg-sub{color:rgba(255,255,255,.78)}
 .seg-i.locked{opacity:.8}
+@media (max-width:959px){
+  .seg{display:flex;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .seg-i{flex:0 0 120px;scroll-snap-align:center}
+}
 .stage-desc{font-size:12px;font-weight:700;color:var(--ink2);margin-top:12px;letter-spacing:-.01em;word-break:keep-all}
 .stage-note{font-size:12px;font-weight:800;color:var(--gold);margin-top:10px;word-break:keep-all}
 .stage-note:empty{display:none}
+
+/* ── random review button ─────────────────────────────── */
+.review-btn{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:11px 12px;border-radius:16px;background:linear-gradient(120deg,#FBF0D8,#F3E4C2);border:1.5px solid var(--gold-line);box-shadow:var(--sh-sm);text-align:left;transition:transform .12s,border-color .15s}
+.review-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.review-btn:active{transform:scale(.985)}
+.review-btn .rb-ic{width:40px;height:40px;border-radius:12px;background:var(--forest);color:#fff;display:grid;place-items:center;font-size:19px;flex:none}
+.review-btn .rb-tx{flex:1;min-width:0}
+.review-btn .rb-tx b{display:block;font-size:14px;font-weight:800;color:var(--forest);letter-spacing:-.02em}
+.review-btn .rb-tx span{display:block;font-size:11px;font-weight:700;color:var(--ink2);margin-top:2px;word-break:keep-all}
+.review-btn .rb-go{flex:none;font-size:12px;font-weight:800;color:#fff;background:var(--gold);padding:6px 10px;border-radius:9px;white-space:nowrap}
 
 /* ── case list ────────────────────────────────────────── */
 .caselist{display:flex;flex-direction:column;gap:9px;margin-top:10px}
@@ -255,17 +269,23 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     <!-- ══════════ 수사 (사건 풀기) ══════════ -->
     <section class="tab on" id="tab-case">
       <div id="viewHome">
-        <div class="eyebrow">CASE FILE · 초등 한국사 9사건</div>
-        <h1 class="title">🕵️ <em>한국사 탐정단</em><small>석기 탐정 → 토기 탐정 → 청동 탐정! 9개 사건을 해결하고 유물 카드를 모아 봐요.</small></h1>
+        <div class="eyebrow">CASE FILE · 초등 한국사 30사건</div>
+        <h1 class="title">🕵️ <em>한국사 탐정단</em><small>구석기 탐정부터 근현대 탐정까지 10단계! 30개 사건을 해결하고 유물 카드를 모아 봐요.</small></h1>
         <div class="progline">
           <div class="prog"><i id="progFill"></i></div>
-          <span class="prog-txt"><b id="progNum">0</b> / 9 사건</span>
+          <span class="prog-txt"><b id="progNum">0</b> / 30 사건</span>
         </div>
         <div class="stats">
-          <div class="stat"><b id="statSolved">0/9</b><span>해결한 사건</span></div>
-          <div class="stat"><b id="statRelics">0/9</b><span>모은 유물</span></div>
+          <div class="stat"><b id="statSolved">0/30</b><span>해결한 사건</span></div>
+          <div class="stat"><b id="statRelics">0/30</b><span>모은 유물</span></div>
           <div class="stat"><b id="statPts">0P</b><span>모은 포인트</span></div>
         </div>
+
+        <button class="review-btn" id="openQuiz" type="button">
+          <span class="rb-ic">🎲</span>
+          <span class="rb-tx"><b>랜덤 복습 퀴즈</b><span>30개 사건 전체에서 무작위로 뽑아 몇 번이고 다시 풀어요! (포인트는 그대로)</span></span>
+          <span class="rb-go">시작 →</span>
+        </button>
 
         <a class="ebs" href="https://primary.ebs.co.kr/course/view?courseId=100007163&amp;left=series" target="_blank" rel="noopener">
           <span class="ebs-ic">🎬</span>
@@ -288,7 +308,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
         <article class="sheet" id="sheet">
           <div class="solved-stamp" id="solvedStamp" hidden><span>수사<br>완료</span></div>
           <div class="sheet-head">
-            <span class="sheet-no" id="caseNo">사건 1 / 9</span>
+            <span class="sheet-no" id="caseNo">사건 1 / 30</span>
             <h2 class="sheet-title" id="caseTitle"></h2>
           </div>
           <p class="q" id="caseQuestion"></p>
@@ -300,15 +320,41 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
           <div class="next-row"><button class="btn-primary" id="nextCaseBtn" type="button" hidden>다음 사건 →</button></div>
         </article>
       </div>
+
+      <div id="viewQuiz" hidden>
+        <div class="case-top">
+          <button class="back-btn" id="quizBack" type="button">← 사건 목록</button>
+          <span class="case-chip" id="quizChip">🎲 랜덤 복습 퀴즈</span>
+        </div>
+        <div class="stats" style="margin-top:0;">
+          <div class="stat"><b id="quizStreak">0</b><span>연속 정답</span></div>
+          <div class="stat"><b id="quizRight">0</b><span>한 번에 맞힘</span></div>
+          <div class="stat"><b id="quizDone">0</b><span>푼 문제</span></div>
+        </div>
+        <article class="sheet" id="quizSheet" style="margin-top:12px;">
+          <div class="sheet-head">
+            <span class="sheet-no" id="quizNo">복습 1</span>
+            <h2 class="sheet-title" id="quizTitle"></h2>
+          </div>
+          <p class="q" id="quizQuestion"></p>
+          <div id="quizEvidence"></div>
+          <div class="hint-row" id="quizHintRow"><button class="hint-btn" id="quizHintBtn" type="button">💡 힌트 보기</button></div>
+          <div class="hint-box" id="quizHintBox" hidden></div>
+          <div class="opts" id="quizOptions"></div>
+          <div class="feedback" id="quizFeedback"></div>
+          <div class="next-row"><button class="btn-primary" id="quizNext" type="button" hidden>다음 문제 →</button></div>
+        </article>
+        <p class="tip">🎲 복습 퀴즈는 30개 사건 전체에서 무작위로 나와요. 점수(포인트)는 그대로이고, 몇 번이고 다시 풀 수 있어요!</p>
+      </div>
     </section>
 
     <!-- ══════════ 탐정 수첩 (유물 도감) ══════════ -->
     <section class="tab" id="tab-book">
-      <div class="eyebrow">DETECTIVE NOTEBOOK · 9 RELICS</div>
+      <div class="eyebrow">DETECTIVE NOTEBOOK · 30 RELICS</div>
       <h1 class="title">📔 탐정 <em>수첩</em><small>사건을 해결할 때마다 유물 카드가 한 장씩 열려요.</small></h1>
       <div class="progline">
         <div class="prog"><i id="bookFill"></i></div>
-        <span class="prog-txt"><b id="bookNum">0</b> / 9 수집</span>
+        <span class="prog-txt"><b id="bookNum">0</b> / 30 수집</span>
       </div>
       <div class="relic-grid" id="relicGrid"></div>
       <p class="tip">잠긴 카드는 사건을 풀면 저절로 열려요. 카드마다 유물 그림과 핵심 설명이 한 줄씩 들어 있어요.</p>
@@ -317,15 +363,15 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     <!-- ══════════ 수석 탐정 임명장 ══════════ -->
     <section class="tab" id="tab-cert">
       <div class="eyebrow">CERTIFICATE · 수석 한국사 탐정</div>
-      <h1 class="title">🎖️ 수석 <em>탐정 임명장</em><small>9개 사건을 모두 해결하면 임명장이 열려요.</small></h1>
+      <h1 class="title">🎖️ 수석 <em>탐정 임명장</em><small>30개 사건을 모두 해결하면 임명장이 열려요.</small></h1>
 
       <div class="cert-lock" id="certLock">
         <div class="em">🔒🎖️</div>
         <h3>아직 임명장이 잠겨 있어요</h3>
-        <p>사건을 하나씩 풀어 보세요. 9개를 모두 해결하면 여기에 <b>수석 한국사 탐정 임명장</b>이 나타나요!</p>
+        <p>사건을 하나씩 풀어 보세요. 30개를 모두 해결하면 여기에 <b>수석 한국사 탐정 임명장</b>이 나타나요!</p>
         <div class="progline">
           <div class="prog"><i id="certFill"></i></div>
-          <span class="prog-txt"><b id="certCnt">0 / 9</b></span>
+          <span class="prog-txt"><b id="certCnt">0 / 30</b></span>
         </div>
       </div>
 
@@ -335,13 +381,14 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
           <h2>수석 한국사 탐정 임명장</h2>
           <div class="line"></div>
           <div class="who"><span>이름</span><input id="detName" type="text" maxlength="12" value="탐정 대원" aria-label="탐정 이름" spellcheck="false" autocomplete="off"><span>대원</span></div>
-          <p class="body">위 대원은 <b>한국사 탐정단</b>의 9개 사건을 모두 해결하고, 뛰어난 수사 실력과 끈기를 보여 주었으므로 이에 <b>수석 한국사 탐정</b>으로 임명합니다.</p>
+          <p class="body">위 대원은 <b>한국사 탐정단</b>의 30개 사건을 모두 해결하고, 뛰어난 수사 실력과 끈기를 보여 주었으므로 이에 <b>수석 한국사 탐정</b>으로 임명합니다.</p>
           <div class="date" id="certDate"></div>
           <div class="sign">한국사 탐정단 단장</div>
           <div class="seal">임명</div>
         </div>
         <div class="cert-actions">
           <button class="btn-primary" id="printBtn" type="button">🖨️ 인쇄 · PDF 저장</button>
+          <button class="btn-ghost" id="certQuizBtn" type="button">🎲 랜덤 복습 퀴즈</button>
         </div>
         <p class="tip">이름 칸을 눌러 원하는 이름으로 바꿔 보세요. (기본값: 탐정 대원)</p>
       </div>
@@ -384,7 +431,28 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     bipa: '<svg viewBox="0 0 200 170" role="img" aria-label="비파형 동검 그림"><defs><linearGradient id="gBp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9DBEA8"/><stop offset=".5" stop-color="#6E9C85"/><stop offset="1" stop-color="#4E7A66"/></linearGradient></defs><ellipse cx="100" cy="158" rx="40" ry="7" fill="#243027" opacity=".10"/><path d="M100 10 C 108 34 116 58 118 82 C 119 96 130 98 132 112 C 134 126 122 132 114 128 L 100 146 L 86 128 C 78 132 66 126 68 112 C 70 98 81 96 82 82 C 84 58 92 34 100 10 Z" fill="url(#gBp)" stroke="#335244" stroke-width="4" stroke-linejoin="round"/><path d="M100 24 L 100 132" stroke="#DDEBE1" stroke-width="3" opacity=".7" stroke-linecap="round"/><path d="M90 142 L 110 142 L 114 162 L 86 162 Z" fill="#5B846F" stroke="#335244" stroke-width="4" stroke-linejoin="round"/><path d="M90 152 L 110 152" stroke="#335244" stroke-width="2.5" opacity=".6"/></svg>',
     stoneSword: '<svg viewBox="0 0 200 170" role="img" aria-label="돌검 그림"><defs><linearGradient id="gSd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D3D8DC"/><stop offset="1" stop-color="#8A949C"/></linearGradient></defs><ellipse cx="100" cy="158" rx="40" ry="7" fill="#243027" opacity=".10"/><path d="M100 12 C 114 40 122 74 118 108 C 116 126 108 138 100 144 C 92 138 84 126 82 108 C 78 74 86 40 100 12 Z" fill="url(#gSd)" stroke="#5F6A73" stroke-width="4" stroke-linejoin="round"/><path d="M100 30 L 100 126" stroke="#FFFFFF" stroke-width="3" opacity=".5" stroke-linecap="round"/><path d="M92 56 L 100 46 L 108 56 M88 84 L 100 72 L 112 84" fill="none" stroke="#5F6A73" stroke-width="2" opacity=".45"/><path d="M88 144 L 112 144 L 114 162 L 86 162 Z" fill="#C2A882" stroke="#6E5B42" stroke-width="4" stroke-linejoin="round"/><path d="M88 152 L 112 152 M87 158 L 113 158" stroke="#6E5B42" stroke-width="2.5"/></svg>',
     dolmen: '<svg viewBox="0 0 240 170" role="img" aria-label="고인돌 그림"><circle cx="30" cy="32" r="14" fill="#F0C56A"/><path d="M0 148 Q 120 132 240 148 L240 170 L0 170 Z" fill="#A9BE97"/><path d="M52 92 L 120 92 L 118 138 L 54 138 Z" fill="#B8B2A0" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><path d="M30 74 L 204 62 L 212 84 L 34 96 Z" fill="#CFC8B4" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><path d="M34 96 L 34 108 L 212 96 L 212 84 Z" fill="#A9A390" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><path d="M78 108 L 98 106 L 100 140 L 80 142 Z" fill="#ABA593" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><path d="M130 104 L 150 102 L 152 138 L 132 140 Z" fill="#ABA593" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><g fill="#5E5140"><circle cx="208" cy="128" r="5"/><path d="M208 133 L 208 148 M200 138 L 216 138" stroke="#5E5140" stroke-width="4" stroke-linecap="round"/></g><path d="M40 142 l4 -10 l4 10 M170 140 l4 -10 l4 10 M114 142 l4 -8 l4 8" fill="none" stroke="#4F7A45" stroke-width="3" stroke-linecap="round"/></svg>',
-    law: '<svg viewBox="0 0 240 170" role="img" aria-label="고조선 8조법 두루마리 그림"><circle cx="204" cy="32" r="15" fill="#F0C56A"/><path d="M14 76 L 60 34 L 96 70 L 132 36 L 206 78 L 206 98 L 14 98 Z" fill="#93AE8F" stroke="#5E7A5A" stroke-width="4" stroke-linejoin="round"/><rect x="40" y="78" width="160" height="70" rx="8" fill="#FBF3DE" stroke="#B79B62" stroke-width="4"/><ellipse cx="40" cy="113" rx="9" ry="35" fill="#E7D6AE" stroke="#B79B62" stroke-width="4"/><ellipse cx="200" cy="113" rx="9" ry="35" fill="#E7D6AE" stroke="#B79B62" stroke-width="4"/><text x="120" y="104" text-anchor="middle" font-size="17" font-weight="800" fill="#5A4326">고조선 8조법</text><g stroke="#8A6B3C" stroke-width="3.5" stroke-linecap="round"><path d="M62 120 H 178"/><path d="M62 133 H 160"/></g><g fill="#C0392B"><circle cx="55" cy="120" r="3"/><circle cx="55" cy="133" r="3"/></g><circle cx="184" cy="138" r="11" fill="#C0392B" opacity=".9"/><text x="184" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFDF7">법</text></svg>'
+    law: '<svg viewBox="0 0 240 170" role="img" aria-label="고조선 8조법 두루마리 그림"><circle cx="204" cy="32" r="15" fill="#F0C56A"/><path d="M14 76 L 60 34 L 96 70 L 132 36 L 206 78 L 206 98 L 14 98 Z" fill="#93AE8F" stroke="#5E7A5A" stroke-width="4" stroke-linejoin="round"/><rect x="40" y="78" width="160" height="70" rx="8" fill="#FBF3DE" stroke="#B79B62" stroke-width="4"/><ellipse cx="40" cy="113" rx="9" ry="35" fill="#E7D6AE" stroke="#B79B62" stroke-width="4"/><ellipse cx="200" cy="113" rx="9" ry="35" fill="#E7D6AE" stroke="#B79B62" stroke-width="4"/><text x="120" y="104" text-anchor="middle" font-size="17" font-weight="800" fill="#5A4326">고조선 8조법</text><g stroke="#8A6B3C" stroke-width="3.5" stroke-linecap="round"><path d="M62 120 H 178"/><path d="M62 133 H 160"/></g><g fill="#C0392B"><circle cx="55" cy="120" r="3"/><circle cx="55" cy="133" r="3"/></g><circle cx="184" cy="138" r="11" fill="#C0392B" opacity=".9"/><text x="184" y="143" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFDF7">법</text></svg>',
+    gwanggaeto: '<svg viewBox="0 0 200 170" role="img" aria-label="광개토대왕비 그림"><defs><linearGradient id="nGwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9D2C0"/><stop offset="1" stop-color="#A39B87"/></linearGradient></defs><ellipse cx="100" cy="158" rx="72" ry="8" fill="#243027" opacity=".10"/><circle cx="30" cy="30" r="14" fill="#F0C56A"/><path d="M40 148 L 160 148 L 152 126 L 48 126 Z" fill="#B3AB98" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><path d="M56 126 C 58 96 62 62 68 36 L 132 36 C 138 62 142 96 144 126 Z" fill="url(#nGwg)" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><path d="M60 36 L 140 36 L 132 14 L 68 14 Z" fill="#C6BFAC" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><path d="M68 30 L 132 30" stroke="#6B6557" stroke-width="2.5" opacity=".5"/><g stroke="#5F594D" stroke-width="2.6" stroke-linecap="round" opacity=".7"><path d="M80 50 V 116"/><path d="M92 50 V 116"/><path d="M104 50 V 116"/><path d="M116 50 V 116"/><path d="M126 54 V 112"/></g><g stroke="#5F594D" stroke-width="2" stroke-linecap="round" opacity=".4"><path d="M84 56 h4 M84 66 h4 M84 76 h4 M84 86 h4 M84 96 h4 M84 106 h4"/><path d="M96 56 h4 M96 66 h4 M96 76 h4 M96 86 h4 M96 96 h4 M96 106 h4"/><path d="M108 56 h4 M108 66 h4 M108 76 h4 M108 86 h4 M108 96 h4 M108 106 h4"/><path d="M120 58 h4 M120 68 h4 M120 78 h4 M120 88 h4 M120 98 h4 M120 108 h4"/></g><path d="M62 96 l-8 -6 M138 74 l8 -5 M70 34 l6 -8" stroke="#7C7565" stroke-width="2.4" stroke-linecap="round" opacity=".6"/></svg>',
+    muryeong: '<svg viewBox="0 0 200 170" role="img" aria-label="벽돌로 만든 무령왕릉 입구 그림"><defs><linearGradient id="nGmr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7A996"/><stop offset="1" stop-color="#8C7F6D"/></linearGradient><pattern id="nPmr" width="28" height="16" patternUnits="userSpaceOnUse"><path d="M0 0 H 28 M0 16 H 28 M14 0 V 16 M0 8 H 14 M14 8 H 28" stroke="#6E6253" stroke-width="2.2" fill="none" opacity=".55"/></pattern></defs><ellipse cx="100" cy="158" rx="70" ry="8" fill="#243027" opacity=".10"/><circle cx="30" cy="30" r="14" fill="#F0C56A"/><path d="M28 150 V 84 C 28 42 60 22 100 22 C 140 22 172 42 172 84 V 150 Z" fill="url(#nGmr)" stroke="#5F5548" stroke-width="4" stroke-linejoin="round"/><path d="M28 150 V 84 C 28 42 60 22 100 22 C 140 22 172 42 172 84 V 150 Z" fill="url(#nPmr)"/><path d="M68 150 V 100 C 68 74 82 62 100 62 C 118 62 132 74 132 100 V 150 Z" fill="#3B342C" stroke="#5F5548" stroke-width="4"/><path d="M86 150 V 110 C 86 96 92 90 100 90 C 108 90 114 96 114 110 V 150 Z" fill="#231E19"/><path d="M58 40 C 70 30 86 26 100 26 C 114 26 130 30 142 40" fill="none" stroke="#D9CFBC" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M24 150 H 176" stroke="#7C7260" stroke-width="4" stroke-linecap="round"/></svg>',
+    incense: '<svg viewBox="0 0 200 170" role="img" aria-label="산과 봉황 모양 뚜껑이 있는 백제 금동대향로 그림"><defs><linearGradient id="nGin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7C471"/><stop offset=".55" stop-color="#B99347"/><stop offset="1" stop-color="#7E8B5E"/></linearGradient></defs><ellipse cx="100" cy="158" rx="56" ry="8" fill="#243027" opacity=".10"/><path d="M60 150 C 44 150 36 140 40 130 C 52 136 66 138 78 136 C 74 144 68 150 60 150 Z" fill="#C9A44E" stroke="#6E5A2E" stroke-width="3.4" stroke-linejoin="round"/><path d="M140 150 C 156 150 164 140 160 130 C 148 136 134 138 122 136 C 126 144 132 150 140 150 Z" fill="#C9A44E" stroke="#6E5A2E" stroke-width="3.4" stroke-linejoin="round"/><path d="M70 136 C 62 124 58 112 60 104 H 140 C 142 112 138 124 130 136 Z" fill="url(#nGin)" stroke="#6E5A2E" stroke-width="4" stroke-linejoin="round"/><path d="M56 104 H 144 C 142 96 128 90 100 90 C 72 90 58 96 56 104 Z" fill="#D8B15A" stroke="#6E5A2E" stroke-width="4" stroke-linejoin="round"/><path d="M62 92 C 64 72 80 56 100 44 C 120 56 136 72 138 92 Z" fill="url(#nGin)" stroke="#6E5A2E" stroke-width="4" stroke-linejoin="round"/><path d="M74 90 C 78 76 88 68 96 60 M126 90 C 122 76 112 68 104 60" fill="none" stroke="#6E5A2E" stroke-width="2.6" opacity=".55"/><path d="M88 90 L 96 68 L 104 90 M108 90 L 114 74 L 120 90" fill="none" stroke="#6E5A2E" stroke-width="2.6" stroke-linejoin="round" opacity=".7"/><path d="M100 44 C 100 34 104 28 112 24 C 114 30 110 36 106 40 C 118 38 128 42 130 50 C 120 50 110 48 102 48 Z" fill="#D8B15A" stroke="#6E5A2E" stroke-width="3.2" stroke-linejoin="round"/><circle cx="112" cy="30" r="2.2" fill="#3A2E16"/><circle cx="140" cy="114" r="3" fill="#6E5A2E" opacity=".7"/><circle cx="60" cy="114" r="3" fill="#6E5A2E" opacity=".7"/><path d="M52 150 H 148" stroke="#8A7038" stroke-width="4" stroke-linecap="round"/></svg>',
+    cheomseongdae: '<svg viewBox="0 0 200 170" role="img" aria-label="돌을 쌓아 만든 첨성대 그림"><defs><linearGradient id="nGch" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E0D9C8"/><stop offset=".5" stop-color="#CFC7B4"/><stop offset="1" stop-color="#A9A18D"/></linearGradient></defs><ellipse cx="100" cy="160" rx="56" ry="7" fill="#243027" opacity=".10"/><circle cx="30" cy="30" r="14" fill="#F0C56A"/><rect x="52" y="142" width="96" height="12" rx="3" fill="#BFB8A4" stroke="#6B6557" stroke-width="3.5"/><path d="M74 142 L 78 46 L 122 46 L 126 142 Z" fill="url(#nGch)" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><g stroke="#7C7565" stroke-width="2.4" opacity=".7"><path d="M76 128 H 124"/><path d="M76 114 H 124"/><path d="M77 100 H 123"/><path d="M77 86 H 123"/><path d="M78 72 H 122"/><path d="M78 58 H 122"/></g><rect x="89" y="96" width="18" height="20" rx="2" fill="#5A5244" stroke="#6B6557" stroke-width="2.5"/><path d="M70 46 H 130 L 128 34 H 72 Z" fill="#C9C2AF" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><rect x="75" y="22" width="50" height="12" fill="#B7B09C" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><path d="M84 22 V 12 M116 22 V 12" stroke="#6B6557" stroke-width="4" stroke-linecap="round"/><rect x="72" y="4" width="56" height="8" rx="2" fill="#CFC8B6" stroke="#6B6557" stroke-width="3.5"/></svg>',
+    goldcrown: '<svg viewBox="0 0 200 170" role="img" aria-label="나뭇가지와 사슴뿔 모양 장식이 달린 신라 금관 그림"><defs><linearGradient id="nGcr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DD84"/><stop offset=".5" stop-color="#E2B94D"/><stop offset="1" stop-color="#B98A2A"/></linearGradient></defs><ellipse cx="100" cy="158" rx="52" ry="8" fill="#243027" opacity=".10"/><g fill="none" stroke="#B98A2A" stroke-width="3" stroke-linecap="round"><path d="M100 54 V 88"/><path d="M100 66 L 88 56 M100 66 L 112 56 M100 54 L 100 42"/><path d="M62 66 V 94"/><path d="M62 74 L 52 66 M62 74 L 72 66"/><path d="M138 66 V 94"/><path d="M138 74 L 128 66 M138 74 L 148 66"/><path d="M80 60 L 76 74 M76 74 L 68 68 M76 74 L 82 82"/><path d="M120 60 L 124 74 M124 74 L 132 68 M124 74 L 118 82"/><path d="M100 42 L 92 32 M100 42 L 108 32"/></g><path d="M100 46 C 106 46 112 54 112 60 C 106 64 94 64 88 60 C 88 54 94 46 100 46 Z" fill="#E2B94D" stroke="#8A6A1E" stroke-width="3"/><path d="M56 96 C 56 84 72 78 100 78 C 128 78 144 84 144 96 C 144 118 128 134 100 134 C 72 134 56 118 56 96 Z" fill="url(#nGcr)" stroke="#8A6A1E" stroke-width="4"/><ellipse cx="100" cy="92" rx="28" ry="8" fill="#8A6A1E" opacity=".4"/><g stroke="#8A6A1E" stroke-width="2.4" fill="none" opacity=".6"><path d="M70 100 q8 10 0 20 M86 104 q8 10 0 20 M102 104 q8 10 0 20 M118 104 q8 10 0 20"/></g><g fill="#E2B94D" stroke="#8A6A1E" stroke-width="2"><circle cx="54" cy="106" r="6"/><circle cx="146" cy="106" r="6"/><circle cx="62" cy="124" r="5"/><circle cx="138" cy="124" r="5"/><circle cx="100" cy="142" r="6"/><circle cx="72" cy="144" r="4.5"/><circle cx="128" cy="144" r="4.5"/></g><g fill="#5FA58E"><circle cx="100" cy="153" r="3.4"/><circle cx="54" cy="119" r="3"/><circle cx="146" cy="119" r="3"/></g></svg>',
+    gayaarmor: '<svg viewBox="0 0 200 170" role="img" aria-label="철판을 이어 붙여 만든 가야의 철갑옷과 투구 그림"><defs><linearGradient id="nGga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AA6B3"/><stop offset=".5" stop-color="#72808F"/><stop offset="1" stop-color="#55606D"/></linearGradient></defs><ellipse cx="100" cy="158" rx="66" ry="8" fill="#243027" opacity=".10"/><path d="M24 150 C 24 122 40 104 58 104 C 76 104 92 122 92 150 Z" fill="url(#nGga)" stroke="#3C4650" stroke-width="4" stroke-linejoin="round"/><path d="M58 104 V 150 M40 112 L 36 150 M76 112 L 80 150" stroke="#3C4650" stroke-width="2.4" opacity=".6"/><path d="M44 150 H 72" stroke="#3C4650" stroke-width="4" stroke-linecap="round"/><path d="M104 48 L 122 40 L 132 52 L 142 40 L 160 48 L 172 72 L 154 82 L 152 150 L 112 150 L 110 82 L 92 72 Z" fill="url(#nGga)" stroke="#3C4650" stroke-width="4" stroke-linejoin="round"/><g stroke="#3C4650" stroke-width="2.4" opacity=".6"><path d="M121 46 V 150 M132 52 V 150 M143 46 V 150 M104 98 H 160 M104 124 H 160"/></g><g fill="#D7DEE6"><circle cx="112" cy="70" r="2.6"/><circle cx="122" cy="64" r="2.6"/><circle cx="132" cy="62" r="2.6"/><circle cx="142" cy="64" r="2.6"/><circle cx="154" cy="70" r="2.6"/><circle cx="114" cy="92" r="2.6"/><circle cx="122" cy="90" r="2.6"/><circle cx="142" cy="90" r="2.6"/><circle cx="152" cy="92" r="2.6"/><circle cx="114" cy="118" r="2.6"/><circle cx="122" cy="116" r="2.6"/><circle cx="142" cy="116" r="2.6"/><circle cx="152" cy="118" r="2.6"/><circle cx="116" cy="140" r="2.6"/><circle cx="132" cy="140" r="2.6"/><circle cx="148" cy="140" r="2.6"/></g><path d="M124 34 L 132 20 L 140 34 Z" fill="#C8D2DC" stroke="#3C4650" stroke-width="3" stroke-linejoin="round"/></svg>',
+    seokgatap: '<svg viewBox="0 0 200 170" role="img" aria-label="불국사의 3층 석탑 석가탑 그림"><defs><linearGradient id="nGst" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E3DCCB"/><stop offset="1" stop-color="#B1A995"/></linearGradient></defs><ellipse cx="100" cy="160" rx="56" ry="7" fill="#243027" opacity=".10"/><circle cx="30" cy="30" r="14" fill="#F0C56A"/><rect x="48" y="138" width="104" height="14" rx="2" fill="#C4BCA8" stroke="#6B6557" stroke-width="4"/><rect x="62" y="126" width="76" height="12" rx="2" fill="#CFC8B6" stroke="#6B6557" stroke-width="4"/><rect x="80" y="102" width="40" height="24" fill="url(#nGst)" stroke="#6B6557" stroke-width="4"/><path d="M66 102 H 134 L 128 92 H 72 Z" fill="#B9B19D" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><rect x="84" y="74" width="32" height="18" fill="url(#nGst)" stroke="#6B6557" stroke-width="4"/><path d="M70 74 H 130 L 124 64 H 76 Z" fill="#B9B19D" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><rect x="87" y="50" width="26" height="14" fill="url(#nGst)" stroke="#6B6557" stroke-width="4"/><path d="M74 50 H 126 L 120 40 H 80 Z" fill="#B9B19D" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><path d="M96 40 L 100 28 L 104 40 Z" fill="#C9C2AF" stroke="#6B6557" stroke-width="3"/><path d="M100 28 V 12 M94 24 H 106 M95 18 H 105" stroke="#6B6557" stroke-width="3" stroke-linecap="round"/><path d="M40 156 Q 100 164 160 156" fill="none" stroke="#8FA88B" stroke-width="4" stroke-linecap="round"/></svg>',
+    rooftile: '<svg viewBox="0 0 200 170" role="img" aria-label="연꽃 무늬가 새겨진 발해 수막새 그림"><defs><radialGradient id="nGrt" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#C9BFA9"/><stop offset="1" stop-color="#8E8573"/></radialGradient></defs><ellipse cx="100" cy="156" rx="54" ry="8" fill="#243027" opacity=".10"/><circle cx="100" cy="86" r="58" fill="url(#nGrt)" stroke="#5F594E" stroke-width="4"/><g fill="#B7AD97" stroke="#6B6557" stroke-width="2.6"><g transform="rotate(0 100 86)"><ellipse cx="100" cy="52" rx="12" ry="22"/></g><g transform="rotate(45 100 86)"><ellipse cx="100" cy="52" rx="12" ry="22"/></g><g transform="rotate(90 100 86)"><ellipse cx="100" cy="52" rx="12" ry="22"/></g><g transform="rotate(135 100 86)"><ellipse cx="100" cy="52" rx="12" ry="22"/></g><g transform="rotate(180 100 86)"><ellipse cx="100" cy="52" rx="12" ry="22"/></g><g transform="rotate(225 100 86)"><ellipse cx="100" cy="52" rx="12" ry="22"/></g><g transform="rotate(270 100 86)"><ellipse cx="100" cy="52" rx="12" ry="22"/></g><g transform="rotate(315 100 86)"><ellipse cx="100" cy="52" rx="12" ry="22"/></g></g><circle cx="100" cy="86" r="16" fill="#C9BFA9" stroke="#6B6557" stroke-width="3.4"/><circle cx="100" cy="86" r="5" fill="#6B6557"/><path d="M52 40 C 62 24 82 12 106 10" fill="none" stroke="#E8E0CC" stroke-width="4" stroke-linecap="round" opacity=".6"/></svg>',
+    ship: '<svg viewBox="0 0 240 170" role="img" aria-label="청해진에서 바다를 건너던 무역 배 그림"><defs><linearGradient id="nGsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C99A62"/><stop offset="1" stop-color="#8A5E34"/></linearGradient></defs><circle cx="206" cy="32" r="15" fill="#F0C56A"/><path d="M0 132 Q 40 120 80 132 T 160 132 T 240 130 L 240 170 L 0 170 Z" fill="#8FB3C4"/><path d="M0 148 Q 40 138 80 148 T 160 148 T 240 146 L 240 170 L 0 170 Z" fill="#6E97AC"/><path d="M40 136 C 44 152 60 158 120 158 C 180 158 196 152 200 136 Z" fill="url(#nGsh)" stroke="#5B3D1E" stroke-width="4" stroke-linejoin="round"/><path d="M36 122 H 204 L 196 138 H 44 Z" fill="#B38652" stroke="#5B3D1E" stroke-width="4" stroke-linejoin="round"/><path d="M120 122 V 22" stroke="#5B3D1E" stroke-width="5" stroke-linecap="round"/><path d="M126 32 C 156 46 172 70 174 104 L 126 104 Z" fill="#F7EFD8" stroke="#8A7A5C" stroke-width="4" stroke-linejoin="round"/><path d="M126 46 H 160 M126 62 H 168 M126 78 H 171 M126 92 H 173" stroke="#C9B58F" stroke-width="2.4" opacity=".7"/><path d="M112 36 C 86 48 74 72 72 104 L 112 104 Z" fill="#EFE3C6" stroke="#8A7A5C" stroke-width="4" stroke-linejoin="round"/><path d="M112 52 H 88 M112 68 H 80 M112 84 H 76" stroke="#C9B58F" stroke-width="2.4" opacity=".7"/><path d="M126 24 L 150 30 L 126 38 Z" fill="#BF3B2E" stroke="#7E2A20" stroke-width="2.5" stroke-linejoin="round"/><g fill="#3E2A14"><circle cx="70" cy="134" r="4"/><circle cx="94" cy="134" r="4"/><circle cx="144" cy="134" r="4"/><circle cx="170" cy="134" r="4"/></g><path d="M20 152 q 10 -8 20 0 M200 148 q 10 -8 20 0" fill="none" stroke="#E8F1F5" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>',
+    celadon: '<svg viewBox="0 0 200 170" role="img" aria-label="무늬를 상감한 고려청자 병 그림"><defs><linearGradient id="nGce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CCBB7"/><stop offset=".5" stop-color="#5E9C86"/><stop offset="1" stop-color="#2F6B59"/></linearGradient></defs><ellipse cx="100" cy="158" rx="46" ry="8" fill="#243027" opacity=".10"/><path d="M78 26 C 85 26 86 34 86 44 C 86 54 80 58 70 66 C 54 78 48 96 50 116 C 52 140 72 150 100 150 C 128 150 148 140 150 116 C 152 96 146 78 130 66 C 120 58 114 54 114 44 C 114 34 115 26 122 26 Z" fill="url(#nGce)" stroke="#24503F" stroke-width="4" stroke-linejoin="round"/><ellipse cx="100" cy="26" rx="22" ry="6" fill="#3C7C67" stroke="#24503F" stroke-width="3.5"/><ellipse cx="100" cy="26" rx="15" ry="3.4" fill="#1F4436"/><g fill="none" stroke="#F3F7EA" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M68 100 C 80 88 100 84 118 92"/><path d="M132 104 C 122 112 104 116 90 110"/><path d="M86 80 q 6 -8 12 0 q -6 8 -12 0"/><path d="M110 132 q 6 -8 12 0 q -6 8 -12 0"/></g><circle cx="100" cy="96" r="4" fill="#F3F7EA" opacity=".9"/><circle cx="100" cy="96" r="9" fill="none" stroke="#F3F7EA" stroke-width="2.2" opacity=".9"/><circle cx="74" cy="128" r="3" fill="#F3F7EA" opacity=".9"/><circle cx="126" cy="70" r="3" fill="#F3F7EA" opacity=".9"/><g fill="none" stroke="#224C3C" stroke-width="1.6" opacity=".45"><path d="M64 78 L 86 96 M140 86 L 122 106 M72 140 L 96 128 M130 142 L 112 124"/></g><path d="M66 96 C 62 112 66 130 80 142" fill="none" stroke="#BFE3D5" stroke-width="4" stroke-linecap="round" opacity=".5"/></svg>',
+    tripitaka: '<svg viewBox="0 0 200 170" role="img" aria-label="장경판전에 가지런히 꽂힌 팔만대장경 목판 그림"><defs><linearGradient id="nGtr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C99A62"/><stop offset="1" stop-color="#8F6338"/></linearGradient></defs><rect x="18" y="22" width="164" height="130" rx="6" fill="#EFE5D0" stroke="#8A6A34" stroke-width="4"/><path d="M14 22 L 34 6 H 186 L 182 22 Z" fill="#5E7A68" stroke="#3F5648" stroke-width="3.5" stroke-linejoin="round"/><g fill="url(#nGtr)" stroke="#5B3D1E" stroke-width="3"><rect x="30" y="34" width="42" height="38" rx="3"/><rect x="79" y="34" width="42" height="38" rx="3"/><rect x="128" y="34" width="42" height="38" rx="3"/><rect x="30" y="82" width="42" height="56" rx="3"/><rect x="79" y="82" width="42" height="56" rx="3"/><rect x="128" y="82" width="42" height="56" rx="3"/></g><g fill="#6E4A26"><rect x="44" y="38" width="14" height="7" rx="2"/><rect x="93" y="38" width="14" height="7" rx="2"/><rect x="142" y="38" width="14" height="7" rx="2"/><rect x="44" y="86" width="14" height="7" rx="2"/><rect x="93" y="86" width="14" height="7" rx="2"/><rect x="142" y="86" width="14" height="7" rx="2"/></g><g stroke="#5B3D1E" stroke-width="1.8" opacity=".45"><path d="M34 58 H 68 M83 58 H 117 M132 58 H 166 M34 102 H 68 M83 102 H 117 M132 102 H 166 M34 116 H 68 M83 116 H 117 M132 116 H 166 M34 130 H 68 M83 130 H 117 M132 130 H 166"/></g></svg>',
+    jikji: '<svg viewBox="0 0 200 170" role="img" aria-label="금속 활자로 찍은 책 직지심체요절과 금속 활자 그림"><defs><linearGradient id="nGji" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDE3EA"/><stop offset="1" stop-color="#8D99A8"/></linearGradient></defs><ellipse cx="100" cy="156" rx="72" ry="8" fill="#243027" opacity=".10"/><path d="M22 44 C 50 34 80 36 100 46 C 120 36 150 34 178 44 L 178 132 C 150 122 120 124 100 134 C 80 124 50 122 22 132 Z" fill="#F6EFD9" stroke="#8A6A34" stroke-width="4" stroke-linejoin="round"/><path d="M100 46 V 134" stroke="#8A6A34" stroke-width="3.5"/><g stroke="#4A3A22" stroke-width="2.6" stroke-linecap="round" opacity=".8"><path d="M44 56 V 118 M58 54 V 116 M72 54 V 114 M86 54 V 114 M114 54 V 114 M128 54 V 114 M142 54 V 116 M156 56 V 118"/></g><g stroke="#4A3A22" stroke-width="1.6" opacity=".35"><path d="M46 62 h10 M46 74 h10 M46 86 h10 M46 98 h10 M60 60 h10 M60 72 h10 M60 84 h10 M60 96 h10 M74 60 h10 M74 72 h10 M74 84 h10 M74 96 h10 M88 60 h10 M88 74 h10 M88 88 h10 M88 100 h10 M116 60 h10 M116 74 h10 M116 88 h10 M116 100 h10 M130 60 h10 M130 72 h10 M130 84 h10 M130 96 h10 M144 62 h10 M144 74 h10 M144 86 h10 M144 98 h10"/></g><g transform="translate(142 114)"><rect x="0" y="0" width="28" height="28" rx="3" fill="url(#nGji)" stroke="#3E4855" stroke-width="3"/><rect x="5" y="5" width="18" height="18" rx="2" fill="#5E6A79"/><path d="M9 14 h10 M14 9 v10" stroke="#E3E8EE" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(28 116)"><rect x="0" y="0" width="28" height="26" rx="3" fill="url(#nGji)" stroke="#3E4855" stroke-width="3"/><path d="M7 9 h14 M7 16 h14" stroke="#E3E8EE" stroke-width="2.4" stroke-linecap="round"/></g></svg>',
+    hunmin: '<svg viewBox="0 0 200 170" role="img" aria-label="훈민정음 책 표지 그림"><defs><linearGradient id="nGhm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4E7C6"/><stop offset="1" stop-color="#D9C08A"/></linearGradient></defs><ellipse cx="100" cy="158" rx="62" ry="8" fill="#243027" opacity=".10"/><rect x="46" y="22" width="112" height="128" rx="6" fill="url(#nGhm)" stroke="#8A6A34" stroke-width="4"/><rect x="40" y="18" width="12" height="136" rx="5" fill="#B9832A" stroke="#6E4A1E" stroke-width="3.5"/><g fill="#FBF6EA" stroke="#8A6A34" stroke-width="2.4"><circle cx="46" cy="46" r="3"/><circle cx="46" cy="70" r="3"/><circle cx="46" cy="94" r="3"/><circle cx="46" cy="118" r="3"/></g><rect x="66" y="34" width="76" height="46" rx="4" fill="#FFFDF7" stroke="#B9832A" stroke-width="2.6"/><text x="104" y="58" text-anchor="middle" font-size="17" font-weight="800" fill="#3A2C12">훈민</text><text x="104" y="76" text-anchor="middle" font-size="17" font-weight="800" fill="#3A2C12">정음</text><g stroke="#6E4A1E" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M70 96 H 138 M70 108 H 138 M70 120 H 122"/></g><text x="76" y="142" font-size="12" font-weight="800" fill="#3A2C12">ㅎ ㄱ ㄴ ㄷ</text></svg>',
+    raingauge: '<svg viewBox="0 0 200 170" role="img" aria-label="비의 양을 재는 측우기 그림"><defs><linearGradient id="nGrg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D4C08A"/><stop offset=".5" stop-color="#A8905A"/><stop offset="1" stop-color="#7A6638"/></linearGradient></defs><ellipse cx="100" cy="158" rx="54" ry="8" fill="#243027" opacity=".10"/><path d="M40 38 C 40 26 52 18 64 20 C 70 10 88 8 96 18 C 108 14 122 20 122 32 C 134 32 138 44 128 50 H 46 C 34 50 32 40 40 38 Z" fill="#BFC9D2" stroke="#6E7A86" stroke-width="3.5"/><g stroke="#5B9BD5" stroke-width="3.5" stroke-linecap="round"><path d="M56 62 l-4 10"/><path d="M84 62 l-4 10"/><path d="M112 62 l-4 10"/><path d="M70 86 l-4 10"/><path d="M100 86 l-4 10"/><path d="M128 84 l-4 10"/></g><rect x="56" y="108" width="88" height="14" rx="3" fill="#CFC8B6" stroke="#6B6557" stroke-width="4"/><path d="M70 108 L 74 140 H 126 L 130 108 Z" fill="#BDB5A1" stroke="#6B6557" stroke-width="4" stroke-linejoin="round"/><rect x="88" y="126" width="24" height="10" rx="2" fill="#8E8674" opacity=".5"/><rect x="84" y="58" width="32" height="50" rx="4" fill="url(#nGrg)" stroke="#4E4122" stroke-width="4"/><ellipse cx="100" cy="58" rx="16" ry="5" fill="#5E5030" stroke="#4E4122" stroke-width="3"/><path d="M100 62 V 104" stroke="#E9DFC0" stroke-width="2.6" stroke-linecap="round" opacity=".8"/><path d="M92 66 V 100 M108 66 V 100" stroke="#4E4122" stroke-width="1.8" opacity=".5"/></svg>',
+    turtleship: '<svg viewBox="0 0 240 170" role="img" aria-label="철갑으로 덮인 거북선 그림"><defs><linearGradient id="nGtt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8D99A6"/><stop offset="1" stop-color="#4E5A66"/></linearGradient></defs><circle cx="36" cy="30" r="14" fill="#F0C56A"/><path d="M0 134 Q 40 124 80 134 T 160 134 T 240 132 L 240 170 L 0 170 Z" fill="#8FB3C4"/><path d="M0 150 Q 40 140 80 150 T 160 150 T 240 148 L 240 170 L 0 170 Z" fill="#6E97AC"/><path d="M36 138 C 40 154 62 160 120 160 C 178 160 200 154 204 138 Z" fill="#8A5A34" stroke="#4E3218" stroke-width="4" stroke-linejoin="round"/><path d="M52 118 C 56 96 84 84 120 84 C 156 84 184 96 188 118 Z" fill="url(#nGtt)" stroke="#2F3A45" stroke-width="4" stroke-linejoin="round"/><g fill="#C8D2DC" stroke="#2F3A45" stroke-width="2.4"><path d="M64 112 L 58 96 L 72 102 Z"/><path d="M88 102 L 84 84 L 98 94 Z"/><path d="M120 98 L 120 78 L 132 96 Z"/><path d="M152 104 L 156 84 L 166 100 Z"/><path d="M176 112 L 184 96 L 188 114 Z"/></g><path d="M60 122 H 180" stroke="#2F3A45" stroke-width="3" opacity=".6"/><path d="M124 40 C 146 46 154 62 154 80 H 124 Z" fill="#F7EFD8" stroke="#8A7A5C" stroke-width="4" stroke-linejoin="round"/><path d="M120 84 V 34" stroke="#4E3218" stroke-width="5" stroke-linecap="round"/><path d="M204 132 C 214 122 218 112 216 104 C 224 108 228 118 224 130 C 234 130 238 136 236 140 L 206 140 Z" fill="#8D99A6" stroke="#2F3A45" stroke-width="4" stroke-linejoin="round"/><circle cx="214" cy="128" r="3" fill="#2F3A45"/><path d="M226 100 C 232 90 226 82 232 74 C 238 68 232 60 238 54" fill="none" stroke="#C9D0D6" stroke-width="4" stroke-linecap="round" opacity=".8"/><g stroke="#8A5A34" stroke-width="4" stroke-linecap="round"><path d="M70 142 L 56 154"/><path d="M96 144 L 86 158"/><path d="M144 144 L 154 158"/><path d="M170 142 L 184 154"/></g></svg>',
+    hwaseong: '<svg viewBox="0 0 240 170" role="img" aria-label="수원 화성 성곽과 성문 그림"><defs><linearGradient id="nGhw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6CEBB"/><stop offset="1" stop-color="#A79E89"/></linearGradient></defs><circle cx="36" cy="30" r="14" fill="#F0C56A"/><path d="M0 148 Q 120 132 240 146 L 240 170 L 0 170 Z" fill="#A9BE97"/><path d="M28 142 V 92 H 212 V 142 Z" fill="url(#nGhw)" stroke="#5F594E" stroke-width="4" stroke-linejoin="round"/><g fill="#CFC7B4" stroke="#5F594E" stroke-width="3"><path d="M28 92 V 78 H 44 V 92 Z"/><path d="M50 92 V 78 H 66 V 92 Z"/><path d="M174 92 V 78 H 190 V 92 Z"/><path d="M196 92 V 78 H 212 V 92 Z"/></g><path d="M70 142 V 92 H 170 V 142 Z" fill="#E3DCCB" stroke="#5F594E" stroke-width="4" stroke-linejoin="round"/><path d="M96 142 V 118 C 96 104 106 96 120 96 C 134 96 144 104 144 118 V 142 Z" fill="#3B342C" stroke="#5F594E" stroke-width="4"/><path d="M78 92 V 64 H 162 V 92 Z" fill="#E3DCCB" stroke="#5F594E" stroke-width="4" stroke-linejoin="round"/><path d="M94 92 V 64 M120 92 V 64 M146 92 V 64" stroke="#5F594E" stroke-width="3" opacity=".6"/><path d="M62 64 L 72 46 H 168 L 178 64 Z" fill="#5E7A68" stroke="#33483B" stroke-width="4" stroke-linejoin="round"/><path d="M76 46 L 86 30 H 154 L 164 46 Z" fill="#6E8C78" stroke="#33483B" stroke-width="4" stroke-linejoin="round"/><path d="M80 52 H 160" stroke="#33483B" stroke-width="2.4" opacity=".6"/><path d="M120 30 V 12" stroke="#33483B" stroke-width="3.5" stroke-linecap="round"/><path d="M120 12 L 140 18 L 120 24 Z" fill="#BF3B2E" stroke="#7E2A20" stroke-width="2.4" stroke-linejoin="round"/><g stroke="#6B6557" stroke-width="2" opacity=".4"><path d="M40 104 H 200 M40 120 H 200 M40 134 H 200"/></g></svg>',
+    map: '<svg viewBox="0 0 200 170" role="img" aria-label="산줄기와 강, 길을 그린 대동여지도 그림"><defs><linearGradient id="nGmp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF3DC"/><stop offset="1" stop-color="#E9D9AE"/></linearGradient></defs><ellipse cx="100" cy="158" rx="72" ry="8" fill="#243027" opacity=".10"/><path d="M26 20 H 174 V 148 H 26 Z" fill="url(#nGmp)" stroke="#8A6A34" stroke-width="4"/><g stroke="#C9B58F" stroke-width="2" opacity=".8"><path d="M26 62 H 174 M26 104 H 174"/></g><path d="M118 26 C 132 36 138 54 132 70 C 146 86 148 108 134 124 C 126 134 118 140 112 144 C 104 134 96 122 100 108 C 104 96 92 88 90 74 C 88 60 96 50 104 44 C 108 36 112 30 118 26 Z" fill="#C9D9B9" stroke="#5E7A4A" stroke-width="3.4" stroke-linejoin="round"/><g fill="none" stroke="#6B4E2E" stroke-width="2.4" stroke-linejoin="round"><path d="M110 40 L 116 48 L 110 56 L 104 48 Z"/><path d="M98 64 L 106 74 L 96 80 L 90 72 Z"/><path d="M122 72 L 132 80 L 122 90 L 114 80 Z"/><path d="M104 96 L 112 104 L 102 112 L 94 104 Z"/><path d="M124 108 L 130 116 L 122 124 L 116 116 Z"/></g><path d="M92 60 C 100 72 96 86 108 92 C 118 98 112 110 122 118" fill="none" stroke="#4E86B8" stroke-width="3" stroke-linecap="round"/><path d="M50 40 C 66 50 74 66 70 86 C 66 104 76 120 64 136" fill="none" stroke="#BF3B2E" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/><g fill="#5E7A4A"><circle cx="50" cy="40" r="4"/><circle cx="64" cy="136" r="4"/></g><g stroke="#8A6A34" stroke-width="2.4" stroke-linecap="round"><path d="M146 34 v10 M141 39 h10"/></g></svg>',
+    newspaper: '<svg viewBox="0 0 200 170" role="img" aria-label="독립신문 신문 지면 그림"><defs><linearGradient id="nGnp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF4E0"/><stop offset="1" stop-color="#E8D9B2"/></linearGradient></defs><ellipse cx="100" cy="158" rx="62" ry="8" fill="#243027" opacity=".10"/><path d="M48 16 H 156 V 150 H 48 Z" fill="url(#nGnp)" stroke="#8A6A34" stroke-width="4"/><path d="M48 46 H 156" stroke="#6B4E2E" stroke-width="3"/><text x="102" y="39" text-anchor="middle" font-size="20" font-weight="900" fill="#2F2618">독립신문</text><g stroke="#4A3A22" stroke-width="2.6" stroke-linecap="round" opacity=".75"><path d="M58 58 H 96 M58 70 H 96 M58 82 H 96 M58 94 H 96 M58 106 H 96 M58 118 H 96 M58 130 H 88"/><path d="M106 58 H 146 M106 70 H 146 M106 82 H 146 M106 94 H 146 M106 106 H 146 M106 118 H 146 M106 130 H 136"/></g><rect x="58" y="136" width="42" height="8" rx="2" fill="#BF3B2E" opacity=".8"/></svg>',
+    drum: '<svg viewBox="0 0 240 170" role="img" aria-label="동학 농민군이 쓴 북과 보국안민 깃발 그림"><ellipse cx="110" cy="158" rx="80" ry="9" fill="#243027" opacity=".10"/><path d="M186 150 V 22" stroke="#6E4A1E" stroke-width="5" stroke-linecap="round"/><path d="M188 26 C 208 20 222 30 234 24 L 234 62 C 222 68 208 58 188 64 Z" fill="#F7EFD8" stroke="#8A6A34" stroke-width="3.5" stroke-linejoin="round"/><text x="211" y="47" text-anchor="middle" font-size="9" font-weight="800" fill="#BF3B2E">보국안민</text><path d="M34 96 C 34 70 56 62 96 62 C 136 62 158 70 158 96 C 158 122 136 132 96 132 C 56 132 34 122 34 96 Z" fill="#C98A4E" stroke="#6E4A1E" stroke-width="4"/><ellipse cx="158" cy="96" rx="14" ry="34" fill="#E2D3B4" stroke="#6E4A1E" stroke-width="4"/><ellipse cx="158" cy="96" rx="7" ry="34" fill="#F2E6CC" stroke="#6E4A1E" stroke-width="3"/><path d="M96 62 V 132" stroke="#6E4A1E" stroke-width="2.4" opacity=".4"/><circle cx="96" cy="96" r="18" fill="#BF3B2E" opacity=".85"/><path d="M96 78 A 18 18 0 0 1 96 114 A 9 9 0 0 0 96 96 A 9 9 0 0 1 96 78 Z" fill="#2F5E8C"/><g fill="#6E4A1E"><circle cx="78" cy="74" r="3"/><circle cx="114" cy="74" r="3"/><circle cx="78" cy="118" r="3"/><circle cx="114" cy="118" r="3"/></g><path d="M50 142 H 160" stroke="#6E4A1E" stroke-width="5" stroke-linecap="round"/><path d="M84 132 V 142 M126 132 V 142" stroke="#6E4A1E" stroke-width="4"/></svg>',
+    declaration: '<svg viewBox="0 0 200 170" role="img" aria-label="3·1 운동 때 발표한 독립선언서 그림"><defs><linearGradient id="nGmn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCF6E4"/><stop offset="1" stop-color="#E9D9B2"/></linearGradient></defs><ellipse cx="100" cy="158" rx="64" ry="8" fill="#243027" opacity=".10"/><path d="M40 24 H 160 V 150 H 40 Z" fill="url(#nGmn)" stroke="#8A6A34" stroke-width="4"/><path d="M46 24 V 150" stroke="#C9B58F" stroke-width="2"/><text x="100" y="52" text-anchor="middle" font-size="19" font-weight="900" fill="#2F2618">독립선언서</text><path d="M58 62 H 148" stroke="#6B4E2E" stroke-width="2.6"/><g stroke="#4A3A22" stroke-width="2.4" stroke-linecap="round" opacity=".75"><path d="M58 76 H 146 M58 88 H 146 M58 100 H 146 M58 112 H 146 M58 124 H 132"/></g><circle cx="140" cy="136" r="11" fill="#BF3B2E" opacity=".9"/><text x="140" y="141" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFDF7">인</text></svg>',
+    taegukgi: '<svg viewBox="0 0 240 170" role="img" aria-label="태극기 그림"><defs><clipPath id="nCtg"><circle cx="120" cy="86" r="30"/></clipPath></defs><ellipse cx="120" cy="160" rx="84" ry="8" fill="#243027" opacity=".10"/><rect x="26" y="20" width="188" height="128" rx="4" fill="#FFFDF7" stroke="#6B6557" stroke-width="4"/><g clip-path="url(#nCtg)"><rect x="86" y="52" width="68" height="34" fill="#CD2E3A"/><rect x="86" y="86" width="68" height="34" fill="#0F4C81"/><circle cx="105" cy="86" r="15" fill="#CD2E3A"/><circle cx="135" cy="86" r="15" fill="#0F4C81"/></g><circle cx="120" cy="86" r="30" fill="none" stroke="#243027" stroke-width="2" opacity=".25"/><g stroke="#243027" stroke-width="4" stroke-linecap="round"><g transform="translate(58 56) rotate(-45)"><path d="M-19 -8 H 19 M-19 0 H 19 M-19 8 H 19"/></g><g transform="translate(182 56) rotate(45)"><path d="M-19 -8 H -4 M4 -8 H 19 M-19 0 H 19 M-19 8 H -4 M4 8 H 19"/></g><g transform="translate(58 116) rotate(45)"><path d="M-19 -8 H 19 M-19 0 H -4 M4 0 H 19 M-19 8 H 19"/></g><g transform="translate(182 116) rotate(-45)"><path d="M-19 -8 H -4 M4 -8 H 19 M-19 0 H -4 M4 0 H 19 M-19 8 H -4 M4 8 H 19"/></g></g></svg>'
   };
 
   const ICON = {
@@ -396,14 +464,42 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     spindle: '<svg viewBox="0 0 64 64"><path d="M32 4 V 60" stroke="#8A6A34" stroke-width="4" stroke-linecap="round"/><ellipse cx="32" cy="38" rx="22" ry="10" fill="#E3D3B6" stroke="#6E5B42" stroke-width="3.5"/><ellipse cx="32" cy="38" rx="5" ry="2.5" fill="#6E5B42"/><path d="M10 30 q8 -10 16 -2" fill="none" stroke="#8A6A34" stroke-width="2.5" stroke-linecap="round"/></svg>',
     sword: '<svg viewBox="0 0 64 64"><path d="M32 4 C 36 14 39 24 40 34 C 41 40 46 41 46 47 C 46 52 42 54 39 52 L 32 58 L 25 52 C 22 54 18 52 18 47 C 18 41 23 40 24 34 C 25 24 28 14 32 4 Z" fill="#6E9C85" stroke="#335244" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 10 V 52" stroke="#DDEBE1" stroke-width="2"/></svg>',
     dolmen: '<svg viewBox="0 0 64 64"><path d="M6 24 L 50 16 L 58 28 L 10 38 Z" fill="#CFC8B4" stroke="#6B6557" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 38 L 28 36 L 28 54 L 18 56 Z" fill="#ABA593" stroke="#6B6557" stroke-width="3.5"/><path d="M38 34 L 48 32 L 48 50 L 38 52 Z" fill="#ABA593" stroke="#6B6557" stroke-width="3.5"/><path d="M4 56 H 60" stroke="#8FA88B" stroke-width="4" stroke-linecap="round"/></svg>',
-    law: '<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="38" rx="5" fill="#FBF3DE" stroke="#B79B62" stroke-width="3.5"/><path d="M18 26 H 46 M18 36 H 38" stroke="#8A6B3C" stroke-width="3.5" stroke-linecap="round"/><circle cx="46" cy="44" r="7" fill="#C0392B"/></svg>'
+    law: '<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="38" rx="5" fill="#FBF3DE" stroke="#B79B62" stroke-width="3.5"/><path d="M18 26 H 46 M18 36 H 38" stroke="#8A6B3C" stroke-width="3.5" stroke-linecap="round"/><circle cx="46" cy="44" r="7" fill="#C0392B"/></svg>',
+    gwanggaeto: '<svg viewBox="0 0 64 64"><path d="M12 56 H 52 L 49 47 H 15 Z" fill="#B3AB98" stroke="#6B6557" stroke-width="3"/><path d="M18 47 C 19 34 21 24 23 15 H 41 C 43 24 45 34 46 47 Z" fill="#CFC8B6" stroke="#6B6557" stroke-width="3"/><path d="M21 15 H 43 L 40 7 H 24 Z" fill="#C6BFAC" stroke="#6B6557" stroke-width="3"/><path d="M26 20 V 43 M32 20 V 43 M38 20 V 43" stroke="#5F594D" stroke-width="2.4" opacity=".6"/></svg>',
+    muryeong: '<svg viewBox="0 0 64 64"><path d="M8 58 V 32 C 8 16 20 8 32 8 C 44 8 56 16 56 32 V 58 Z" fill="#B7A996" stroke="#5F5548" stroke-width="3.2"/><path d="M22 58 V 36 C 22 26 26 22 32 22 C 38 22 42 26 42 36 V 58 Z" fill="#3B342C" stroke="#5F5548" stroke-width="3"/><path d="M10 42 H 54 M10 50 H 54 M18 26 H 46 M22 34 H 42" stroke="#6E6253" stroke-width="2" opacity=".6"/></svg>',
+    incense: '<svg viewBox="0 0 64 64"><path d="M12 56 C 8 52 10 48 14 48 H 50 C 54 48 56 52 52 56 Z" fill="#C9A44E" stroke="#6E5A2E" stroke-width="2.8"/><path d="M17 48 C 14 40 14 36 16 34 H 48 C 50 36 50 40 47 48 Z" fill="#D8B15A" stroke="#6E5A2E" stroke-width="2.8"/><path d="M16 34 C 18 24 26 16 32 12 C 38 16 46 24 48 34 Z" fill="#E7C471" stroke="#6E5A2E" stroke-width="2.8"/><path d="M32 12 C 34 8 38 6 42 8 C 40 12 36 14 32 16 Z" fill="#D8B15A" stroke="#6E5A2E" stroke-width="2.4"/><path d="M24 32 L 28 24 L 32 32 M34 32 L 38 24 L 42 32" fill="none" stroke="#6E5A2E" stroke-width="2" opacity=".7"/></svg>',
+    cheomseongdae: '<svg viewBox="0 0 64 64"><rect x="14" y="52" width="36" height="6" rx="2" fill="#BFB8A4" stroke="#6B6557" stroke-width="2.6"/><path d="M21 52 L 23 16 H 41 L 43 52 Z" fill="#CFC7B4" stroke="#6B6557" stroke-width="3"/><path d="M22 44 H 42 M22 36 H 42 M23 28 H 41 M23 22 H 41" stroke="#7C7565" stroke-width="1.8" opacity=".7"/><rect x="29" y="34" width="7" height="7" fill="#5A5244"/><rect x="22" y="9" width="20" height="7" fill="#C9C2AF" stroke="#6B6557" stroke-width="2.6"/></svg>',
+    goldcrown: '<svg viewBox="0 0 64 64"><g fill="none" stroke="#B98A2A" stroke-width="2.6" stroke-linecap="round"><path d="M32 26 V 8"/><path d="M32 16 L 25 10 M32 16 L 39 10"/><path d="M14 30 V 16 M14 22 L 8 17 M14 22 L 20 17"/><path d="M50 30 V 16 M50 22 L 44 17 M50 22 L 56 17"/></g><path d="M12 30 C 12 26 20 24 32 24 C 44 24 52 26 52 30 L 50 46 C 42 54 22 54 14 46 Z" fill="#E2B94D" stroke="#8A6A1E" stroke-width="3"/><circle cx="32" cy="56" r="3.5" fill="#E2B94D" stroke="#8A6A1E" stroke-width="2"/><circle cx="20" cy="52" r="3" fill="#E2B94D" stroke="#8A6A1E" stroke-width="2"/><circle cx="44" cy="52" r="3" fill="#E2B94D" stroke="#8A6A1E" stroke-width="2"/></svg>',
+    gayaarmor: '<svg viewBox="0 0 64 64"><path d="M18 16 L 28 12 L 32 17 L 36 12 L 46 16 L 52 26 L 44 30 L 43 54 L 21 54 L 20 30 L 12 26 Z" fill="#8291A0" stroke="#3C4650" stroke-width="3" stroke-linejoin="round"/><path d="M27 18 V 54 M32 18 V 54 M37 18 V 54 M21 36 H 43" stroke="#3C4650" stroke-width="2" opacity=".6"/></svg>',
+    seokgatap: '<svg viewBox="0 0 64 64"><rect x="12" y="52" width="40" height="6" fill="#C4BCA8" stroke="#6B6557" stroke-width="2.6"/><rect x="20" y="46" width="24" height="6" fill="#CFC8B6" stroke="#6B6557" stroke-width="2.4"/><path d="M24 46 V 38 H 40 V 46 Z" fill="#CFC8B6" stroke="#6B6557" stroke-width="2.4"/><path d="M20 38 H 44 L 41 34 H 23 Z" fill="#B9B19D" stroke="#6B6557" stroke-width="2.4"/><path d="M26 34 V 27 H 38 V 34 Z" fill="#CFC8B6" stroke="#6B6557" stroke-width="2.4"/><path d="M23 27 H 41 L 38 23 H 26 Z" fill="#B9B19D" stroke="#6B6557" stroke-width="2.4"/><path d="M28 23 V 17 H 36 V 23 Z" fill="#CFC8B6" stroke="#6B6557" stroke-width="2.4"/><path d="M25 17 H 39 L 36 13 H 28 Z" fill="#B9B19D" stroke="#6B6557" stroke-width="2.4"/><path d="M32 13 V 5" stroke="#6B6557" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    rooftile: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#BFB5A0" stroke="#5F594E" stroke-width="3"/><g fill="#A69C86" stroke="#6B6557" stroke-width="1.8"><ellipse cx="32" cy="16" rx="6" ry="11"/><ellipse cx="32" cy="48" rx="6" ry="11"/><ellipse cx="16" cy="32" rx="11" ry="6"/><ellipse cx="48" cy="32" rx="11" ry="6"/><g transform="rotate(45 32 32)"><ellipse cx="32" cy="16" rx="5" ry="10"/><ellipse cx="32" cy="48" rx="5" ry="10"/></g><g transform="rotate(-45 32 32)"><ellipse cx="32" cy="16" rx="5" ry="10"/><ellipse cx="32" cy="48" rx="5" ry="10"/></g></g><circle cx="32" cy="32" r="8" fill="#C9BFA9" stroke="#6B6557" stroke-width="2.6"/></svg>',
+    ship: '<svg viewBox="0 0 64 64"><path d="M4 50 Q 16 44 28 50 T 52 50 T 64 50 L 64 60 L 0 60 Z" fill="#8FB3C4"/><path d="M10 46 C 12 54 20 56 32 56 C 44 56 52 54 54 46 Z" fill="#B38652" stroke="#5B3D1E" stroke-width="2.8"/><path d="M32 44 V 6" stroke="#5B3D1E" stroke-width="3"/><path d="M34 14 C 46 20 50 30 50 40 H 34 Z" fill="#F7EFD8" stroke="#8A7A5C" stroke-width="2.4"/><path d="M30 18 C 20 24 16 32 16 40 H 30 Z" fill="#EFE3C6" stroke="#8A7A5C" stroke-width="2.4"/></svg>',
+    celadon: '<svg viewBox="0 0 64 64"><path d="M26 6 C 29 6 29 10 29 14 C 29 19 26 20 22 24 C 15 29 12 36 12 44 C 12 54 22 58 32 58 C 42 58 52 54 52 44 C 52 36 49 29 42 24 C 38 20 35 19 35 14 C 35 10 35 6 38 6 Z" fill="#5E9C86" stroke="#24503F" stroke-width="3"/><ellipse cx="32" cy="6" rx="7" ry="2.4" fill="#3C7C67" stroke="#24503F" stroke-width="2"/><path d="M20 40 q 6 -6 12 -2 q 6 4 12 0" fill="none" stroke="#F3F7EA" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="38" r="3" fill="#F3F7EA"/></svg>',
+    tripitaka: '<svg viewBox="0 0 64 64"><rect x="8" y="10" width="48" height="44" rx="3" fill="#EFE5D0" stroke="#8A6A34" stroke-width="3"/><g fill="#C99A62" stroke="#5B3D1E" stroke-width="2.2"><rect x="12" y="16" width="12" height="16" rx="1.5"/><rect x="26" y="16" width="12" height="16" rx="1.5"/><rect x="40" y="16" width="12" height="16" rx="1.5"/><rect x="12" y="34" width="12" height="16" rx="1.5"/><rect x="26" y="34" width="12" height="16" rx="1.5"/><rect x="40" y="34" width="12" height="16" rx="1.5"/></g><g fill="#6E4A26"><rect x="16" y="18" width="4" height="3"/><rect x="30" y="18" width="4" height="3"/><rect x="44" y="18" width="4" height="3"/><rect x="16" y="36" width="4" height="3"/><rect x="30" y="36" width="4" height="3"/><rect x="44" y="36" width="4" height="3"/></g></svg>',
+    jikji: '<svg viewBox="0 0 64 64"><path d="M6 18 C 14 14 24 15 30 19 C 36 15 46 14 54 18 L 54 48 C 46 44 36 45 30 49 C 24 45 14 44 6 48 Z" fill="#F6EFD9" stroke="#8A6A34" stroke-width="3"/><path d="M30 19 V 49" stroke="#8A6A34" stroke-width="2.6"/><path d="M12 24 V 42 M19 23 V 41 M25 23 V 41 M35 23 V 41 M41 23 V 41 M47 24 V 42" stroke="#4A3A22" stroke-width="2" opacity=".7" stroke-linecap="round"/><rect x="40" y="46" width="18" height="13" rx="2" fill="#8D99A8" stroke="#3E4855" stroke-width="2.4"/></svg>',
+    hunmin: '<svg viewBox="0 0 64 64"><rect x="12" y="6" width="42" height="52" rx="3" fill="#EBD9AE" stroke="#8A6A34" stroke-width="3"/><rect x="8" y="5" width="6" height="54" rx="2.5" fill="#B9832A" stroke="#6E4A1E" stroke-width="2.4"/><rect x="18" y="11" width="32" height="18" rx="2" fill="#FFFDF7" stroke="#B9832A" stroke-width="2"/><text x="34" y="24" text-anchor="middle" font-size="7.5" font-weight="800" fill="#3A2C12">훈민정음</text><path d="M20 38 H 46 M20 45 H 46 M20 52 H 38" stroke="#6E4A1E" stroke-width="2.2" stroke-linecap="round" opacity=".7"/></svg>',
+    raingauge: '<svg viewBox="0 0 64 64"><path d="M12 18 C 12 12 18 9 24 10 C 27 5 36 4 40 9 C 46 7 52 10 52 16 C 58 16 58 22 54 24 H 14 C 9 24 8 20 12 18 Z" fill="#BFC9D2" stroke="#6E7A86" stroke-width="2.4"/><path d="M22 28 l-2 5 M32 28 l-2 5 M42 28 l-2 5" stroke="#5B9BD5" stroke-width="2.4" stroke-linecap="round"/><rect x="24" y="36" width="16" height="16" rx="2" fill="#B39A62" stroke="#4E4122" stroke-width="2.6"/><rect x="18" y="52" width="28" height="5" rx="1.5" fill="#CFC8B6" stroke="#6B6557" stroke-width="2.2"/><path d="M22 57 L 24 61 H 40 L 42 57 Z" fill="#BDB5A1" stroke="#6B6557" stroke-width="2.2"/></svg>',
+    turtle: '<svg viewBox="0 0 64 64"><path d="M2 52 Q 16 46 32 52 T 62 52 L 62 62 L 0 62 Z" fill="#8FB3C4"/><path d="M10 52 C 12 58 22 60 32 60 C 42 60 52 58 54 52 Z" fill="#8A5A34" stroke="#4E3218" stroke-width="2.6"/><path d="M14 44 C 16 32 24 27 32 27 C 40 27 48 32 50 44 Z" fill="#6E7B88" stroke="#2F3A45" stroke-width="2.8"/><path d="M20 42 L 18 34 L 24 38 Z M30 36 L 30 28 L 36 36 Z M42 42 L 46 34 L 46 43 Z" fill="#C8D2DC" stroke="#2F3A45" stroke-width="1.6"/><path d="M50 44 C 56 40 56 34 60 36 C 60 42 58 46 56 48 Z" fill="#8D99A6" stroke="#2F3A45" stroke-width="2.4"/><path d="M32 27 V 12" stroke="#4E3218" stroke-width="2.6" stroke-linecap="round"/><path d="M34 14 C 42 16 44 22 44 26 H 34 Z" fill="#F7EFD8" stroke="#8A7A5C" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+    hwaseong: '<svg viewBox="0 0 64 64"><rect x="6" y="34" width="52" height="22" fill="#CFC7B4" stroke="#5F594E" stroke-width="2.8"/><path d="M6 34 V 28 H 14 V 34 M50 34 V 28 H 58 V 34" fill="#CFC7B4" stroke="#5F594E" stroke-width="2.4"/><rect x="18" y="26" width="28" height="30" fill="#E3DCCB" stroke="#5F594E" stroke-width="2.8"/><path d="M25 56 V 46 C 25 40 29 37 32 37 C 35 37 39 40 39 46 V 56 Z" fill="#3B342C" stroke="#5F594E" stroke-width="2.4"/><path d="M12 26 L 17 14 H 47 L 52 26 Z" fill="#5E7A68" stroke="#33483B" stroke-width="2.8"/><path d="M32 14 V 5" stroke="#33483B" stroke-width="2.4"/></svg>',
+    map: '<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="3" fill="#F3E7C8" stroke="#8A6A34" stroke-width="3"/><path d="M34 12 C 40 17 42 24 39 30 C 46 36 45 46 38 52 C 34 56 30 54 28 50 C 24 44 26 38 22 34 C 18 28 22 22 28 20 C 30 16 32 14 34 12 Z" fill="#C9D9B9" stroke="#5E7A4A" stroke-width="2.4"/><path d="M26 26 L 30 31 L 26 35 L 22 31 Z M34 36 L 39 41 L 34 46 L 30 41 Z" fill="none" stroke="#6B4E2E" stroke-width="1.8"/></svg>',
+    newspaper: '<svg viewBox="0 0 64 64"><rect x="10" y="6" width="44" height="54" rx="2" fill="#F3E7C8" stroke="#8A6A34" stroke-width="3"/><text x="32" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#2F2618">독립신문</text><path d="M14 24 H 50" stroke="#6B4E2E" stroke-width="2.4"/><path d="M16 31 H 30 M16 38 H 30 M16 45 H 30 M16 52 H 28 M34 31 H 48 M34 38 H 48 M34 45 H 48 M34 52 H 46" stroke="#4A3A22" stroke-width="2.2" opacity=".7" stroke-linecap="round"/></svg>',
+    drum: '<svg viewBox="0 0 64 64"><path d="M50 56 V 8" stroke="#6E4A1E" stroke-width="3" stroke-linecap="round"/><path d="M51 10 C 58 10 60 14 60 18 L 60 26 C 56 24 54 22 51 24 Z" fill="#BF3B2E" stroke="#7E2A20" stroke-width="2.2"/><path d="M6 38 C 6 26 14 22 26 22 C 38 22 46 26 46 38 C 46 50 38 54 26 54 C 14 54 6 50 6 38 Z" fill="#C98A4E" stroke="#6E4A1E" stroke-width="3"/><ellipse cx="46" cy="38" rx="6" ry="15" fill="#E2D3B4" stroke="#6E4A1E" stroke-width="2.4"/><circle cx="26" cy="38" r="8" fill="#BF3B2E"/><path d="M26 30 A 8 8 0 0 1 26 46 A 4 4 0 0 0 26 38 A 4 4 0 0 1 26 30 Z" fill="#2F5E8C"/></svg>',
+    declaration: '<svg viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="2" fill="#F6EFD9" stroke="#8A6A34" stroke-width="3"/><text x="32" y="20" text-anchor="middle" font-size="7" font-weight="900" fill="#2F2618">독립선언서</text><path d="M17 26 H 47" stroke="#6B4E2E" stroke-width="2.2"/><path d="M17 33 H 45 M17 40 H 45 M17 47 H 45 M17 54 H 36" stroke="#4A3A22" stroke-width="2.2" opacity=".7" stroke-linecap="round"/></svg>',
+    taegukgi: '<svg viewBox="0 0 64 64"><defs><clipPath id="nItg"><circle cx="32" cy="32" r="14"/></clipPath></defs><rect x="4" y="8" width="56" height="48" rx="2" fill="#FFFDF7" stroke="#6B6557" stroke-width="2.6"/><g clip-path="url(#nItg)"><rect x="14" y="16" width="36" height="16" fill="#CD2E3A"/><rect x="14" y="32" width="36" height="16" fill="#0F4C81"/><circle cx="25" cy="32" r="7" fill="#CD2E3A"/><circle cx="39" cy="32" r="7" fill="#0F4C81"/></g><g stroke="#243027" stroke-width="2.2" stroke-linecap="round"><path d="M9 13 H 21 M9 17 H 21 M9 21 H 21"/><path d="M43 13 H 49 M52 13 H 58 M43 17 H 58 M43 21 H 49 M52 21 H 58"/><path d="M9 43 H 21 M9 47 H 14 M17 47 H 21 M9 51 H 21"/><path d="M43 43 H 49 M52 43 H 58 M43 47 H 49 M52 47 H 58 M43 51 H 49 M52 51 H 58"/></g></svg>'
   };
 
   /* ══════════════ 단계 · 유물 · 사건 데이터 ══════════════ */
   const STAGES = [
     { i:0, no:'1단계', emoji:'🪨', name:'석기 탐정', era:'구석기', desc:'돌을 깨서 도구를 만들던 아주 먼 옛날의 사건이에요.' },
     { i:1, no:'2단계', emoji:'🏺', name:'토기 탐정', era:'신석기', desc:'흙으로 그릇을 빚고 농사를 시작한 때의 사건이에요.' },
-    { i:2, no:'3단계', emoji:'⚔️', name:'청동 탐정', era:'청동기·고조선', desc:'청동으로 검을 만들고 나라가 처음 생긴 때의 사건이에요.' }
+    { i:2, no:'3단계', emoji:'⚔️', name:'청동 탐정', era:'청동기·고조선', desc:'청동으로 검을 만들고 나라가 처음 생긴 때의 사건이에요.' },
+    { i:3, no:'4단계', emoji:'🏯', name:'삼국 탐정', era:'고구려·백제', desc:'고구려와 백제가 힘을 키우며 찬란한 문화를 꽃피운 때의 사건이에요.' },
+    { i:4, no:'5단계', emoji:'🌟', name:'신라·가야 탐정', era:'신라·가야', desc:'경주에 황금 문화를 꽃피운 신라와 철이 풍부했던 가야의 사건이에요.' },
+    { i:5, no:'6단계', emoji:'🏛️', name:'남북국 탐정', era:'통일신라·발해', desc:'남쪽의 통일신라와 북쪽의 발해, 두 나라가 함께 빛나던 때의 사건이에요.' },
+    { i:6, no:'7단계', emoji:'🧭', name:'고려 탐정', era:'고려', desc:'청자와 금속 활자, 팔만대장경을 남긴 고려 시대의 사건이에요.' },
+    { i:7, no:'8단계', emoji:'📜', name:'조선 전기 탐정', era:'세종·이순신', desc:'세종대왕의 한글과 과학 기구, 이순신 장군의 활약이 있던 조선 전기의 사건이에요.' },
+    { i:8, no:'9단계', emoji:'🗺️', name:'조선 후기 탐정', era:'정조·개화기', desc:'정조의 화성과 김정호의 지도, 새로운 문물이 들어오던 조선 후기·개화기의 사건이에요.' },
+    { i:9, no:'10단계', emoji:'🕊️', name:'근현대 탐정', era:'근현대 입문', desc:'동학 농민 운동부터 3·1 운동, 광복까지 나라를 지킨 사람들의 사건이에요.' }
   ];
 
   const RELICS = {
@@ -415,9 +511,30 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     r6: { name:'가락바퀴', era:'신석기', icon: ICON.spindle, line:'솜·삼을 꼬아 실을 뽑던 도구 — 뼈바늘로 옷을 지었어요.' },
     r7: { name:'비파형 동검', era:'청동기', icon: ICON.sword, line:'비파처럼 생긴 청동 검 — 지배자의 힘을 보여 줘요.' },
     r8: { name:'고인돌', era:'청동기', icon: ICON.dolmen, line:'큰 돌을 올린 무덤 — 계급이 생겼음을 알려 줘요.' },
-    r9: { name:'고조선 8조법', era:'고조선', icon: ICON.law, line:'단군왕검이 세운 나라의 법 — 홍익인간의 뜻을 담았어요.' }
+    r9: { name:'고조선 8조법', era:'고조선', icon: ICON.law, line:'단군왕검이 세운 나라의 법 — 홍익인간의 뜻을 담았어요.' },
+    r10: { name:'광개토대왕비', era:'고구려', icon: ICON.gwanggaeto, line:'고구려 광개토대왕의 업적을 기리려고 장수왕 때 세운 비석이에요.' },
+    r11: { name:'무령왕릉', era:'백제', icon: ICON.muryeong, line:'벽돌로 쌓은 무덤 — 중국 남조와 교류한 백제의 문화를 보여 줘요.' },
+    r12: { name:'금동대향로', era:'백제', icon: ICON.incense, line:'향을 피우던 그릇 — 산·봉황·연꽃이 새겨진 백제 금속 공예의 걸작이에요.' },
+    r13: { name:'첨성대', era:'신라', icon: ICON.cheomseongdae, line:'신라 선덕여왕 때 만든, 별을 관측하던 천문대예요.' },
+    r14: { name:'신라 금관', era:'신라', icon: ICON.goldcrown, line:'나뭇가지·사슴뿔 모양 장식이 달린 황금 왕관이에요.' },
+    r15: { name:'가야 철갑옷', era:'가야', icon: ICON.gayaarmor, line:'철이 풍부했던 가야가 만든 철판 갑옷이에요.' },
+    r16: { name:'석가탑', era:'통일신라', icon: ICON.seokgatap, line:'불국사에 있는 3층 석탑 — 석가여래의 사리를 모셨어요.' },
+    r17: { name:'연꽃무늬 수막새', era:'발해', icon: ICON.rooftile, line:'발해 궁궐 지붕 끝에 쓴 기와 — 고구려를 이은 문화를 보여 줘요.' },
+    r18: { name:'청해진 무역선', era:'통일신라', icon: ICON.ship, line:'장보고가 완도 청해진에서 이끈 바다 무역의 배예요.' },
+    r19: { name:'상감 청자', era:'고려', icon: ICON.celadon, line:'무늬를 새기고 다른 흙을 채워 넣은 비취빛 고려청자예요.' },
+    r20: { name:'팔만대장경', era:'고려', icon: ICON.tripitaka, line:'몽골 침입을 부처의 힘으로 막으려고 만든 목판 불교 경전이에요.' },
+    r21: { name:'직지심체요절', era:'고려', icon: ICON.jikji, line:'1377년 금속 활자로 찍은, 현존하는 세계에서 가장 오래된 금속 활자본이에요.' },
+    r22: { name:'훈민정음', era:'조선', icon: ICON.hunmin, line:'세종대왕이 백성을 위해 만든 우리 글자 한글이에요.' },
+    r23: { name:'측우기', era:'조선', icon: ICON.raingauge, line:'세종 때 장영실이 만든, 비의 양을 재던 기구예요.' },
+    r24: { name:'거북선', era:'조선', icon: ICON.turtle, line:'임진왜란 때 이순신 장군이 이끈, 철갑으로 덮인 군함이에요.' },
+    r25: { name:'수원 화성', era:'조선 후기', icon: ICON.hwaseong, line:'정조가 거중기를 이용해 쌓은 성곽 — 유네스코 세계유산이에요.' },
+    r26: { name:'대동여지도', era:'조선 후기', icon: ICON.map, line:'김정호가 전국을 22첩으로 나누어 목판에 새긴 지도예요.' },
+    r27: { name:'독립신문', era:'개화기', icon: ICON.newspaper, line:'1896년 서재필이 창간한 우리나라 최초의 민간 신문이에요.' },
+    r28: { name:'동학 농민군 북', era:'근현대', icon: ICON.drum, line:'1894년 전봉준을 중심으로 일어난 동학 농민 운동을 알린 북이에요.' },
+    r29: { name:'3·1 독립선언서', era:'근현대', icon: ICON.declaration, line:'1919년 3·1 운동 때 민족의 독립 의사를 밝힌 문서예요.' },
+    r30: { name:'태극기', era:'근현대', icon: ICON.taegukgi, line:'1945년 8·15 광복으로 빛을 되찾은 우리나라의 국기예요.' }
   };
-  const RELIC_ORDER = ['r1','r2','r3','r4','r5','r6','r7','r8','r9'];
+  const RELIC_ORDER = ['r1','r2','r3','r4','r5','r6','r7','r8','r9','r10','r11','r12','r13','r14','r15','r16','r17','r18','r19','r20','r21','r22','r23','r24','r25','r26','r27','r28','r29','r30'];
 
   const CASES = [
     /* ── 1단계 · 구석기 ── */
@@ -556,6 +673,300 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
       },
       explain:'단군왕검이 고조선을 세웠어요. 고조선은 우리나라 최초의 나라이고, ‘사람을 죽인 자는 사형에 처한다’ 같은 8조의 법이 있었어요.',
       relic:'r9'
+    },
+    {
+      id:'s4c1', stage:3, n:10, kind:'choice', title:'광개토대왕비와 고구려의 힘', svg:ART.gwanggaeto,
+      question:'고구려의 영토를 넓힌 광개토대왕의 업적을 기리기 위해 장수왕이 세운 비석은?',
+      options:[ '광개토대왕비', '무령왕릉', '첨성대', '석굴암' ],
+      answer:0,
+      hint:'고구려의 도읍이 있던 국내성 근처에 서 있어요. 비석에는 광개토대왕이 영토를 넓힌 이야기가 새겨져 있지요.',
+      wrongNotes:{
+        '1': '무령왕릉은 백제 무령왕의 벽돌 무덤이에요.',
+        '2': '첨성대는 신라 선덕여왕 때 만든 천문대예요.',
+        '3': '석굴암은 통일신라 때 경주에 만든 석굴 사원이에요.'
+      },
+      explain:'광개토대왕비는 장수왕이 아버지 광개토대왕의 업적을 기리려고 414년에 세웠어요. 고구려가 영토를 크게 넓혔음을 알려 주지요.',
+      relic:'r10'
+    },
+    {
+      id:'s4c2', stage:3, n:11, kind:'choice', title:'벽돌 무덤 무령왕릉', svg:ART.muryeong,
+      question:'벽돌로 쌓은 무덤으로, 중국 남조의 영향을 받은 백제의 대표 무덤은?',
+      options:[ '무령왕릉', '고인돌', '천마총', '움집' ],
+      answer:0,
+      hint:'공주 송산리에서 1971년에 발견되었어요. 무덤 안에서 주인이 누구인지 적힌 지석이 나왔지요.',
+      wrongNotes:{
+        '1': '고인돌은 청동기 시대 지배자의 무덤이에요.',
+        '2': '천마총은 경주에 있는 신라의 무덤이에요.',
+        '3': '움집은 신석기 사람들이 살던 집이에요.'
+      },
+      explain:'무령왕릉은 백제 무령왕과 왕비의 무덤으로, 벽돌로 쌓아 만든 것이 특징이에요. 중국 남조와 활발히 교류했음을 보여 줘요.',
+      relic:'r11'
+    },
+    {
+      id:'s4c3', stage:3, n:12, kind:'choice', title:'금동대향로의 산과 봉황', svg:ART.incense,
+      question:'뚜껑에 산과 봉황, 연꽃이 새겨진 백제의 금속 공예품으로, 향을 피우던 그릇은?',
+      options:[ '백제 금동대향로', '고려 청자', '빗살무늬 토기', '비파형 동검' ],
+      answer:0,
+      hint:'부여 능산리 절터에서 발견되었어요. 뚜껑이 산봉우리처럼 뾰족하고 꼭대기에 봉황이 앉아 있어요.',
+      wrongNotes:{
+        '1': '고려 청자는 고려 시대에 만든 비취빛 도자기예요.',
+        '2': '빗살무늬 토기는 신석기 시대의 그릇이에요.',
+        '3': '비파형 동검은 청동기 시대의 검으로, 향을 피우는 그릇이 아니에요.'
+      },
+      explain:'백제 금동대향로는 부여 능산리 절터에서 나온 향로예요. 산·봉황·연꽃 등 정교한 무늬로 백제 금속 공예의 뛰어난 솜씨를 보여 줘요.',
+      relic:'r12'
+    },
+    {
+      id:'s5c1', stage:4, n:13, kind:'choice', title:'별을 보던 첨성대', svg:ART.cheomseongdae,
+      question:'신라 선덕여왕 때 경주에 세운, 별을 관측하던 천문대로 알려진 돌 구조물은?',
+      options:[ '첨성대', '석가탑', '팔만대장경', '수원 화성' ],
+      answer:0,
+      hint:'병 모양으로 돌을 쌓아 올렸어요. 가운데에 네모난 창문이 있고, 꼭대기에는 우물 정(井) 자 모양 돌이 있어요.',
+      wrongNotes:{
+        '1': '석가탑은 불국사에 있는 3층 석탑이에요.',
+        '2': '팔만대장경은 고려 때 만든 목판 불교 경전이에요.',
+        '3': '수원 화성은 조선 정조 때 쌓은 성곽이에요.'
+      },
+      explain:'첨성대는 신라 선덕여왕 때 경주에 세운 천문대로, 동양에서 가장 오래된 천문대 가운데 하나예요.',
+      relic:'r13'
+    },
+    {
+      id:'s5c2', stage:4, n:14, kind:'choice', title:'신라 금관의 나뭇가지 장식', svg:ART.goldcrown,
+      question:'신라 왕과 귀족의 무덤에서 나온, 나뭇가지·사슴뿔 모양 장식이 달린 유물은?',
+      options:[ '금관', '고인돌', '빗살무늬 토기', '직지심체요절' ],
+      answer:0,
+      hint:'경주 금관총·천마총 같은 신라의 큰 무덤에서 나왔어요. 황금으로 반짝이지요.',
+      wrongNotes:{
+        '1': '고인돌은 청동기 시대의 돌무덤이에요.',
+        '2': '빗살무늬 토기는 신석기 시대의 그릇이에요.',
+        '3': '직지심체요절은 고려 때 금속 활자로 찍은 책이에요.'
+      },
+      explain:'신라 금관은 황금 판에 나뭇가지와 사슴뿔 모양 장식을 세우고, 곱은옥과 금 장식을 달았어요. 신라 지배자의 권위를 보여 주지요.',
+      relic:'r14'
+    },
+    {
+      id:'s5c3', stage:4, n:15, kind:'choice', title:'철의 나라 가야', svg:ART.gayaarmor,
+      question:'철이 많이 나서 철로 무기와 농기구를 만들고, 이웃 나라에 팔기도 한 나라는?',
+      options:[ '가야', '고조선', '발해', '고려' ],
+      answer:0,
+      hint:'낙동강 아래쪽에 여러 나라가 모여 있었어요. 철판으로 만든 갑옷과 투구를 만들었지요.',
+      wrongNotes:{
+        '1': '고조선은 청동기 문화를 바탕으로 세워진 우리나라 최초의 나라예요.',
+        '2': '발해는 고구려를 이어 대조영이 세운 나라예요.',
+        '3': '고려는 고려청자와 팔만대장경을 남긴 나라예요.'
+      },
+      explain:'가야는 낙동강 하류의 풍부한 철로 무기·농기구·철갑옷을 만들고 덩이쇠를 화폐처럼 썼어요. 철을 이웃 나라에 팔기도 했지요.',
+      relic:'r15'
+    },
+    {
+      id:'s6c1', stage:5, n:16, kind:'choice', title:'불국사 석가탑과 석굴암', svg:ART.seokgatap,
+      question:'통일신라 때 경주 불국사에 세운, 돌을 층층이 쌓아 올린 3층 석탑의 이름은?',
+      options:[ '석가탑', '첨성대', '무령왕릉', '광개토대왕비' ],
+      answer:0,
+      hint:'불국사 대웅전 앞에 다보탑과 나란히 서 있어요. 석가여래의 사리를 모신 탑이에요.',
+      wrongNotes:{
+        '1': '첨성대는 별을 관측하던 천문대예요.',
+        '2': '무령왕릉은 백제의 벽돌 무덤이에요.',
+        '3': '광개토대왕비는 고구려의 비석이에요.'
+      },
+      explain:'석가탑은 불국사에 있는 3층 석탑으로, 석가여래의 사리를 모셨어요. 불국사와 석굴암은 통일신라 불교 문화의 걸작으로 유네스코 세계유산이에요.',
+      relic:'r16'
+    },
+    {
+      id:'s6c2', stage:5, n:17, kind:'choice', title:'발해의 연꽃무늬 수막새', svg:ART.rooftile,
+      question:'발해의 궁궐터에서 나온, 고구려 문화를 이어받았음을 보여 주는 지붕 기와는?',
+      options:[ '연꽃무늬 수막새', '빗살무늬 토기', '비파형 동검', '고려 청자' ],
+      answer:0,
+      hint:'지붕의 끝을 장식하는 둥근 기와예요. 고구려 터에서 나오는 기와와 무늬가 아주 비슷해요.',
+      wrongNotes:{
+        '1': '빗살무늬 토기는 신석기 시대의 그릇이에요.',
+        '2': '비파형 동검은 청동기 시대의 검으로 주로 고조선 지역에서 나왔어요.',
+        '3': '고려 청자는 고려 시대에 만든 도자기예요.'
+      },
+      explain:'발해는 698년 대조영이 고구려 사람들을 이끌고 세운 나라예요. 궁궐터에서 나온 연꽃무늬 수막새와 온돌 시설은 발해가 고구려의 문화를 이어받았음을 보여 줘요.',
+      relic:'r17'
+    },
+    {
+      id:'s6c3', stage:5, n:18, kind:'choice', title:'바다의 왕 장보고', svg:ART.ship,
+      question:'통일신라 때 전남 완도에 청해진을 세우고 바다 무역을 이끈 인물은?',
+      options:[ '장보고', '대조영', '김정호', '세종대왕' ],
+      answer:0,
+      hint:'당나라와 일본을 오가는 배들의 안전을 지켜 주었어요. 완도에 청해진을 세웠지요.',
+      wrongNotes:{
+        '1': '대조영은 고구려 사람들을 이끌고 발해를 세웠어요.',
+        '2': '김정호는 조선 후기에 대동여지도를 만들었어요.',
+        '3': '세종대왕은 훈민정음을 만든 조선의 임금이에요.'
+      },
+      explain:'장보고는 완도에 청해진을 세워 해적을 물리치고, 당·일본과 바다 무역을 활발히 이끌었어요.',
+      relic:'r18'
+    },
+    {
+      id:'s7c1', stage:6, n:19, kind:'choice', title:'고려청자 상감 기법', svg:ART.celadon,
+      question:'고려 청자에 무늬를 새긴 뒤 다른 흙을 채워 넣어 무늬를 나타내는 기법은?',
+      options:[ '상감 기법', '금속 활자', '목판 인쇄', '거중기' ],
+      answer:0,
+      hint:'그릇 표면을 파서 홈을 만들고, 흰 흙이나 검은 흙을 채워 넣어요. 그래서 무늬가 또렷하게 보여요.',
+      wrongNotes:{
+        '1': '금속 활자는 쇠붙이로 글자를 만들어 책을 찍는 방법이에요.',
+        '2': '목판 인쇄는 나무 판에 글자를 새겨 찍는 방법이에요.',
+        '3': '거중기는 무거운 물건을 들어 올리는 기계로, 조선 정약용이 만들었어요.'
+      },
+      explain:'고려 중기부터 청자에 상감 기법을 써서 무늬를 새겼어요. 흰 흙과 검은 흙을 채워 넣어 무늬가 비취빛 바탕 위에 또렷하게 보이지요.',
+      relic:'r19'
+    },
+    {
+      id:'s7c2', stage:6, n:20, kind:'choice', title:'팔만대장경과 부처의 힘', svg:ART.tripitaka,
+      question:'몽골의 침입을 부처님의 힘으로 막으려고 고려 사람들이 만든 목판 불교 경전은?',
+      options:[ '팔만대장경', '직지심체요절', '훈민정음', '삼국사기' ],
+      answer:0,
+      hint:'합천 해인사에 보관되어 있어요. 목판이 8만여 장이라서 이런 이름이 붙었지요.',
+      wrongNotes:{
+        '1': '직지심체요절은 금속 활자로 찍은 책이에요.',
+        '2': '훈민정음은 조선 세종대왕이 만든 우리 글자예요.',
+        '3': '삼국사기는 신라·고구려·백제의 역사를 적은 책이에요.'
+      },
+      explain:'고려는 몽골 침입을 부처의 힘으로 이겨 내려고 팔만대장경을 만들었어요. 목판은 지금도 합천 해인사에 보관되어 있어요.',
+      relic:'r20'
+    },
+    {
+      id:'s7c3', stage:6, n:21, kind:'choice', title:'금속 활자 직지심체요절', svg:ART.jikji,
+      question:'고려 말 청주 흥덕사에서 금속 활자로 찍어 낸, 현존하는 세계에서 가장 오래된 금속 활자본은?',
+      options:[ '직지심체요절', '팔만대장경', '무구정광대다라니경', '훈민정음' ],
+      answer:0,
+      hint:'1377년에 찍었어요. 지금은 프랑스 국립도서관에 보관되어 있지요.',
+      wrongNotes:{
+        '1': '팔만대장경은 목판에 새겨 찍은 불교 경전이에요.',
+        '2': '무구정광대다라니경은 통일신라 때 만든 목판 인쇄물이에요.',
+        '3': '훈민정음은 조선 세종 때 만든 한글 책이에요.'
+      },
+      explain:'직지심체요절은 1377년 청주 흥덕사에서 금속 활자로 찍었어요. 현존하는 세계에서 가장 오래된 금속 활자본으로 유네스코 세계기록유산이에요.',
+      relic:'r21'
+    },
+    {
+      id:'s8c1', stage:7, n:22, kind:'choice', title:'세종대왕과 훈민정음', svg:ART.hunmin,
+      question:'세종대왕이 백성들이 누구나 쉽게 읽고 쓸 수 있도록 새로 만든 글자는?',
+      options:[ '훈민정음(한글)', '이두', '향찰', '금속 활자' ],
+      answer:0,
+      hint:'1443년에 만들고, 1446년에 책으로 펴냈어요. 《훈민정음》이라는 책의 이름이 곧 글자 이름이 되었지요.',
+      wrongNotes:{
+        '1': '이두는 한자를 빌려 우리말을 적던 옛 글쓰기 방식이에요.',
+        '2': '향찰도 신라 때 한자로 우리말을 적던 방식이에요.',
+        '3': '금속 활자는 글자를 찍는 도구이지, 새로 만든 글자가 아니에요.'
+      },
+      explain:'세종대왕은 1443년 훈민정음을 만들고 1446년에 반포했어요. 오늘날 우리가 쓰는 한글이 바로 훈민정음이에요.',
+      relic:'r22'
+    },
+    {
+      id:'s8c2', stage:7, n:23, kind:'choice', title:'세종의 과학 기구 측우기', svg:ART.raingauge,
+      question:'세종 때 장영실이 만들어, 비가 얼마나 왔는지 재는 데 쓴 기구는?',
+      options:[ '측우기', '앙부일구', '거중기', '거북선' ],
+      answer:0,
+      hint:'비가 온 뒤 대나무 자로 물의 높이를 쟀어요. 세계에서 처음으로 만든 강우량 측정 기구예요.',
+      wrongNotes:{
+        '1': '앙부일구는 해 그림자로 시간을 재는 해시계예요.',
+        '2': '거중기는 조선 정약용이 만든 무거운 물건을 들어 올리는 기계예요.',
+        '3': '거북선은 임진왜란 때 이순신 장군이 활약한 철갑선이에요.'
+      },
+      explain:'측우기는 세종 때 장영실이 만든 비의 양을 재는 기구로, 세계에서 가장 먼저 만든 강우량 측정 기구예요.',
+      relic:'r23'
+    },
+    {
+      id:'s8c3', stage:7, n:24, kind:'choice', title:'이순신 장군과 거북선', svg:ART.turtleship,
+      question:'임진왜란 때 이순신 장군이 이끈 수군이 타고 왜군을 물리친, 철갑으로 덮인 배는?',
+      options:[ '거북선', '판옥선', '청해진 무역선', '화차' ],
+      answer:0,
+      hint:'등이 거북처럼 생겼고, 앞머리에는 용머리가 있어 연기를 뿜었어요.',
+      wrongNotes:{
+        '1': '판옥선은 조선 수군의 기본 군함이지만, 철갑으로 덮지는 않았어요.',
+        '2': '청해진 무역선은 통일신라 장보고의 바다 무역 배예요.',
+        '3': '화차는 조선의 신기전을 여러 발 쏘던 수레예요.'
+      },
+      explain:'거북선은 등에 철판과 쇠뿔을 달고, 앞의 용머리에서 연기를 뿜어 왜군을 놀라게 했어요. 이순신 장군은 거북선을 이끌고 한산도 등에서 큰 승리를 거두었지요.',
+      relic:'r24'
+    },
+    {
+      id:'s9c1', stage:8, n:25, kind:'choice', title:'정조의 수원 화성', svg:ART.hwaseong,
+      question:'조선 정조가 아버지 사도세자의 무덤을 옮긴 자리에 짓게 한, 거중기를 이용해 만든 성곽은?',
+      options:[ '수원 화성', '한양 도성', '첨성대', '독립신문' ],
+      answer:0,
+      hint:'지금 경기도 수원에 있어요. 정약용이 만든 거중기로 무거운 돌을 들어 올려 쌓았지요.',
+      wrongNotes:{
+        '1': '한양 도성은 조선 초기에 서울을 둘러싸고 쌓은 성곽이에요.',
+        '2': '첨성대는 신라의 천문대예요.',
+        '3': '독립신문은 1896년에 창간한 신문이에요.'
+      },
+      explain:'수원 화성은 정조가 1794~1796년에 쌓은 성곽으로, 정약용이 고안한 거중기를 이용했어요. 과학과 건축 기술이 잘 어우러진 유산으로 유네스코 세계유산이에요.',
+      relic:'r25'
+    },
+    {
+      id:'s9c2', stage:8, n:26, kind:'choice', title:'김정호의 대동여지도', svg:ART.map,
+      question:'조선 후기 김정호가 전국을 22첩으로 나누어 목판에 새긴 지도는?',
+      options:[ '대동여지도', '직지심체요절', '조선왕조실록', '훈민정음' ],
+      answer:0,
+      hint:'10리마다 눈금을 새겼고, 산줄기·하천·도로를 자세히 그렸어요. 한 장씩 이어 붙이면 큰 지도가 돼요.',
+      wrongNotes:{
+        '1': '직지심체요절은 고려의 금속 활자본 책이에요.',
+        '2': '조선왕조실록은 조선 시대 임금들의 기록이에요.',
+        '3': '훈민정음은 세종대왕이 만든 글자와 그 책이에요.'
+      },
+      explain:'대동여지도는 1861년 김정호가 만든 지도로, 목판에 새겨 여러 장으로 찍었어요. 산줄기와 하천, 도로와 10리 눈금이 자세히 그려져 있어요.',
+      relic:'r26'
+    },
+    {
+      id:'s9c3', stage:8, n:27, kind:'choice', title:'서재필과 독립신문', svg:ART.newspaper,
+      question:'1896년 서재필이 창간한, 우리나라 최초의 민간 신문은?',
+      options:[ '독립신문', '대동여지도', '조선왕조실록', '반계수록' ],
+      answer:0,
+      hint:'한글로 쓴 신문이었어요. 정부가 아니라 민간에서 처음으로 펴냈지요.',
+      wrongNotes:{
+        '1': '대동여지도는 김정호가 만든 지도예요.',
+        '2': '조선왕조실록은 조선 시대 역사를 기록한 책이에요.',
+        '3': '반계수록은 조선 후기 유형원이 쓴 책이에요.'
+      },
+      explain:'독립신문은 1896년 서재필이 창간한 최초의 민간 신문이에요. 한글과 영어로 만들어 나라의 독립과 새로운 문물을 알렸지요.',
+      relic:'r27'
+    },
+    {
+      id:'s10c1', stage:9, n:28, kind:'choice', title:'전봉준과 동학 농민 운동', svg:ART.drum,
+      question:'1894년 전봉준을 중심으로 탐관오리를 몰아내고 외세를 물리치려고 일어난 농민 운동은?',
+      options:[ '동학 농민 운동', '3·1 운동', '4·19 혁명', '6·25 전쟁' ],
+      answer:0,
+      hint:'고부에서 시작되었어요. “보국안민”, “제폭구민”을 외치며 농민들이 봉기했지요.',
+      wrongNotes:{
+        '1': '3·1 운동은 1919년 일제에 맞서 독립을 외친 만세운동이에요.',
+        '2': '4·19 혁명은 1960년 부정 선거에 맞서 학생과 시민이 일어난 사건이에요.',
+        '3': '6·25 전쟁은 1950년에 시작된 전쟁이에요.'
+      },
+      explain:'동학 농민 운동은 1894년 전봉준이 이끄는 농민들이 일어나 탐관오리를 몰아내고 농민의 권리를 지키려 한 운동이에요. 집강소를 세워 마을을 다스리기도 했지요.',
+      relic:'r28'
+    },
+    {
+      id:'s10c2', stage:9, n:29, kind:'choice', title:'1919년 3·1 운동', svg:ART.declaration,
+      question:'1919년 3월 1일, 일제에 맞서 독립을 외치며 전국 곳곳에서 만세운동을 벌인 사건은?',
+      options:[ '3·1 운동', '동학 농민 운동', '갑오개혁', '8·15 광복' ],
+      answer:0,
+      hint:'서울 탑골공원에서 독립선언서를 낭독하며 시작되었어요. “대한 독립 만세!”를 외쳤지요.',
+      wrongNotes:{
+        '1': '동학 농민 운동은 1894년에 일어났어요.',
+        '2': '갑오개혁은 1894년 정부가 추진한 개혁이에요.',
+        '3': '8·15 광복은 1945년 일제 지배에서 벗어난 일이에요.'
+      },
+      explain:'3·1 운동은 1919년 3월 1일 탑골공원에서 독립선언서를 낭독하며 시작된 만세운동이에요. 전국과 해외로 퍼져 대한민국 임시정부가 세워지는 계기가 되었어요.',
+      relic:'r29'
+    },
+    {
+      id:'s10c3', stage:9, n:30, kind:'choice', title:'8·15 광복과 태극기', svg:ART.taegukgi,
+      question:'1945년 8월 15일, 우리나라가 일제의 지배에서 벗어나 다시 빛을 되찾은 날은?',
+      options:[ '광복절(8·15 광복)', '삼일절', '개천절', '한글날' ],
+      answer:0,
+      hint:'“빛을 되찾다”라는 뜻의 이 날은 8월 15일이에요.',
+      wrongNotes:{
+        '1': '삼일절은 3·1 운동이 일어난 3월 1일을 기념하는 날이에요.',
+        '2': '개천절은 단군왕검이 고조선을 세운 날을 기념해요.',
+        '3': '한글날은 세종대왕이 훈민정음을 만든 것을 기념하는 10월 9일이에요.'
+      },
+      explain:'1945년 8월 15일 우리나라는 35년 동안 이어진 일제의 지배에서 벗어났어요. 이날을 기념해 8월 15일을 광복절로 정했지요.',
+      relic:'r30'
     }
   ];
 
@@ -688,8 +1099,8 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     const done = totalSolved();
     $('progFill').style.width = Math.round(done / CASES.length * 100) + '%';
     $('progNum').textContent = done;
-    $('statSolved').textContent = done + '/9';
-    $('statRelics').textContent = done + '/9';
+    $('statSolved').textContent = done + '/' + CASES.length;
+    $('statRelics').textContent = done + '/' + CASES.length;
     $('statPts').textContent = S.pts + 'P';
   }
 
@@ -702,7 +1113,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
       return '<button class="' + cls + '" type="button" data-stage="' + st.i + '">' +
         '<span class="seg-top">' + st.no + ' · ' + st.era + (un ? '' : ' 🔒') + '</span>' +
         '<b>' + st.emoji + ' ' + st.name + '</b>' +
-        '<span class="seg-sub">' + n + '/3 해결</span></button>';
+        '<span class="seg-sub">' + n + '/' + stageCases(st.i).length + ' 해결</span></button>';
     }).join('');
     seg.querySelectorAll('.seg-i').forEach(function(b){
       b.addEventListener('click', function(){
@@ -710,7 +1121,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
         if (!stageUnlocked(si)) {
           Snd.wrong();
           const note = $('stageNote');
-          note.textContent = '🔒 ' + STAGES[si].no + '는 앞 단계 사건 3개를 모두 해결하면 열려요!';
+          note.textContent = '🔒 ' + STAGES[si].no + '는 앞 단계 사건 ' + stageCases(si - 1).length + '개를 모두 해결하면 열려요!';
           return;
         }
         Snd.click();
@@ -718,6 +1129,10 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
         renderStageSeg(); renderStageDesc(); renderCaseList();
       });
     });
+    const onSeg = seg.querySelector('.seg-i.on');
+    if (onSeg && seg.scrollWidth > seg.clientWidth + 4) {
+      seg.scrollLeft = Math.max(0, onSeg.offsetLeft - (seg.clientWidth - onSeg.offsetWidth) / 2);
+    }
   }
 
   function renderStageDesc(){
@@ -766,7 +1181,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     const st = STAGES[c.stage];
 
     $('caseStageChip').textContent = st.no + ' · ' + st.era + ' · ' + st.name;
-    $('caseNo').textContent = '사건 ' + c.n + ' / 9';
+    $('caseNo').textContent = '사건 ' + c.n + ' / ' + CASES.length;
     $('caseTitle').textContent = c.title;
     $('caseQuestion').textContent = c.question;
     $('sheet').classList.toggle('is-solved', solved);
@@ -885,6 +1300,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
   function backToList(){
     S.view.caseId = null; save();
     $('viewCase').hidden = true;
+    $('viewQuiz').hidden = true;
     $('viewHome').hidden = false;
     renderHome();
     window.scrollTo(0, 0);
@@ -907,7 +1323,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
 
   function renderCert(){
     const done = totalSolved();
-    $('certCnt').textContent = done + ' / 9';
+    $('certCnt').textContent = done + ' / ' + CASES.length;
     $('certFill').style.width = Math.round(done / CASES.length * 100) + '%';
     const lock = $('certLock'), wrap = $('certWrap');
     if (done < CASES.length) { lock.hidden = false; wrap.hidden = true; return; }
@@ -924,6 +1340,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     document.querySelectorAll('.nv').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === name); });
     S.view.tab = name; save();
     if (name === 'case') {
+      $('viewQuiz').hidden = true;
       const vc = S.view.caseId ? findCase(S.view.caseId) : null;
       if (vc && isCaseUnlocked(vc)) {
         renderHome(); renderCase(vc.id);
@@ -982,9 +1399,112 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
   });
   $('printBtn').addEventListener('click', function(){ try { window.print(); } catch(e){} });
 
+  /* ══════════════ 랜덤 복습 퀴즈 (30개 사건 전체에서 무작위 출제) ══════════════ */
+  const QZ = { deck: [], lastIdx: -1, done: 0, right: 0, streak: 0, cur: null, firstTry: true, answered: false };
+
+  function qzShuffleDeck(){
+    const arr = CASES.map(function(_, i){ return i; });
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    if (arr.length > 1 && arr[arr.length - 1] === QZ.lastIdx) {
+      const t = arr[arr.length - 1]; arr[arr.length - 1] = arr[0]; arr[0] = t;
+    }
+    QZ.deck = arr;
+  }
+  function qzUpdateStats(){
+    $('quizStreak').textContent = QZ.streak;
+    $('quizRight').textContent = QZ.right;
+    $('quizDone').textContent = QZ.done;
+  }
+  function qzShow(c){
+    QZ.cur = c; QZ.firstTry = true; QZ.answered = false;
+    const st = STAGES[c.stage];
+    $('quizChip').textContent = '🎲 랜덤 복습 · ' + st.no + ' ' + st.era;
+    $('quizNo').textContent = '복습 ' + (QZ.done + 1) + ' · 원래 사건 ' + c.n;
+    $('quizTitle').textContent = c.title;
+    $('quizQuestion').textContent = c.question;
+    const hb = $('quizHintBox'); hb.hidden = true; hb.textContent = '';
+    $('quizHintBtn').textContent = '💡 힌트 보기';
+    $('quizFeedback').innerHTML = '';
+    $('quizNext').hidden = true;
+    const ev = $('quizEvidence'), opts = $('quizOptions');
+    if (c.kind === 'compare') {
+      ev.className = 'compare';
+      ev.innerHTML = c.figures.map(function(f){
+        return '<button class="fig" type="button" data-key="' + f.key + '"><span class="mark">✗</span>' + f.svg + '<span class="fig-tag">그림 ' + f.key + '</span></button>';
+      }).join('');
+      ev.querySelectorAll('.fig').forEach(function(b){ b.addEventListener('click', function(){ qzAnswer(b.dataset.key, b); }); });
+      opts.hidden = true; opts.innerHTML = '';
+    } else {
+      ev.className = 'evidence single';
+      ev.innerHTML = c.svg + '<span class="ev-cap">탐정이 직접 그린 현장 그림</span>';
+      opts.hidden = false;
+      opts.innerHTML = c.options.map(function(t, i){
+        return '<button class="opt" type="button" data-i="' + i + '"><span class="k">' + (i + 1) + '</span><span>' + t + '</span></button>';
+      }).join('');
+      opts.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click', function(){ qzAnswer(parseInt(b.dataset.i, 10), b); }); });
+    }
+    qzUpdateStats();
+  }
+  function qzAnswer(val, el){
+    const c = QZ.cur; if (!c || QZ.answered) return;
+    const correct = (val === c.answer);
+    if (!correct) {
+      QZ.firstTry = false;
+      el.classList.remove('wrong'); void el.offsetWidth; el.classList.add('wrong');
+      Snd.wrong();
+      const note = (c.kind === 'compare' ? c.wrongNote : (c.wrongNotes && c.wrongNotes[String(val)])) || '';
+      $('quizFeedback').innerHTML = '<div class="fb wrong"><span class="fb-t">아깝다! 한 번 더 생각해 봐요 💪</span>' + (note ? note + ' ' : '') + '복습이니까 몇 번이든 다시 골라도 돼요!</div>';
+      return;
+    }
+    el.classList.remove('wrong'); el.classList.add('right');
+    const mark = el.querySelector('.mark'); if (mark) mark.textContent = '✓';
+    document.querySelectorAll('#quizEvidence .fig, #quizOptions .opt').forEach(function(b){ b.disabled = true; });
+    QZ.answered = true; QZ.done += 1;
+    if (QZ.firstTry) { QZ.right += 1; QZ.streak += 1; } else { QZ.streak = 0; }
+    qzUpdateStats();
+    Snd.dingdong(); confetti(22);
+    const r = RELICS[c.relic];
+    $('quizFeedback').innerHTML =
+      '<div class="fb good"><span class="fb-t">' + (QZ.firstTry ? '정답! 복습 완료 🎉' : '정답! 다시 기억했어요 ✅') + '</span>' +
+      c.explain +
+      '<div class="relic-mini"><span class="ric">' + r.icon + '</span><span><b>유물 카드 · ' + r.name + '</b><span class="rl">' + r.line + '</span></span></div></div>';
+    $('quizNext').hidden = false;
+    $('quizNext').textContent = '다음 문제 →';
+  }
+  function qzNext(){
+    if (!QZ.deck.length) qzShuffleDeck();
+    const idx = QZ.deck.pop();
+    QZ.lastIdx = idx;
+    qzShow(CASES[idx]);
+  }
+  function openQuiz(){
+    Snd.click();
+    S.view.caseId = null; S.view.tab = 'case'; save();
+    $('viewHome').hidden = true; $('viewCase').hidden = true; $('viewQuiz').hidden = false;
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t.id === 'tab-case'); });
+    document.querySelectorAll('.nv').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === 'case'); });
+    QZ.done = 0; QZ.right = 0; QZ.streak = 0; QZ.deck = []; QZ.lastIdx = -1;
+    qzNext();
+    window.scrollTo(0, 0);
+  }
+  $('openQuiz').addEventListener('click', openQuiz);
+  $('certQuizBtn').addEventListener('click', openQuiz);
+  $('quizBack').addEventListener('click', function(){ Snd.click(); backToList(); });
+  $('quizNext').addEventListener('click', function(){ Snd.click(); qzNext(); });
+  $('quizHintBtn').addEventListener('click', function(){
+    if (!QZ.cur) return;
+    const hb = $('quizHintBox');
+    if (hb.hidden) { hb.textContent = '💡 ' + QZ.cur.hint; hb.hidden = false; $('quizHintBtn').textContent = '힌트 숨기기'; Snd.click(); }
+    else { hb.hidden = true; $('quizHintBtn').textContent = '💡 힌트 보기'; }
+  });
+
   /* ══════════════ 시작 ══════════════ */
   function init(){
     renderSoundBtn();
+    $('viewQuiz').hidden = true;
     if (!STAGES[S.view.stage]) S.view.stage = 0;
     if (S.view.tab !== 'case' && S.view.tab !== 'book' && S.view.tab !== 'cert') S.view.tab = 'case';
     if (S.view.tab === 'case') {

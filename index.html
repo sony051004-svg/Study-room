@@ -383,6 +383,10 @@
   .hero h1 { font-size: 24px; color: #fff; }
   .hero p { color: rgba(255,255,255,0.88); font-size: 13px; }
   .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; width: 100%; }
+  .hero-right { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+  .reset-mini { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.92); background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.38); border-radius: 999px; padding: 4px 9px; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+  .reset-mini:hover { background: rgba(255,255,255,0.28); }
+  .reset-mini:active { transform: scale(0.95); }
   .xp-wrap {
     width: 100%;
     background: rgba(255,255,255,0.16);
@@ -524,11 +528,14 @@
         <h1>🚀 하니방 공부방</h1>
         <p>매일 20분씩 레벨업! 스티커 · 포인트 · 발음 듣기까지 한 번에</p>
       </div>
-      <span class="pill" style="background:rgba(255,255,255,0.22);color:#fff;font-size:13px;" id="hdr-pts">🪙 0P</span>
+      <div class="hero-right">
+        <span class="pill" style="background:rgba(255,255,255,0.22);color:#fff;font-size:13px;" id="hdr-pts">🪙 0P</span>
+        <button class="reset-mini" id="resetBtn" type="button" title="포인트·XP·체크 기록을 0으로 초기화">초기화</button>
+      </div>
     </div>
     <div class="xp-wrap">
       <div class="xp-head">
-        <span id="hdr-lv">Lv.1 🌱 새싹 탐험가</span>
+        <span id="hdr-lv">Lv.0 🌱 새싹 탐험가</span>
         <span id="hdr-xp">0 / 100 XP</span>
       </div>
       <div class="xp-bar"><div class="xp-fill" id="hdr-xp-fill" style="width:0%;"></div></div>
@@ -542,7 +549,7 @@
     <button class="main-tab" data-main="board">공통 30분 체크판</button>
     <button class="main-tab" data-main="kwb">주간 혼공 보드</button>
     <div class="main-links">
-      <a class="main-tab main-tab-link" href="history.html">🕵️ 한국사 탐정단 · 초등 한국사 9사건 →</a>
+      <a class="main-tab main-tab-link" href="history.html">🕵️ 한국사 탐정단 · 초등 한국사 30사건 →</a>
       <a class="main-tab main-tab-link" href="japanese.html">🇯🇵 일본어 첫걸음 · 히라가나 46자 →</a>
     </div>
   </nav>
@@ -700,7 +707,7 @@
       <div class="btn-row" style="margin-top:10px;">
         <a class="btn" style="text-decoration:none;" href="hanja.html">📚 교과서 한자어 100선 챌린지</a>
         <a class="btn" style="text-decoration:none;" href="science.html">🔥 원소기호 · 불꽃반응 챌린지</a>
-        <a class="btn" style="text-decoration:none;" href="history.html">🕵️ 한국사 탐정단 · 초등 한국사 9사건</a>
+        <a class="btn" style="text-decoration:none;" href="history.html">🕵️ 한국사 탐정단 · 초등 한국사 30사건</a>
       </div>
       <div class="btn-row" style="margin-top:10px;">
         <a class="btn btn-primary" style="text-decoration:none;" href="https://mid.ebs.co.kr/premium/freeFreePassApplication" target="_blank" rel="noopener">EBS 중학프리미엄 0원 프리패스</a>
@@ -821,28 +828,26 @@ function burstConfetti() {
     setTimeout(() => d.remove(), 1450);
   }
 }
-// ===== 무한 레벨 시스템 (Lv.1 ~ 끝 없이 상승) =====
-// Lv.1 0 · Lv.2 100 · Lv.3 250 · Lv.4 500, Lv.5부터는 레벨마다 +250 XP씩 계속 올라가요.
+// ===== 무한 레벨 시스템 (Lv.0 ~ 끝 없이 상승) =====
+// Lv.0 0~99 · Lv.1 100~249 · Lv.2 250~499 · Lv.3 500~749 · Lv.4 750~999, Lv.4부터는 레벨마다 +250 XP씩 계속 올라가요.
 function levelThreshold(lv) {
-  if (lv <= 1) return 0;
-  if (lv === 2) return 100;
-  if (lv === 3) return 250;
-  return 500 + (lv - 4) * 250;
+  if (lv <= 0) return 0;
+  if (lv === 1) return 100;
+  return 250 + (lv - 2) * 250;
 }
 function levelForXp(xp) {
-  if (xp < 100) return 1;
-  if (xp < 250) return 2;
-  if (xp < 500) return 3;
-  return 4 + Math.floor((xp - 500) / 250);
+  if (xp < 100) return 0;
+  if (xp < 250) return 1;
+  return 2 + Math.floor((xp - 250) / 250);
 }
 function levelTitle(lv) {
-  if (lv === 1) return 'Lv.1 🌱 새싹 탐험가';
-  if (lv === 2) return 'Lv.2 ⭐ 별빛 도전자';
-  if (lv === 3) return 'Lv.3 🚀 로켓 마스터';
-  if (lv === 4) return 'Lv.4 🏆 우주 챔프';
+  if (lv <= 0) return 'Lv.0 🌱 새싹 탐험가';
+  if (lv === 1) return 'Lv.1 ⭐ 별빛 도전자';
+  if (lv === 2) return 'Lv.2 🚀 로켓 마스터';
+  if (lv === 3) return 'Lv.3 🏆 우주 챔프';
   let name;
-  if (lv <= 9) name = '🌟 은하 영웅';
-  else if (lv <= 14) name = '🔥 우주 마스터';
+  if (lv <= 8) name = '🌟 은하 영웅';
+  else if (lv <= 13) name = '🔥 우주 마스터';
   else if (lv <= 19) name = '💎 전설 탐험가';
   else if (lv <= 29) name = '👑 전설의 마스터';
   else if (lv <= 49) name = '🏅 불멸 전설';
@@ -1556,6 +1561,28 @@ function renderShop() {
 }
 updateHero();
 renderShop();
+
+// ===== 초기화 버튼 (confirm 후 포인트·XP·체크 기록을 0P / Lv.0 으로) =====
+document.getElementById('resetBtn').addEventListener('click', () => {
+  const msg = '포인트와 레벨, 체크 기록을 모두 0으로 되돌릴까요?\n\n' +
+    '• 포인트 0P · XP 0 · Lv.0\n' +
+    '• 공부방 체크 기록 삭제 (공통 체크판 · 1분 스피킹 · EBS 진도 · 주간 혼공 보드 체크)\n' +
+    '• 스펠링·문법·한자·일본어·한국사 탐정단 기록은 그대로 남아요.\n\n' +
+    '되돌릴 수 없어요!';
+  if (!window.confirm(msg)) return;
+  try {
+    Object.keys(localStorage).forEach((k) => {
+      if (k === 'nb_pts' || k === 'nb_xp') localStorage.removeItem(k);
+      else if (k.indexOf('nb_jh_spk_') === 0) localStorage.removeItem(k);
+      else if (k.indexOf('nb_bd_') === 0 && k !== 'nb_bd_memo') localStorage.removeItem(k);
+      else if (k.indexOf('nb_ebs_jh_') === 0 || k.indexOf('nb_ebs_dh_') === 0) localStorage.removeItem(k);
+      else if (k.indexOf('kwb:') === 0 && (k.indexOf(':day:') > -1 || k.indexOf(':awarded:') > -1)) localStorage.removeItem(k);
+    });
+  } catch (e) {}
+  localStorage.setItem('nb_pts', '0');
+  localStorage.setItem('nb_xp', '0');
+  location.reload();
+});
 
 // ===== 주간 혼공 보드 (아이별 분리 저장: kwb:jh / kwb:dh) =====
 (function () {
