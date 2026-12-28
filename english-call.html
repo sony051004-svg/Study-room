@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F1E3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="영어 독해 → 전화영어">
+<meta name="description" content="영어 지문을 소리 내어 읽고 핵심 단어 3개와 내 생각을 정리해 쫑이 전화영어로 바로 이어지는 미션 보드">
+<title>📞 영어 독해 → 전화영어 · 하니방 공부방</title>
+<style>
+:root{
+  --cream:#F7F1E3; --cream2:#EFE5D0; --paper:#FFFDF7; --paper2:#FBF6EA;
+  --ink:#243027; --ink2:#4B5B4F; --mute:#7E8A80; --line:#E2D7C0;
+  --forest:#1F4D3A; --forest2:#2E6B52; --forest-soft:#E2EFE5; --forest-line:#C4DAC9;
+  --gold:#B9832A; --gold-soft:#FBF0D8; --gold-line:#EBD6A8;
+  --coral:#C05638; --coral-soft:#FCEBE5; --coral-line:#F0C5B6;
+  --r:20px;
+  --sh:0 16px 34px -24px rgba(36,48,39,.55), 0 2px 6px -2px rgba(36,48,39,.08);
+  --sh-sm:0 6px 16px -10px rgba(36,48,39,.38);
+  --en:"Helvetica Neue","Segoe UI",Arial,"Apple SD Gothic Neo",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  background:var(--cream); color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(36,48,39,.05) 1px, transparent 1px);
+  background-size:16px 16px;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.app{max-width:860px;margin:0 auto;min-height:100vh;padding-bottom:60px}
+
+/* header */
+.hdr{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:calc(env(safe-area-inset-top) + 12px) 20px 12px;
+  background:rgba(247,241,227,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(36,48,39,.08);
+}
+.back{
+  font-size:13px;font-weight:800;color:var(--forest);
+  background:var(--forest-soft);border:1px solid var(--forest-line);
+  padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;
+}
+.back:hover{filter:brightness(.97)}
+.hdr-title{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.hdr-pill{
+  margin-left:auto;font-size:12px;font-weight:800;color:var(--gold);
+  background:var(--gold-soft);border:1px solid var(--gold-line);
+  padding:5px 11px;border-radius:999px;white-space:nowrap;
+}
+
+.wrap{padding:20px 18px 0;display:flex;flex-direction:column;gap:18px}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg, var(--forest) 0%, var(--forest2) 100%);
+  color:#FFFDF7;border-radius:var(--r);padding:22px 22px 20px;box-shadow:var(--sh);
+}
+.hero-kicker{font-size:12px;font-weight:800;color:#F8DF9D;letter-spacing:.03em;margin-bottom:6px}
+.hero h1{font-size:24px;font-weight:900;line-height:1.25;font-family:var(--en)}
+.hero p{font-size:13.5px;color:#E7F2EA;margin-top:8px;line-height:1.55}
+.day-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.day-tab{
+  font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:999px;
+  background:rgba(255,253,247,.16);color:#FFFDF7;border:1px solid rgba(255,253,247,.28);
+}
+.day-tab.active{background:#FFFDF7;color:var(--forest);border-color:#FFFDF7}
+
+/* cards */
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
+  padding:20px;box-shadow:var(--sh-sm);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.card-title{display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:900;color:var(--ink)}
+.step-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:24px;height:24px;padding:0 8px;border-radius:999px;
+  font-size:12px;font-weight:900;background:var(--forest-soft);color:var(--forest);
+  border:1px solid var(--forest-line);
+}
+
+/* reading passage */
+.tts-row{display:flex;gap:6px;flex-wrap:wrap}
+.tts-btn{
+  font-size:12.5px;font-weight:800;color:var(--forest);
+  background:var(--paper2);border:1px solid var(--line);
+  padding:6px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;
+}
+.tts-btn:hover{background:var(--forest-soft);border-color:var(--forest-line)}
+.passage{
+  background:var(--paper2);border:1.5px solid var(--line);border-radius:16px;
+  padding:20px 20px;
+  font-family:var(--en);font-size:19px;font-weight:500;line-height:2.05;
+  color:var(--ink);letter-spacing:.005em;
+}
+.passage p + p{margin-top:12px}
+.passage-tip{font-size:12.5px;color:var(--mute);margin-top:10px;line-height:1.5}
+
+/* key words */
+.word-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:12px}
+@media (max-width:680px){.word-grid{grid-template-columns:1fr}}
+.word-card{
+  background:var(--paper2);border:1.5px solid var(--line);border-radius:16px;
+  padding:15px 15px 14px;display:flex;flex-direction:column;gap:7px;
+}
+.word-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.word-en{font-family:var(--en);font-size:20px;font-weight:900;color:var(--forest)}
+.word-ko{
+  font-size:12.5px;font-weight:800;color:var(--gold);
+  background:var(--gold-soft);border:1px solid var(--gold-line);
+  padding:2px 9px;border-radius:999px;white-space:nowrap;
+}
+.word-ex{font-family:var(--en);font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.word-listen{
+  align-self:flex-start;margin-top:auto;font-size:12px;font-weight:800;
+  color:var(--forest);padding:4px 10px;border-radius:999px;
+  background:var(--paper);border:1px solid var(--line);
+}
+.word-listen:hover{background:var(--forest-soft);border-color:var(--forest-line)}
+
+/* question */
+.q-en{
+  font-family:var(--en);font-size:18px;font-weight:800;color:var(--ink);
+  line-height:1.45;margin-bottom:14px;
+}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.choice-grid{grid-template-columns:1fr}}
+.choice-btn{
+  text-align:left;padding:15px 16px;border-radius:16px;
+  background:var(--paper2);border:2px solid var(--line);
+  font-family:var(--en);font-size:15.5px;font-weight:800;color:var(--ink);
+  display:flex;align-items:center;gap:10px;transition:all .14s ease;
+}
+.choice-btn:hover{border-color:var(--forest2)}
+.choice-btn.selected{
+  background:var(--forest-soft);border-color:var(--forest);color:var(--forest);
+  box-shadow:0 4px 14px -8px rgba(31,77,58,.45);
+}
+.choice-dot{
+  width:20px;height:20px;border-radius:50%;border:2px solid var(--line);
+  flex-shrink:0;display:grid;place-items:center;font-size:12px;background:#FFF;
+}
+.choice-btn.selected .choice-dot{background:var(--forest);border-color:var(--forest);color:#FFF}
+
+.reason-wrap{margin-top:14px}
+.reason-label{display:block;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:6px}
+.reason-input{
+  width:100%;font-family:var(--en);font-size:16px;font-weight:600;
+  color:var(--ink);background:#FFFDF7;border:2px solid var(--line);border-radius:14px;
+  padding:13px 15px;outline:none;transition:border-color .14s ease;
+}
+.reason-input:focus{border-color:var(--forest)}
+
+/* mission box */
+.mission-card{
+  background:linear-gradient(180deg, #FFFDF7 0%, #FBF3E0 100%);
+  border:2px solid var(--gold-line);
+}
+.mission-pre{
+  background:#FFF;border:1.5px dashed var(--gold-line);border-radius:16px;
+  padding:16px 18px;font-size:14.5px;line-height:1.7;color:var(--ink);
+  white-space:pre-wrap;word-break:keep-all;
+}
+.mission-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.copy-btn{
+  background:var(--forest);color:#FFFDF7;font-size:14.5px;font-weight:900;
+  padding:12px 22px;border-radius:14px;box-shadow:0 8px 18px -10px rgba(31,77,58,.8);
+}
+.copy-btn:hover{filter:brightness(1.07)}
+.copy-btn:active{transform:scale(.98)}
+.reset-btn{
+  font-size:13px;font-weight:800;color:var(--ink2);
+  background:var(--paper2);border:1px solid var(--line);
+  padding:11px 16px;border-radius:14px;
+}
+.mission-guide{
+  margin-top:14px;padding:12px 14px;border-radius:14px;
+  background:var(--forest-soft);border:1px solid var(--forest-line);
+  font-size:13px;font-weight:800;color:var(--forest);line-height:1.55;
+}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#FFFDF7;font-size:13.5px;font-weight:800;
+  padding:11px 18px;border-radius:999px;box-shadow:0 12px 28px -10px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:all .2s ease;z-index:90;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <a class="back" href="index.html">← 공부방으로</a>
+    <span class="hdr-title">📞 영어 독해 → 전화영어</span>
+    <span class="hdr-pill" id="dayPill">Day 1</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-kicker">읽기 5분 → 쫑이 전화영어 10분</div>
+      <h1 id="heroTitle">Day 1 — Cheetah vs. Lion!</h1>
+      <p>먼저 영어로 소리 내어 읽고, 단어 3개와 내 생각을 골라 둔 뒤 전화영어로 바로 들어가요.</p>
+      <div class="day-tabs" id="dayTabs"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="step-badge">1</span> 소리 내어 읽기</div>
+        <div class="tts-row">
+          <button class="tts-btn" id="btnReadNormal" type="button">🔊 보통 속도</button>
+          <button class="tts-btn" id="btnReadSlow" type="button">🐢 천천히</button>
+          <button class="tts-btn" id="btnReadStop" type="button">⏹ 멈추기</button>
+        </div>
+      </div>
+      <div class="passage" id="passageBox"></div>
+      <p class="passage-tip">💡 눈으로만 보지 말고 꼭 입 밖으로 1~2번 소리 내어 읽어 보세요!</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="step-badge">2</span> 핵심 단어 3개</div>
+      </div>
+      <div class="word-grid" id="wordGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="step-badge">3</span> 내 생각 고르기</div>
+      </div>
+      <div class="q-en" id="questionText"></div>
+      <div class="choice-grid" id="choiceGrid"></div>
+      <div class="reason-wrap">
+        <label class="reason-label" for="reasonInput">한 줄 이유 (짧아도 좋아요!)</label>
+        <input class="reason-input" id="reasonInput" type="text" placeholder="Because..." maxlength="140" autocomplete="off">
+      </div>
+    </section>
+
+    <section class="card mission-card">
+      <div class="card-head">
+        <div class="card-title"><span class="step-badge">4</span> 오늘의 전화영어 미션</div>
+      </div>
+      <div class="mission-pre" id="missionBox"></div>
+      <div class="mission-actions">
+        <button class="copy-btn" id="btnCopy" type="button">📋 미션 복사</button>
+        <button class="reset-btn" id="btnReset" type="button">다시 선택</button>
+      </div>
+      <div class="mission-guide" id="missionGuide"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const DAYS = [
+    {
+      id: 'day1',
+      label: 'Day 1',
+      title: 'Day 1 — Cheetah vs. Lion!',
+      passage: [
+        'The cheetah is the fastest animal on land. It can run as fast as a car for a short time!',
+        'But the lion is much bigger and stronger. Lions also live and hunt together in a big family.',
+        'A cheetah runs super fast to catch dinner, while a lion uses power and teamwork.',
+        'If they met in the wild, who would win — speed or power?'
+      ],
+      words: [
+        { word: 'fastest', ko: '가장 빠른', ex: 'The cheetah is the fastest animal on land.' },
+        { word: 'stronger', ko: '더 강한', ex: 'The lion is much bigger and stronger.' },
+        { word: 'teamwork', ko: '협동심', ex: 'Lions use power and teamwork to hunt.' }
+      ],
+      question: 'If you could choose one superpower, which animal do you pick?',
+      choices: [
+        { id: 'cheetah', label: 'Cheetah (Super speed!)' },
+        { id: 'lion', label: 'Lion (Power & teamwork!)' }
+      ],
+      guide: '읽기(5분) → 쫑이 전화영어 10분: 요약·단어 3개 쓰기 → 반대 의견 토론 → 고친 문장 2개 따라 말하기'
+    }
+  ];
+
+  const STORAGE_KEY = 'studyroom_english_call_v1';
+  const $ = (id) => document.getElementById(id);
+
+  let state = { dayId: DAYS[0].id, answers: {} };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      state.dayId = saved.dayId || DAYS[0].id;
+      state.answers = saved.answers || {};
+    }
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function currentDay() {
+    return DAYS.find((d) => d.id === state.dayId) || DAYS[0];
+  }
+
+  function getAnswer(dayId) {
+    if (!state.answers[dayId]) state.answers[dayId] = { choiceId: '', reason: '' };
+    return state.answers[dayId];
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2100);
+  }
+
+  function speakText(text, rate = 0.92) {
+    if (!('speechSynthesis' in window)) {
+      showToast('이 기기에서는 음성 듣기를 지원하지 않아요.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = rate;
+    const voices = window.speechSynthesis.getVoices();
+    const en = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-us')) ||
+               voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+    if (en) u.voice = en;
+    window.speechSynthesis.speak(u);
+  }
+
+  function buildMissionText(day) {
+    const ans = getAnswer(day.id);
+    const picked = day.choices.find((c) => c.id === ans.choiceId);
+    const pickedText = picked ? picked.label : '(아직 고르기 전)';
+    const reasonText = (ans.reason || '').trim() || '(아직 입력 전)';
+    const wordsText = day.words.map((w, i) => `${i + 1}. ${w.word} (${w.ko})`).join('\n');
+
+    return [
+      `[오늘의 전화영어 미션] ${day.title}`,
+      '',
+      '📌 핵심 단어 3개',
+      wordsText,
+      '',
+      `❓ ${day.question}`,
+      `👉 내 선택: ${pickedText}`,
+      `💬 한 줄 이유: ${reasonText}`
+    ].join('\n');
+  }
+
+  function updateMission() {
+    const day = currentDay();
+    $('missionBox').textContent = buildMissionText(day);
+  }
+
+  function render() {
+    const day = currentDay();
+    const ans = getAnswer(day.id);
+
+    $('dayPill').textContent = day.label;
+    $('heroTitle').textContent = day.title;
+
+    // day tabs
+    const dayTabs = $('dayTabs');
+    dayTabs.innerHTML = '';
+    DAYS.forEach((d) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day-tab' + (d.id === day.id ? ' active' : '');
+      btn.textContent = d.label;
+      btn.addEventListener('click', () => {
+        state.dayId = d.id;
+        saveState();
+        render();
+      });
+      dayTabs.appendChild(btn);
+    });
+
+    // passage
+    const pBox = $('passageBox');
+    pBox.innerHTML = '';
+    day.passage.forEach((line) => {
+      const p = document.createElement('p');
+      p.textContent = line;
+      pBox.appendChild(p);
+    });
+
+    // words
+    const wGrid = $('wordGrid');
+    wGrid.innerHTML = '';
+    day.words.forEach((w) => {
+      const card = document.createElement('div');
+      card.className = 'word-card';
+
+      const top = document.createElement('div');
+      top.className = 'word-top';
+      const en = document.createElement('span');
+      en.className = 'word-en';
+      en.textContent = w.word;
+      const ko = document.createElement('span');
+      ko.className = 'word-ko';
+      ko.textContent = w.ko;
+      top.append(en, ko);
+
+      const ex = document.createElement('div');
+      ex.className = 'word-ex';
+      ex.textContent = w.ex;
+
+      const listen = document.createElement('button');
+      listen.type = 'button';
+      listen.className = 'word-listen';
+      listen.textContent = '🔊 들어보기';
+      listen.addEventListener('click', () => speakText(`${w.word}. ${w.ex}`, 0.88));
+
+      card.append(top, ex, listen);
+      wGrid.appendChild(card);
+    });
+
+    // question & choices
+    $('questionText').textContent = day.question;
+    const cGrid = $('choiceGrid');
+    cGrid.innerHTML = '';
+    day.choices.forEach((c) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const selected = ans.choiceId === c.id;
+      btn.className = 'choice-btn' + (selected ? ' selected' : '');
+      const dot = document.createElement('span');
+      dot.className = 'choice-dot';
+      dot.textContent = selected ? '✓' : '';
+      const txt = document.createElement('span');
+      txt.textContent = c.label;
+      btn.append(dot, txt);
+      btn.addEventListener('click', () => {
+        ans.choiceId = c.id;
+        saveState();
+        renderChoicesOnly();
+        updateMission();
+      });
+      cGrid.appendChild(btn);
+    });
+
+    $('reasonInput').value = ans.reason || '';
+    $('missionGuide').textContent = day.guide;
+    updateMission();
+  }
+
+  function renderChoicesOnly() {
+    const day = currentDay();
+    const ans = getAnswer(day.id);
+    const buttons = $('choiceGrid').querySelectorAll('.choice-btn');
+    day.choices.forEach((c, idx) => {
+      const btn = buttons[idx];
+      if (!btn) return;
+      const selected = ans.choiceId === c.id;
+      btn.className = 'choice-btn' + (selected ? ' selected' : '');
+      const dot = btn.querySelector('.choice-dot');
+      if (dot) dot.textContent = selected ? '✓' : '';
+    });
+  }
+
+  $('reasonInput').addEventListener('input', (e) => {
+    const ans = getAnswer(currentDay().id);
+    ans.reason = e.target.value;
+    saveState();
+    updateMission();
+  });
+
+  $('btnReadNormal').addEventListener('click', () => {
+    speakText(currentDay().passage.join(' '), 0.94);
+  });
+  $('btnReadSlow').addEventListener('click', () => {
+    speakText(currentDay().passage.join(' '), 0.72);
+  });
+  $('btnReadStop').addEventListener('click', () => {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  });
+
+  $('btnCopy').addEventListener('click', async () => {
+    const text = buildMissionText(currentDay());
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('미션 복사 완료! 쫑이에게 그대로 보내세요.');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('미션 복사 완료! 쫑이에게 그대로 보내세요.');
+      } catch (err) {
+        showToast('복사에 실패했어요. 박스를 길게 눌러 복사해 주세요.');
+      }
+      document.body.removeChild(ta);
+    }
+  });
+
+  $('btnReset').addEventListener('click', () => {
+    const ans = getAnswer(currentDay().id);
+    ans.choiceId = '';
+    ans.reason = '';
+    $('reasonInput').value = '';
+    saveState();
+    renderChoicesOnly();
+    updateMission();
+    showToast('선택과 입력을 초기화했어요.');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
