@@ -1192,7 +1192,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
 
     $('caseStageChip').textContent = st.no + ' · ' + st.era + ' · ' + st.name;
     $('caseNo').textContent = '사건 ' + c.n + ' / ' + CASES.length;
-    $('caseTitle').textContent = c.title;
+    $('caseTitle').textContent = solved ? c.title : '단서를 보고 정체를 맞혀 보세요!';
     $('caseQuestion').textContent = c.question;
     $('sheet').classList.toggle('is-solved', solved);
     $('solvedStamp').hidden = !solved;
@@ -1289,6 +1289,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     setTimeout(function(){ Snd.dingdong(); }, 100);
     showStamp();
     confetti(42);
+    $('caseTitle').textContent = c.title;
     showSolvedState(c, true);
     renderProgress();
     renderStageSeg();
@@ -1432,9 +1433,9 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
   function qzShow(c){
     QZ.cur = c; QZ.view = shuffleChoiceView(c); QZ.firstTry = true; QZ.answered = false;
     const st = STAGES[c.stage];
-    $('quizChip').textContent = '🎲 랜덤 복습 · ' + st.no + ' ' + st.era;
-    $('quizNo').textContent = '복습 ' + (QZ.done + 1) + ' · 원래 사건 ' + c.n;
-    $('quizTitle').textContent = c.title;
+    $('quizChip').textContent = '🎲 랜덤 복습 · 시대까지 추리해 봐요!';
+    $('quizNo').textContent = '복습 ' + (QZ.done + 1);
+    $('quizTitle').textContent = '단서를 보고 정체를 맞혀 보세요!';
     $('quizQuestion').textContent = c.question;
     const hb = $('quizHintBox'); hb.hidden = true; hb.textContent = '';
     $('quizHintBtn').textContent = '💡 힌트 보기';
@@ -1478,6 +1479,10 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     if (QZ.firstTry) { QZ.right += 1; QZ.streak += 1; } else { QZ.streak = 0; }
     qzUpdateStats();
     Snd.dingdong(); confetti(22);
+    const st = STAGES[c.stage];
+    $('quizChip').textContent = '🎲 랜덤 복습 · ' + st.no + ' ' + st.era;
+    $('quizNo').textContent = '복습 ' + QZ.done + ' · 원래 사건 ' + c.n;
+    $('quizTitle').textContent = c.title;
     const r = RELICS[c.relic];
     $('quizFeedback').innerHTML =
       '<div class="fb good"><span class="fb-t">' + (QZ.firstTry ? '정답! 복습 완료 🎉' : '정답! 다시 기억했어요 ✅') + '</span>' +
