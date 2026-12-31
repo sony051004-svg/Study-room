@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 첫째 공부방 · 예비 중2 · 하니방 공부방</title>
+<style>
+  :root {
+    --bg: #F5F6F8;
+    --surface: #FFFFFF;
+    --surface-2: #EEF0F4;
+    --ink: #171A20;
+    --muted: #5F6673;
+    --line: #DFE3EA;
+    --blue: #2563EB;
+    --blue-soft: rgba(37,99,235,0.10);
+    --green: #0D9468;
+    --green-soft: rgba(13,148,104,0.11);
+    --amber: #C4710E;
+    --amber-soft: rgba(196,113,14,0.12);
+    --red: #DC2626;
+    --red-soft: rgba(220,38,38,0.10);
+    --purple: #6D28D9;
+    --purple-soft: rgba(109,40,217,0.10);
+    --kwb-chip-bg: #FEF3C7;
+    --kwb-chip-border: #EAB308;
+    --kwb-chip-text: #713F12;
+    --kwb-done-bg: rgba(13,148,104,0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F1115;
+      --surface: #181B21;
+      --surface-2: #22262E;
+      --ink: #F2F4F8;
+      --muted: #9AA3B2;
+      --line: #2C313B;
+      --blue: #60A5FA;
+      --blue-soft: rgba(96,165,250,0.16);
+      --green: #34D399;
+      --green-soft: rgba(52,211,153,0.16);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251,191,36,0.16);
+      --red: #F87171;
+      --red-soft: rgba(248,113,113,0.16);
+      --purple: #A78BFA;
+      --purple-soft: rgba(167,139,250,0.16);
+      --kwb-chip-bg: rgba(234,179,8,0.18);
+      --kwb-chip-border: #EAB308;
+      --kwb-chip-text: #FDE68A;
+      --kwb-done-bg: rgba(52,211,153,0.16);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 20px 20px 60px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  header h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  header p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .pill-blue { background: var(--blue-soft); color: var(--blue); }
+  .pill-green { background: var(--green-soft); color: var(--green); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber); }
+  .pill-purple { background: var(--purple-soft); color: var(--purple); }
+
+  .main-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    background: var(--surface-2);
+    padding: 6px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+  }
+  .main-tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 800;
+    padding: 12px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .main-tab.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+  }
+  .main-tab-link {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    background: linear-gradient(120deg, #1F4D3A, #2E6B52);
+    color: #FFFDF7;
+    border-radius: 12px;
+    font-size: 14.5px;
+    padding: 11px 12px;
+    box-shadow: 0 6px 16px -10px rgba(31,77,58,0.9);
+  }
+  .main-tab-link:hover { filter: brightness(1.06); }
+  .main-tab-link:active { transform: scale(0.98); }
+  .main-links { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .main-links .main-tab-link { grid-column: auto; }
+  @media (max-width: 760px) { .main-tabs { grid-template-columns: repeat(2, 1fr); } .main-links { grid-template-columns: 1fr; } }
+  .sub-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .sub-tab {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .sub-tab.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+  .subsection { display: none; }
+  .subsection.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .card h2 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stat .lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .stat .val { font-size: 20px; font-weight: 800; margin-top: 2px; }
+
+  .prompt-box {
+    background: var(--surface-2);
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .prompt-main { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+  .prompt-hint { font-size: 13px; color: var(--muted); }
+
+  input[type="text"], textarea {
+    width: 100%;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 16px;
+    padding: 12px 14px;
+    outline: none;
+  }
+  input[type="text"]:focus, textarea:focus { border-color: var(--blue); }
+  textarea { resize: vertical; min-height: 54px; font-size: 14px; }
+
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-sm { padding: 7px 12px; font-size: 12px; }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    display: none;
+  }
+  .feedback.ok { display: block; background: var(--green-soft); color: var(--green); }
+  .feedback.err { display: block; background: var(--red-soft); color: var(--red); }
+
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (max-width: 600px) { .choices { grid-template-columns: 1fr; } }
+  .choice-btn {
+    border: 2px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+  .choice-btn:hover { border-color: var(--blue); }
+  .choice-btn.right { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .choice-btn.wrong { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+
+  .chk-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    background: var(--surface);
+  }
+  .chk-row.done { background: var(--green-soft); border-color: var(--green); }
+  .chk-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--line);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .chk-row.done .chk-box { background: var(--green); border-color: var(--green); color: #fff; }
+  .chk-row.done .chk-txt { text-decoration: line-through; color: var(--muted); }
+  .chk-txt { font-size: 14px; font-weight: 600; }
+  .chk-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .step-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--blue);
+    margin: 10px 0 4px;
+  }
+  .model-ans {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--purple-soft);
+    border: 1px solid var(--purple);
+    font-size: 14px;
+  }
+  .model-ans.show { display: block; }
+  .model-ans pre {
+    white-space: pre-wrap;
+    font-family: inherit;
+    line-height: 1.7;
+    margin-top: 6px;
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 720px) { .week-grid { grid-template-columns: repeat(2, 1fr); } }
+  .day-col {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px;
+  }
+  .day-head { font-size: 13px; font-weight: 800; text-align: center; margin-bottom: 8px; }
+  .day-chip {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 6px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-chip.done { background: var(--green); border-color: var(--green); color: #fff; }
+
+  .bar-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .bar-fill { height: 100%; background: var(--green); transition: width 0.25s; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    top: 24px;
+    transform: translateX(-50%) scale(0.8);
+    background: var(--ink);
+    color: var(--surface);
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.25s;
+    z-index: 999;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+  /* Playful 하니방 Theme Upgrades */
+  body {
+    background: radial-gradient(circle at 15% 10%, rgba(96,165,250,0.16), transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(251,191,36,0.16), transparent 38%),
+                radial-gradient(circle at 50% 90%, rgba(52,211,153,0.14), transparent 45%),
+                var(--bg);
+  }
+  .hero {
+    background: linear-gradient(135deg, #4F46E5 0%, #2563EB 45%, #0D9488 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 28px rgba(37,99,235,0.22);
+    border-bottom: none;
+  }
+  .hero h1 { font-size: 24px; color: #fff; }
+  .hero p { color: rgba(255,255,255,0.88); font-size: 13px; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; width: 100%; }
+  .hero-right { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+  .reset-mini { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.92); background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.38); border-radius: 999px; padding: 4px 9px; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+  .reset-mini:hover { background: rgba(255,255,255,0.28); }
+  .reset-mini:active { transform: scale(0.95); }
+  .xp-wrap {
+    width: 100%;
+    background: rgba(255,255,255,0.16);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    backdrop-filter: blur(4px);
+  }
+  .xp-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; gap: 8px; flex-wrap: wrap; }
+  .xp-bar { height: 10px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; margin-top: 7px; }
+  .xp-fill { height: 100%; background: linear-gradient(90deg, #FDE047, #F97316); border-radius: 999px; transition: width 0.35s ease; }
+  .card { border-radius: 18px; box-shadow: 0 6px 20px rgba(15,23,42,0.06); }
+  .main-tab { border-radius: 12px; transition: transform 0.12s, background 0.15s; }
+  .main-tab:active, .btn:active, .choice-btn:active, .day-chip:active { transform: scale(0.96); }
+  .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+  @media (max-width: 600px) { .shop-grid { grid-template-columns: 1fr; } }
+  .shop-item {
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: var(--surface);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .shop-title { font-size: 14px; font-weight: 800; }
+  .shop-sub { font-size: 12px; color: var(--muted); }
+  .confetti-piece {
+    position: fixed;
+    top: -12px;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 1200;
+    animation: cf-fall 1.15s ease-out forwards;
+  }
+  @keyframes cf-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(75vh) rotate(540deg); opacity: 0; }
+  }
+  .spk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+
+  /* ===== 주간 혼공 보드 (kwb) ===== */
+  .kwb-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .kwb-head h2 { margin-bottom: 0; font-size: 17px; }
+  .kwb-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .kwb-kid-switch { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 3px; gap: 2px; }
+  .kwb-kid-btn { border: none; background: transparent; color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 800; padding: 7px 16px; border-radius: 999px; cursor: pointer; transition: 0.15s; }
+  .kwb-kid-btn.active { background: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(37,99,235,0.28); }
+  .kwb-week-nav { display: inline-flex; align-items: center; gap: 4px; background: var(--surface-2); border-radius: 999px; padding: 3px 6px; }
+  .kwb-week-btn { border: 0; background: transparent; color: var(--ink); width: 30px; height: 30px; border-radius: 50%; font-size: 17px; font-weight: 800; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+  .kwb-week-btn:hover { background: var(--blue-soft); color: var(--blue); }
+  .kwb-week-label { font-size: 12.5px; font-weight: 800; padding: 0 6px; white-space: nowrap; text-align: center; min-width: 62px; }
+  .kwb-total { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .kwb-total .bar-track { flex: 1; margin-top: 0; height: 12px; }
+  .kwb-total-stat { font-size: 13px; font-weight: 800; white-space: nowrap; }
+  .kwb-hint { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .kwb-hint strong { color: var(--ink); }
+  .kwb-hint.active { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+  .kwb-hint.active strong { color: inherit; }
+  .kwb-hint-cancel { border: 0; background: rgba(0,0,0,0.08); color: inherit; font-family: inherit; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; cursor: pointer; display: none; flex-shrink: 0; }
+  .kwb-hint.active .kwb-hint-cancel { display: inline-block; }
+  .kwb-tray { background: var(--surface-2); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
+  .kwb-tray-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .kwb-tray-title { font-size: 13px; font-weight: 800; color: var(--blue); }
+  .kwb-add-form { display: flex; gap: 6px; align-items: center; }
+  .kwb-add-form input[type="text"] { width: 190px; height: 34px; padding: 0 10px; font-size: 13px; border-width: 1.5px; border-radius: 10px; }
+  .kwb-add-form .btn { padding: 0 14px; height: 34px; }
+  .kwb-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .kwb-chip { display: inline-flex; align-items: center; gap: 2px; background: var(--kwb-chip-bg); border: 1.5px solid var(--kwb-chip-border); color: var(--kwb-chip-text); border-radius: 999px; padding: 5px 6px 5px 12px; min-height: 36px; font-size: 13px; font-weight: 800; white-space: nowrap; cursor: grab; user-select: none; transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease; }
+  .kwb-chip:hover { box-shadow: 0 3px 10px rgba(234,179,8,0.25); }
+  .kwb-chip:active { cursor: grabbing; transform: scale(0.96); }
+  .kwb-chip.selected { box-shadow: 0 0 0 3px var(--blue); transform: translateY(-2px); }
+  .kwb-chip.dragging { opacity: 0.45; }
+  .kwb-chip-x { border: 0; background: rgba(0,0,0,0.08); color: inherit; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; font-weight: 800; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; font-family: inherit; }
+  .kwb-chip-x:hover { background: var(--red); color: #fff; }
+  .kwb-chips-empty { font-size: 12.5px; color: var(--muted); padding: 6px 2px; }
+  .kwb-board { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
+  @media (max-width: 860px) {
+    .kwb-board { grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); grid-template-columns: none; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  }
+  .kwb-col { background: var(--surface-2); border: 1.5px solid transparent; border-radius: 14px; display: flex; flex-direction: column; min-width: 0; min-height: 280px; overflow: hidden; scroll-snap-align: start; transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease; }
+  .kwb-col.today { border-color: var(--blue); box-shadow: 0 4px 14px rgba(37,99,235,0.14); }
+  .kwb-col.drop-ready { border-style: dashed; border-color: var(--amber); cursor: pointer; }
+  .kwb-col.drag-over { border-style: solid; border-color: var(--blue); background: var(--blue-soft); transform: translateY(-2px); }
+  .kwb-day-head { background: linear-gradient(135deg, #4F46E5 0%, #2563EB 55%, #0D9488 100%); color: #fff; padding: 7px 8px; font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 4px; white-space: nowrap; }
+  .kwb-day-date { font-size: 10.5px; font-weight: 700; opacity: 0.9; margin-left: 2px; }
+  .kwb-today-dot { font-size: 9.5px; font-weight: 800; background: #FDE047; color: #3D2C02; padding: 1px 5px; border-radius: 999px; flex-shrink: 0; }
+  .kwb-day-body { flex: 1; padding: 5px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .kwb-empty { flex: 1; display: grid; place-items: center; text-align: center; font-size: 11.5px; color: var(--muted); padding: 12px 4px; border: 1.5px dashed transparent; border-radius: 10px; line-height: 1.4; }
+  .kwb-col.drop-ready .kwb-empty { border-color: var(--kwb-chip-border); color: var(--ink); background: var(--amber-soft); }
+  .kwb-task { position: relative; display: flex; align-items: flex-start; gap: 4px; background: var(--kwb-chip-bg); border: 1.5px solid var(--kwb-chip-border); color: var(--kwb-chip-text); border-radius: 10px; padding: 6px 5px; min-height: 38px; cursor: pointer; user-select: none; min-width: 0; transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease; }
+  .kwb-task:active { transform: scale(0.97); }
+  .kwb-task.done { background: var(--kwb-done-bg); border-color: var(--green); color: var(--ink); }
+  .kwb-task-check { width: 17px; height: 17px; flex-shrink: 0; border-radius: 5px; border: 2px solid rgba(61,44,2,0.45); background: rgba(255,255,255,0.9); display: grid; place-items: center; font-size: 10.5px; font-weight: 900; color: transparent; margin-top: 1px; }
+  .kwb-task.done .kwb-task-check { background: var(--green); border-color: var(--green); color: #fff; }
+  .kwb-task-label { flex: 1; min-width: 0; font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: -0.03em; word-break: keep-all; overflow-wrap: anywhere; }
+  .kwb-task.done .kwb-task-label { text-decoration: line-through; opacity: 0.72; }
+  .kwb-task-sticker { font-size: 11px; line-height: 1.25; flex-shrink: 0; }
+  .kwb-task-del { position: absolute; top: -7px; right: -7px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 800; line-height: 1; cursor: pointer; display: grid; place-items: center; opacity: 0; transition: opacity 0.12s ease; padding: 0; }
+  .kwb-task:hover .kwb-task-del, .kwb-task-del:focus { opacity: 1; }
+  .kwb-task-del:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  @media (hover: none) { .kwb-task-del { opacity: 0.85; } }
+  .kwb-day-foot { padding: 6px 8px 8px; border-top: 1px solid var(--line); background: var(--surface); }
+  .kwb-day-track { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .kwb-day-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.25s ease; }
+  .kwb-day-meta { margin-top: 4px; display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .kwb-day-pct { color: var(--green); }
+  .kwb-note { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .kwb-note-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .kwb-note-title { font-size: 13px; font-weight: 800; color: var(--blue); }
+  .kwb-note-saved { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .kwb-note input[type="text"] { min-height: 0; padding: 10px 12px; font-size: 14px; }
+  .kwb-toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-70px); background: var(--ink); color: var(--surface); padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; z-index: 1150; transition: transform 0.22s ease; pointer-events: none; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+  .kwb-toast.show { transform: translateX(-50%) translateY(0); }
+  .kwb-pop { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; pointer-events: none; }
+  .kwb-pop-burst { background: var(--surface); border: 3px solid var(--kwb-chip-border); border-radius: 26px; padding: 16px 28px 18px; text-align: center; box-shadow: 0 18px 48px rgba(0,0,0,0.25); animation: kwb-pop 1.25s cubic-bezier(.22,1.28,.36,1) forwards; }
+  .kwb-pop-emoji { font-size: 54px; line-height: 1.1; display: block; }
+  .kwb-pop-msg { margin-top: 4px; font-size: 17px; font-weight: 800; color: var(--blue); }
+  .kwb-pop-sub { margin-top: 3px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  @keyframes kwb-pop {
+    0% { opacity: 0; transform: scale(0.4) rotate(-10deg); }
+    25% { opacity: 1; transform: scale(1.14) rotate(4deg); }
+    50% { opacity: 1; transform: scale(0.98) rotate(-2deg); }
+    78% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.85) translateY(-18px); }
+  }
+
+  /* ===== 공용 바로가기 길 ===== */
+  .quick-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .quick-nav a { text-decoration: none; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-size: 13.5px; font-weight: 800; padding: 9px 14px; border-radius: 999px; box-shadow: 0 2px 8px rgba(15,23,42,0.05); }
+  .quick-nav a:hover { border-color: var(--blue); color: var(--blue); }
+  .quick-nav a.home { background: linear-gradient(120deg, #1F4D3A, #2E6B52); color: #FFFDF7; border-color: transparent; }
+
+  /* ===== 2027년 1월 날짜별 진도표 ===== */
+  .jan-quick { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .jan-quick-label { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .jan-quick-btn { border: 1.5px solid var(--blue); background: var(--blue-soft); color: var(--blue); font-family: inherit; font-size: 13.5px; font-weight: 800; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .jan-quick-btn:hover { background: var(--blue); color: #fff; }
+  .jan-weeks { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .jan-week-tab { border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 8px 12px; border-radius: 10px; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.3; }
+  .jan-week-tab small { font-size: 10.5px; font-weight: 700; opacity: .85; }
+  .jan-week-tab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .jan-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 900px) { .jan-grid { grid-template-columns: 1fr; } }
+  .jan-day { background: var(--surface-2); border: 1.5px solid transparent; border-radius: 14px; padding: 9px 8px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .jan-day.today { border-color: var(--blue); box-shadow: 0 4px 14px rgba(37,99,235,0.14); }
+  .jan-day.picked { border-color: var(--amber); box-shadow: 0 0 0 3px var(--amber-soft); }
+  .jan-day.sat .jan-date { color: var(--blue); }
+  .jan-day.sun .jan-date { color: var(--red); }
+  .jan-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+  .jan-date { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .jan-wd { font-size: 12px; font-weight: 800; color: var(--muted); margin-left: 2px; }
+  .jan-today-badge { font-size: 9.5px; font-weight: 800; background: var(--blue); color: #fff; padding: 1px 5px; border-radius: 999px; margin-left: auto; }
+  .jan-pct { font-size: 11.5px; font-weight: 800; color: var(--green); white-space: nowrap; }
+  .jan-subs { display: flex; flex-direction: column; gap: 4px; }
+  .jan-sub { position: relative; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 800; padding: 6px 4px 6px 6px; border-radius: 9px; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 4px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .jan-sub .jan-box { width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 10px; font-weight: 900; flex-shrink: 0; }
+  .jan-sub.done { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .jan-sub.done .jan-box { background: var(--green); border-color: var(--green); color: #fff; }
+  .jan-day-foot { margin-top: auto; }
+  .jan-mini-track { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .jan-mini-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width .25s; }
+  @media (max-width: 900px) {
+    .jan-day { padding: 10px 12px; }
+    .jan-subs { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+    .jan-sub { flex: 0 0 auto; padding: 8px 10px; font-size: 13px; }
+    .jan-sub .jan-box { width: 16px; height: 16px; }
+  }
+
+  /* ===== EBS 5학년 공식 강좌 카드 ===== */
+  .ebs5-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 760px) { .ebs5-grid { grid-template-columns: 1fr; } }
+  .ebs5-card { background: var(--surface-2); border: 1.5px solid transparent; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .ebs5-card.done { background: var(--green-soft); border-color: var(--green); }
+  .ebs5-top { display: flex; align-items: flex-start; gap: 8px; }
+  .ebs5-no { width: 24px; height: 24px; border-radius: 8px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+  .ebs5-card.done .ebs5-no { background: var(--green); }
+  .ebs5-title { font-size: 14.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; }
+  .ebs5-meta { font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .ebs5-subject { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); margin-right: 4px; }
+  .ebs5-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: auto; }
+  .ebs5-open { margin-left: auto; text-decoration: none; font-size: 12.5px; font-weight: 800; padding: 7px 11px; border-radius: 10px; background: var(--blue); color: #fff; white-space: nowrap; }
+  .ebs5-open:hover { filter: brightness(1.08); }
+  .ebs5-chk { border: 1.5px solid var(--line); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 7px 11px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+  .ebs5-card.done .ebs5-chk { background: var(--green); border-color: var(--green); color: #fff; }
+
+  /* ===== 접힌 복습 링크 ===== */
+  details.fold { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin-bottom: 14px; }
+  details.fold summary { cursor: pointer; font-size: 14px; font-weight: 800; color: var(--muted); }
+  details.fold[open] summary { color: var(--ink); margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<div class="toast" id="toast">⭐ 최고야! 스티커 획득!</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>🚀 하니방 공부방 · 첫째</h1>
+        <p>예비 중2 · 중1 수학 서술형 → 중등 영단어 → 뉴런 수학2(상)</p>
+      </div>
+      <div class="hero-right">
+        <span class="pill" style="background:rgba(255,255,255,0.22);color:#fff;font-size:13px;" id="hdr-pts">🪙 0P</span>
+        <button class="reset-mini" id="resetBtn" type="button" title="포인트·XP·체크 기록을 0으로 초기화">초기화</button>
+      </div>
+    </div>
+    <div class="xp-wrap">
+      <div class="xp-head">
+        <span id="hdr-lv">Lv.0 🌱 새싹 탐험가</span>
+        <span id="hdr-xp">0 / 100 XP</span>
+      </div>
+      <div class="xp-bar"><div class="xp-fill" id="hdr-xp-fill" style="width:0%;"></div></div>
+    </div>
+  </header>
+
+  <nav class="quick-nav" aria-label="바로가기">
+    <a class="home" href="index.html">🏠 입구로</a>
+    <a href="history.html">🕵️ 한국사 탐정단</a>
+    <a href="japanese.html">🇯🇵 일본어 첫걸음</a>
+  </nav>
+
+  <!-- ==================== 뉴런 수학2(상) 바로가기 ==================== -->
+  <section class="card" id="sec-links" aria-label="첫째 EBS 바로가기">
+    <h2>📘 뉴런 수학2(상) 바로가기</h2>
+    <p class="desc">클릭하면 새 창으로 열려요. 브라우저 주소창 오른쪽 <strong>⋯ → 앱 → 설치</strong>로 바탕화면 아이콘으로 빼 두면 편해요!</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" style="text-decoration:none;" href="https://mid.ebs.co.kr/course/view?courseId=100006243&left=" target="_blank" rel="noopener">▶ 뉴런 수학2(상) 개념책 (김구)</a>
+      <a class="btn" style="text-decoration:none;" href="https://mid.ebs.co.kr/premium/product/view?clsfnSystId=58000494&productId=452787" target="_blank" rel="noopener">[2주 완성] 수학2(상) 총정리</a>
+      <a class="btn" style="text-decoration:none;" href="https://mid.ebs.co.kr/course/view?courseId=100006249" target="_blank" rel="noopener">[20일 완성] 뉴런 수학2(상) 단기특강</a>
+      <a class="btn btn-green" style="text-decoration:none;" href="https://mid.ebs.co.kr/premium/freeFreePassApplication" target="_blank" rel="noopener">EBS 중학프리미엄 0원 프리패스</a>
+    </div>
+  </section>
+
+  <!-- ==================== 서술형 · 영단어 ==================== -->
+  <section class="section active" id="sec-math-eng">
+    <div class="card">
+      <h2>✏️ 중1·예비 중2 공부</h2>
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-sub="dh-math">1. 수학 서술형 3줄 규칙 (8)</button>
+        <button class="sub-tab" data-sub="dh-vocab">2. 중등 필수 영단어 타자 (20)</button>
+      </div>
+
+      <!-- 첫째 수학 서술형 -->
+      <div class="subsection active" id="sub-dh-math">
+        <h3 style="font-size:15.5px;font-weight:800;margin-bottom:4px;">중1 수학 서술형 · 3줄 규칙 연습 <span class="pill pill-amber" id="dh-m-idx">1 / 8</span></h3>
+        <p class="desc">
+          <strong>선생님 핵심 피드백:</strong> 암산 생략 금지! <strong>1줄 첫 식엔 문제에 나온 수·문자만</strong> 그대로 쓰기!
+        </p>
+        <div class="prompt-box" style="text-align:left;">
+          <div class="pill pill-blue" id="dh-m-topic" style="margin-bottom:8px;">-</div>
+          <div style="font-size:17px;font-weight:700;line-height:1.6;" id="dh-m-q">-</div>
+        </div>
+
+        <div class="step-label">1줄 · 첫 식 (문제 조건의 수·문자만 사용! 미리 계산 금지)</div>
+        <textarea id="dh-m-l1" placeholder="예: 반지름이 4이므로 원의 넓이 = π × 4²"></textarea>
+
+        <div class="step-label">2줄 · 계산 과정 (암산하지 말고 한 단계씩)</div>
+        <textarea id="dh-m-l2" placeholder="예: = π × 16 = 16π"></textarea>
+
+        <div class="step-label">3줄 · 최종 답 (단위까지 확인!)</div>
+        <input type="text" id="dh-m-l3" placeholder="예: 16π cm²">
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="dh-m-show">모범 서술형 보기</button>
+          <button class="btn btn-green" id="dh-m-save">내 풀이 저장</button>
+          <button class="btn" id="dh-m-prev">← 이전</button>
+          <button class="btn" id="dh-m-next">다음 문제 →</button>
+        </div>
+
+        <div class="model-ans" id="dh-m-model">
+          <strong>모범 3줄 서술형 (채점 기준)</strong>
+          <pre id="dh-m-model-txt"></pre>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="step-label" style="color:var(--green);">감점 방지 자가 체크 (제출 전 3개 꼭 확인!)</div>
+          <div class="chk-row" data-mchk="c1"><div class="chk-box"></div><div class="chk-txt">1줄 첫 식에 문제 조건의 수·문자만 썼나? (미리 암산 안 했나?)</div></div>
+          <div class="chk-row" data-mchk="c2"><div class="chk-box"></div><div class="chk-txt">중간 계산 과정을 빼먹지 않고 적었나?</div></div>
+          <div class="chk-row" data-mchk="c3"><div class="chk-box"></div><div class="chk-txt">최종 답은 계산 끝낸 값으로 적었나? (예: 4²π ❌ → 16π ⭕)</div></div>
+        </div>
+      </div>
+
+      <!-- 첫째 영단어 -->
+      <div class="subsection" id="sub-dh-vocab">
+        <h3 style="font-size:15.5px;font-weight:800;margin-bottom:4px;">중등 필수 영단어 타자 <span class="pill pill-blue" id="dh-v-idx">1 / 20</span></h3>
+        <p class="desc">뜻을 보고 영단어를 직접 타이핑하고 <strong>Enter</strong>!</p>
+        <div class="stats-row">
+          <div class="stat"><div class="lbl">맞힌 개수</div><div class="val" id="dh-v-score">0</div></div>
+          <div class="stat"><div class="lbl">연속 콤보</div><div class="val" id="dh-v-combo">0</div></div>
+          <div class="stat"><div class="lbl">최고 콤보</div><div class="val" id="dh-v-best">0</div></div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-main" id="dh-v-ko">-</div>
+          <div class="prompt-hint" id="dh-v-hint">직접 쳐 보세요!</div>
+        </div>
+        <input type="text" id="dh-v-in" placeholder="영단어 입력 후 Enter" autocomplete="off" spellcheck="false" aria-label="영단어 입력">
+        <div class="btn-row">
+          <button class="btn btn-primary" id="dh-v-check">정답 확인</button>
+          <button class="btn btn-green" id="dh-v-say">🔊 단어 듣기</button>
+          <button class="btn" id="dh-v-spell">🔤 스펠링 듣기</button>
+          <button class="btn" id="dh-v-hintbtn">첫 글자 힌트</button>
+          <button class="btn" id="dh-v-next">다음 단어 →</button>
+          <button class="btn" id="dh-v-reset">처음부터</button>
+        </div>
+        <div class="feedback" id="dh-v-fb"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 뉴런 수학2(상) 단원 진도 ==================== -->
+  <section class="card" id="sec-ebs-dh" aria-label="뉴런 수학2(상) 단원 진도">
+    <h2>📊 뉴런 수학2(상) 단원 진도 <span class="pill pill-blue" id="ebs-dh-pct">0%</span></h2>
+    <p class="desc">70강 중 핵심 단원 + <strong>서술형으로 중단원 마무리</strong>까지 한 번에 체크해요! (한 칸 +10P)</p>
+    <div class="bar-track" style="margin-bottom:14px;"><div class="bar-fill" id="ebs-dh-bar" style="width:0%; background:var(--blue);"></div></div>
+    <div id="ebs-dh-list"></div>
+  </section>
+
+  <!-- ==================== 주간 혼공 보드 (예비 중2) ==================== -->
+  <section class="card" id="sec-kwb" aria-label="주간 혼공 보드">
+    <div class="kwb-head">
+      <h2>📅 주간 혼공 보드 <span class="pill pill-blue">예비 중2</span></h2>
+      <div class="kwb-controls">
+        <div class="kwb-week-nav">
+          <button class="kwb-week-btn" id="kwb-prev" type="button" aria-label="지난주">‹</button>
+          <span class="kwb-week-label" id="kwb-week-label">이번 주</span>
+          <button class="kwb-week-btn" id="kwb-next" type="button" aria-label="다음주">›</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kwb-total">
+      <div class="bar-track"><div class="bar-fill" id="kwb-total-fill" style="width:0%;"></div></div>
+      <span class="kwb-total-stat" id="kwb-total-stat">0 / 0 · 0%</span>
+    </div>
+
+    <div class="kwb-hint" id="kwb-hint">
+      <span id="kwb-hint-text"><strong>과목 칩</strong>을 끌어다 놓거나, <strong>칩 클릭 → 요일 칸 클릭</strong>으로 추가하세요.</span>
+      <button class="kwb-hint-cancel" id="kwb-hint-cancel" type="button">취소</button>
+    </div>
+
+    <div class="kwb-tray">
+      <div class="kwb-tray-head">
+        <span class="kwb-tray-title">🧩 할 일 칩 <span class="pill pill-amber" id="kwb-chip-count">0개</span></span>
+        <form class="kwb-add-form" id="kwb-add-form">
+          <input type="text" id="kwb-new-chip" maxlength="14" placeholder="과목 추가 (예: 영단어)" aria-label="과목 칩 추가" autocomplete="off">
+          <button class="btn btn-primary" type="submit">추가</button>
+        </form>
+      </div>
+      <div class="kwb-chips" id="kwb-chips"></div>
+    </div>
+
+    <div class="kwb-board" id="kwb-board" aria-label="주간 혼공 보드"></div>
+
+    <div class="kwb-note">
+      <div class="kwb-note-head">
+        <span class="kwb-note-title" id="kwb-note-title">📝 오늘의 한 줄</span>
+        <span class="kwb-note-saved" id="kwb-note-saved">자동 저장</span>
+      </div>
+      <input type="text" id="kwb-note-input" maxlength="80" placeholder="오늘 제일 잘한 일이나 기억에 남는 일을 적어 봐요!" aria-label="오늘의 한 줄" autocomplete="off">
+    </div>
+  </section>
+</div>
+
+<div class="kwb-toast" id="kwb-toast"></div>
+<div class="kwb-pop" id="kwb-pop" aria-hidden="true"></div>
+
+<script>
+const STICKERS = ['⭐', '🏆', '🚀', '🔥', '🌈', '🎉', '💎', '🐻', '🍀', '🎯'];
+const PRAISE = ['대박!', '완벽해!', '콤보 상승!', '멋져!', '핵고수!', '최고야!'];
+function burstConfetti() {
+  const colors = ['#FDE047', '#FB7185', '#34D399', '#60A5FA', '#C084FC', '#FB923C'];
+  for (let i = 0; i < 20; i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti-piece';
+    d.style.left = (15 + Math.random() * 70) + 'vw';
+    d.style.background = colors[i % colors.length];
+    d.style.animationDuration = (0.9 + Math.random() * 0.5) + 's';
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 1450);
+  }
+}
+// ===== 무한 레벨 시스템 (Lv.0 ~ 끝 없이 상승) =====
+// Lv.0 0~99 · Lv.1 100~249 · Lv.2 250~499 · Lv.3 500~749 · Lv.4 750~999, Lv.4부터는 레벨마다 +250 XP씩 계속 올라가요.
+function levelThreshold(lv) {
+  if (lv <= 0) return 0;
+  if (lv === 1) return 100;
+  return 250 + (lv - 2) * 250;
+}
+function levelForXp(xp) {
+  if (xp < 100) return 0;
+  if (xp < 250) return 1;
+  return 2 + Math.floor((xp - 250) / 250);
+}
+function levelTitle(lv) {
+  if (lv <= 0) return 'Lv.0 🌱 새싹 탐험가';
+  if (lv === 1) return 'Lv.1 ⭐ 별빛 도전자';
+  if (lv === 2) return 'Lv.2 🚀 로켓 마스터';
+  if (lv === 3) return 'Lv.3 🏆 우주 챔프';
+  let name;
+  if (lv <= 8) name = '🌟 은하 영웅';
+  else if (lv <= 13) name = '🔥 우주 마스터';
+  else if (lv <= 19) name = '💎 전설 탐험가';
+  else if (lv <= 29) name = '👑 전설의 마스터';
+  else if (lv <= 49) name = '🏅 불멸 전설';
+  else name = '🌌 우주 그 자체';
+  return 'Lv.' + lv + ' ' + name;
+}
+function getNum(k) {
+  const v = parseInt(localStorage.getItem(k) || '0', 10);
+  return (isFinite(v) && v > 0) ? v : 0;
+}
+function addReward(pts) {
+  const n = Number(pts) || 0;
+  localStorage.setItem('nb_pts', String(Math.max(0, getNum('nb_pts') + n)));
+  localStorage.setItem('nb_xp', String(Math.max(0, getNum('nb_xp') + n)));
+  updateHero();
+}
+function updateHero() {
+  const pts = getNum('nb_pts');
+  const xp = getNum('nb_xp');
+  const lv = levelForXp(xp);
+  const curBase = levelThreshold(lv);
+  const nextBase = levelThreshold(lv + 1);
+  const span = Math.max(1, nextBase - curBase);
+  let pct = Math.floor(((xp - curBase) / span) * 100);
+  if (!isFinite(pct)) pct = 0;
+  pct = Math.max(0, Math.min(99, pct));
+  const hdrPts = document.getElementById('hdr-pts');
+  const shopPts = document.getElementById('shop-pts');
+  if (hdrPts) hdrPts.textContent = '🪙 ' + pts + 'P';
+  if (shopPts) shopPts.textContent = '보유 ' + pts + 'P';
+  const hdrLv = document.getElementById('hdr-lv');
+  const hdrXp = document.getElementById('hdr-xp');
+  const hdrFill = document.getElementById('hdr-xp-fill');
+  if (hdrLv) hdrLv.textContent = levelTitle(lv);
+  if (hdrXp) hdrXp.textContent = xp + ' / ' + nextBase + ' XP';
+  if (hdrFill) hdrFill.style.width = pct + '%';
+}
+function popToast(msg) {
+  const el = document.getElementById('toast');
+  const s = STICKERS[Math.floor(Math.random() * STICKERS.length)];
+  const p = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+  el.textContent = s + ' ' + (msg || p);
+  el.classList.add('show');
+  burstConfetti();
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => el.classList.remove('show'), 1400);
+}
+function sayEnQuick(text, rate) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = rate || 0.88;
+  const v = window.speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith('en-us'));
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+
+
+// ===== 겹치지 않는 셔플 덱 (남은 문제를 localStorage에 저장) =====
+function shuffleArr(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function freshDeckState(poolSize) {
+  const deck = shuffleArr(Array.from({ length: poolSize }, (_, i) => i));
+  const cur = deck.shift();
+  return { deck: deck, cur: cur, pos: 0, round: 1 };
+}
+function loadDeckState(deckKey, poolSize, roundSize) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(deckKey) || 'null');
+    if (raw && Array.isArray(raw.deck)) {
+      const okDeck = raw.deck.every(n => Number.isInteger(n) && n >= 0 && n < poolSize)
+        && new Set(raw.deck).size === raw.deck.length;
+      const okCur = Number.isInteger(raw.cur) && raw.cur >= 0 && raw.cur < poolSize && raw.deck.indexOf(raw.cur) === -1;
+      const okPos = Number.isInteger(raw.pos) && raw.pos >= 0 && raw.pos < roundSize;
+      const okRound = Number.isInteger(raw.round) && raw.round >= 1;
+      if (okDeck && okCur && okPos && okRound) return raw;
+    }
+  } catch (e) {}
+  return freshDeckState(poolSize);
+}
+function saveDeckState(deckKey, st) {
+  try { localStorage.setItem(deckKey, JSON.stringify(st)); } catch (e) {}
+}
+function drawNextFromDeck(st, poolSize) {
+  if (!st.deck.length) {
+    const fresh = shuffleArr(Array.from({ length: poolSize }, (_, i) => i));
+    if (fresh.length > 1 && fresh[0] === st.cur) { const t = fresh[0]; fresh[0] = fresh[1]; fresh[1] = t; }
+    st.deck = fresh;
+  }
+  st.cur = st.deck.shift();
+  return st.cur;
+}
+
+
+// Spelling Quiz Factory
+function makeSpelling(prefix, list, bestKey, opts) {
+  opts = opts || {};
+  const deckKey = opts.deckKey || null;
+  const roundSize = deckKey ? Math.min(opts.roundSize || list.length, list.length) : list.length;
+  const leftEl = opts.leftId ? document.getElementById(opts.leftId) : null;
+  const roundEl = opts.roundId ? document.getElementById(opts.roundId) : null;
+  let deckState = deckKey ? loadDeckState(deckKey, list.length, roundSize) : null;
+  let idx = deckState ? deckState.pos : 0;
+  let score = 0, combo = 0, solved = false;
+  let best = parseInt(localStorage.getItem(bestKey) || '0', 10);
+  if (!(best >= 0)) best = 0;
+  if (best > list.length) { best = 0; localStorage.setItem(bestKey, '0'); }
+  if (deckKey) saveDeckState(deckKey, deckState);
+  const elIdx = document.getElementById(prefix + '-idx');
+  const elKo = document.getElementById(prefix + '-ko');
+  const elHint = document.getElementById(prefix + '-hint');
+  const elIn = document.getElementById(prefix + '-in');
+  const elFb = document.getElementById(prefix + '-fb');
+  const elScore = document.getElementById(prefix + '-score');
+  const elCombo = document.getElementById(prefix + '-combo');
+  const elBest = document.getElementById(prefix + '-best');
+
+  function currentItem() { return list[deckKey ? deckState.cur : idx]; }
+  function show() {
+    solved = false;
+    const item = currentItem();
+    elIdx.textContent = (idx + 1) + ' / ' + roundSize;
+    elKo.textContent = item[1];
+    elHint.textContent = item[0].length + '글자 · 직접 쳐 보세요!';
+    elIn.value = '';
+    elFb.className = 'feedback';
+    elFb.textContent = '';
+    elScore.textContent = score;
+    elCombo.textContent = combo;
+    elBest.textContent = best;
+    if (leftEl && deckState) leftEl.textContent = '새 단어 ' + deckState.deck.length + ' / ' + list.length;
+    if (roundEl && deckState) roundEl.textContent = '라운드 ' + deckState.round;
+    elIn.focus({ preventScroll: true });
+  }
+  function check() {
+    if (solved) { next(); return; }
+    const item = currentItem();
+    const val = elIn.value.trim().toLowerCase();
+    if (!val) return;
+    const ans = item[0].toLowerCase();
+    if (val === ans) {
+      solved = true;
+      score++; combo++;
+      if (combo > best) { best = combo; localStorage.setItem(bestKey, String(best)); }
+      elFb.className = 'feedback ok';
+      elFb.textContent = '정답! ' + item[0] + ' (' + item[1] + ') — 엔터 누르면 다음 단어!';
+      popToast((combo >= 3 ? combo + '연속 콤보! ' : '정답! ') + '+5P');
+      addReward(5);
+      elScore.textContent = score;
+      elCombo.textContent = combo;
+      elBest.textContent = best;
+    } else {
+      combo = 0;
+      elFb.className = 'feedback err';
+      elFb.textContent = '아쉽다! 정답은 "' + item[0] + '" — 다시 한 번 쳐 보세요!';
+      elCombo.textContent = combo;
+    }
+  }
+  function next() {
+    if (deckKey) {
+      if (idx + 1 >= roundSize) { idx = 0; deckState.round += 1; }
+      else { idx += 1; }
+      deckState.pos = idx;
+      drawNextFromDeck(deckState, list.length);
+      saveDeckState(deckKey, deckState);
+      show();
+      return;
+    }
+    idx = (idx + 1) % list.length; show();
+  }
+  function speakText(text, rate) {
+    if (!('speechSynthesis' in window)) {
+      elFb.className = 'feedback err';
+      elFb.textContent = '이 브라우저에서는 음성 읽기를 지원하지 않아요. Edge/Chrome을 써 주세요.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = rate;
+    const voices = window.speechSynthesis.getVoices();
+    const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us'))
+      || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+    if (enVoice) u.voice = enVoice;
+    window.speechSynthesis.speak(u);
+  }
+  function spellOut(word) {
+    if (!('speechSynthesis' in window)) {
+      speakText(word, 0.7);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const letters = word.replace(/[^a-zA-Z]/g, '').toUpperCase().split('');
+    const voices = window.speechSynthesis.getVoices();
+    const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us'))
+      || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+    letters.forEach((ch, i) => {
+      const u = new SpeechSynthesisUtterance(ch);
+      u.lang = 'en-US';
+      u.rate = 0.78;
+      if (enVoice) u.voice = enVoice;
+      window.speechSynthesis.speak(u);
+    });
+  }
+  document.getElementById(prefix + '-check').addEventListener('click', check);
+  const btnSay = document.getElementById(prefix + '-say');
+  if (btnSay) btnSay.addEventListener('click', () => { speakText(currentItem()[0], 0.88); elIn.focus({ preventScroll: true }); });
+  const btnSpell = document.getElementById(prefix + '-spell');
+  if (btnSpell) btnSpell.addEventListener('click', () => { spellOut(currentItem()[0]); elIn.focus({ preventScroll: true }); });
+  document.getElementById(prefix + '-hintbtn').addEventListener('click', () => {
+    const w = currentItem()[0];
+    elHint.textContent = '힌트: ' + w.slice(0, 2) + '_'.repeat(Math.max(1, w.length - 2)) + ' (' + w.length + '글자)';
+  });
+  document.getElementById(prefix + '-next').addEventListener('click', next);
+  document.getElementById(prefix + '-reset').addEventListener('click', () => {
+    score = 0; combo = 0;
+    if (deckKey) {
+      deckState = freshDeckState(list.length);
+      idx = 0;
+      saveDeckState(deckKey, deckState);
+    } else {
+      idx = 0;
+    }
+    show();
+  });
+  elIn.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+  show();
+}
+
+
+const DH_WORDS = [
+  ['improve', '향상시키다'], ['reduce', '줄이다'], ['increase', '증가하다'],
+  ['require', '필요로 하다'], ['compare', '비교하다'], ['describe', '묘사하다, 설명하다'],
+  ['imagine', '상상하다'], ['contain', '포함하다'], ['suggest', '제안하다'],
+  ['prevent', '막다, 예방하다'], ['achieve', '이루다, 달성하다'], ['provide', '제공하다'],
+  ['include', '포함하다'], ['develop', '개발하다, 발전하다'], ['realize', '깨닫다'],
+  ['environment', '환경'], ['experience', '경험'], ['condition', '조건, 상태'],
+  ['solution', '해결책'], ['attention', '주의, 관심']
+];
+makeSpelling('dh-v', DH_WORDS, 'nb_dh_v_best');
+
+
+// 첫째 수학 서술형 문제 — 8문제
+const DH_MATH = [
+  {
+    topic: '원과 부채꼴 (넓이)',
+    q: '반지름의 길이가 4cm인 원의 넓이를 구하는 풀이 과정과 답을 쓰시오. (원주율: π)',
+    ans: '1줄: 반지름이 4cm인 원의 넓이 = π × 4²\n2줄: = π × 16 = 16π\n3줄: 답: 16π cm²  (※ 4²π로 끝내지 말고 반드시 계산한 16π로!)'
+  },
+  {
+    topic: '부채꼴의 호의 길이',
+    q: '반지름이 6cm이고 중심각의 크기가 120°인 부채꼴의 호의 길이를 구하시오.',
+    ans: '1줄: (호의 길이) = 2 × π × 6 × (120 / 360)\n2줄: = 12π × (1 / 3) = 4π\n3줄: 답: 4π cm'
+  },
+  {
+    topic: '일차방정식 활용',
+    q: '어떤 수 x의 3배에서 5를 뺀 수는 16과 같다. 어떤 수 x를 구하시오.',
+    ans: '1줄: 3x - 5 = 16\n2줄: 3x = 16 + 5, 3x = 21, x = 7\n3줄: 답: 7'
+  },
+  {
+    topic: '정비례 관계',
+    q: 'y가 x에 정비례하고 x = 3일 때 y = 12이다. x = 5일 때 y의 값을 구하시오.',
+    ans: '1줄: y = ax에 x = 3, y = 12를 대입하면 12 = 3a\n2줄: a = 4이므로 y = 4x, 여기에 x = 5 대입하면 y = 4 × 5 = 20\n3줄: 답: 20'
+  },
+  {
+    topic: '삼각형의 넓이 (문자식)',
+    q: '밑변의 길이가 a cm, 높이가 8cm인 삼각형의 넓이를 문자를 사용한 식으로 나타내시오.',
+    ans: '1줄: (삼각형의 넓이) = (1 / 2) × a × 8\n2줄: = 4a\n3줄: 답: 4a cm²'
+  },
+  {
+    topic: '부채꼴의 넓이',
+    q: '반지름이 8cm, 중심각이 90°인 부채꼴의 넓이를 구하시오.',
+    ans: '1줄: (부채꼴의 넓이) = π × 8² × (90 / 360)\n2줄: = 64π × (1 / 4) = 16π\n3줄: 답: 16π cm²'
+  },
+  {
+    topic: '도형의 둘레',
+    q: '가로가 x cm, 세로가 (x - 3) cm인 직사각형의 둘레의 길이가 30cm일 때, x를 구하시오.',
+    ans: '1줄: 2 × {x + (x - 3)} = 30\n2줄: 2(2x - 3) = 30, 2x - 3 = 15, 2x = 18, x = 9\n3줄: 답: 9'
+  },
+  {
+    topic: '원기둥의 겉넓이',
+    q: '밑면의 반지름이 3cm이고 높이가 5cm인 원기둥의 밑넓이와 옆넓이의 합(겉넓이)을 구하시오.',
+    ans: '1줄: (겉넓이) = 2 × (π × 3²) + (2 × π × 3) × 5\n2줄: = 18π + 30π = 48π\n3줄: 답: 48π cm²'
+  }
+];
+let mIdx = 0;
+function showMath() {
+  const item = DH_MATH[mIdx];
+  document.getElementById('dh-m-idx').textContent = (mIdx + 1) + ' / ' + DH_MATH.length;
+  document.getElementById('dh-m-topic').textContent = item.topic;
+  document.getElementById('dh-m-q').textContent = item.q;
+  document.getElementById('dh-m-model-txt').textContent = item.ans;
+  document.getElementById('dh-m-model').classList.remove('show');
+  ['l1', 'l2', 'l3'].forEach(k => {
+    document.getElementById('dh-m-' + k).value = localStorage.getItem(`nb_dh_m_${mIdx}_${k}`) || '';
+  });
+  document.querySelectorAll('[data-mchk]').forEach(row => {
+    const k = `nb_dh_m_${mIdx}_${row.dataset.mchk}`;
+    const done = localStorage.getItem(k) === '1';
+    row.classList.toggle('done', done);
+    row.querySelector('.chk-box').textContent = done ? '✓' : '';
+  });
+}
+document.getElementById('dh-m-show').addEventListener('click', () => {
+  document.getElementById('dh-m-model').classList.toggle('show');
+});
+document.getElementById('dh-m-save').addEventListener('click', () => {
+  ['l1', 'l2', 'l3'].forEach(k => {
+    localStorage.setItem(`nb_dh_m_${mIdx}_${k}`, document.getElementById('dh-m-' + k).value);
+  });
+  popToast('서술형 저장 완료!');
+});
+document.querySelectorAll('[data-mchk]').forEach(row => {
+  row.addEventListener('click', () => {
+    const k = `nb_dh_m_${mIdx}_${row.dataset.mchk}`;
+    const now = localStorage.getItem(k) !== '1';
+    localStorage.setItem(k, now ? '1' : '0');
+    row.classList.toggle('done', now);
+    row.querySelector('.chk-box').textContent = now ? '✓' : '';
+  });
+});
+document.getElementById('dh-m-prev').addEventListener('click', () => { mIdx = (mIdx - 1 + DH_MATH.length) % DH_MATH.length; showMath(); });
+document.getElementById('dh-m-next').addEventListener('click', () => { mIdx = (mIdx + 1) % DH_MATH.length; showMath(); });
+showMath();
+
+
+const EBS_NEURON_URL = 'https://mid.ebs.co.kr/course/view?courseId=100006243&left=';
+
+const EBS_DH = [
+  ['0. [2주 완성] 수학2(상) 맛보기', '이은영 선생님 · 70강 겁날 때 먼저!', 'https://mid.ebs.co.kr/premium/product/view?clsfnSystId=58000494&productId=452787', '▶ 2주완성'],
+  ['0-1. [20일 완성] 뉴런 수학2(상) 단기특강', '노유영 선생님 · 20강 하루 30분', 'https://mid.ebs.co.kr/course/view?courseId=100006249', '▶ 20일특강'],
+  ['1-1. 유리수와 순환소수 개념 (1~4강)', '유리수 소수·순환소수 분수 표현', EBS_NEURON_URL, '▶ 강의'],
+  ['1-2. 유리수와 순환소수 서술형 (5~10강)', '★ 서술형으로 중단원 마무리 포함', EBS_NEURON_URL, '▶ 강의'],
+  ['2-1. 지수법칙·단항식·다항식 (11~15강)', '계산 실수 잡기 집중', EBS_NEURON_URL, '▶ 강의'],
+  ['2-2. 식의 계산 연습·서술형 (16~21강)', '★ 서술형으로 중단원 마무리 포함', EBS_NEURON_URL, '▶ 강의'],
+  ['3-1. 일차부등식 개념·풀이 (22~26강)', '부등호 방향 바꾸기 주의', EBS_NEURON_URL, '▶ 강의'],
+  ['3-2. 일차부등식 중단원·서술형 (27~32강)', '★ 활용 식 세우기 연습', EBS_NEURON_URL, '▶ 강의'],
+  ['4-1. 연립일차방정식 개념·활용 (33~46강)', '가감법·대입법·활용', EBS_NEURON_URL, '▶ 강의'],
+  ['5-1. 일차함수와 그래프 (47~61강)', '기울기·절편·그래프 그리기', EBS_NEURON_URL, '▶ 강의'],
+  ['5-2. 일차함수와 방정식 관계 (62~70강)', '★ 최종 서술형 마무리', EBS_NEURON_URL, '▶ 강의']
+];
+
+function renderEbsList(items, prefix, listId, pctId, barId) {
+  const el = document.getElementById(listId);
+  let done = 0;
+  el.innerHTML = items.map(([t, s, url, lbl], i) => {
+    const k = prefix + i;
+    const isDone = localStorage.getItem(k) === '1';
+    if (isDone) done++;
+    const btn = url ? `<a href="${url}" target="_blank" rel="noopener" onclick="event.stopPropagation();" style="margin-left:auto; flex-shrink:0; font-size:12px; font-weight:700; padding:6px 10px; border-radius:10px; background:#eff6ff; color:#1d4ed8; text-decoration:none; border:1px solid #bfdbfe;">${lbl}</a>` : '';
+    return `<div class="chk-row ${isDone ? 'done' : ''}" data-ebsk="${k}" style="align-items:center;"><div class="chk-box">${isDone ? '✓' : ''}</div><div style="flex:1; min-width:0;"><div class="chk-txt">${t}</div><div class="chk-sub">${s}</div></div>${btn}</div>`;
+  }).join('');
+  const pct = Math.round((done / items.length) * 100);
+  document.getElementById(pctId).textContent = pct + '% (' + done + '/' + items.length + ')';
+  document.getElementById(barId).style.width = pct + '%';
+  el.querySelectorAll('.chk-row').forEach(row => {
+    row.addEventListener('click', () => {
+      const k = row.dataset.ebsk;
+      const now = localStorage.getItem(k) !== '1';
+      localStorage.setItem(k, now ? '1' : '0');
+      if (now) { popToast('진도 한 칸 클리어! +10P'); addReward(10); }
+      else addReward(-10);
+      renderEbsList(items, prefix, listId, pctId, barId);
+    });
+  });
+}
+renderEbsList(EBS_DH, 'nb_ebs_dh_', 'ebs-dh-list', 'ebs-dh-pct', 'ebs-dh-bar');
+
+
+// ===== 서브 탭 (서술형 · 영단어) =====
+document.querySelectorAll('.sub-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const parent = btn.closest('.card');
+    parent.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+    parent.querySelectorAll('.subsection').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('sub-' + btn.dataset.sub).classList.add('active');
+  });
+});
+
+
+// ===== 초기화 버튼 (confirm 후 포인트·XP·체크 기록을 0P / Lv.0 으로) =====
+document.getElementById('resetBtn').addEventListener('click', () => {
+  const msg = '포인트와 레벨, 체크 기록을 모두 0으로 되돌릴까요?\n\n' +
+    '• 포인트 0P · XP 0 · Lv.0\n' +
+    '• 뉴런 수학2(상) 단원 진도 · 주간 혼공 보드 체크\n' +
+    '• 서술형 풀이·영단어 기록은 그대로 남아요.\n\n' +
+    '되돌릴 수 없어요!';
+  if (!window.confirm(msg)) return;
+  try {
+    Object.keys(localStorage).forEach((k) => {
+      if (k === 'nb_pts' || k === 'nb_xp') localStorage.removeItem(k);
+      else if (k.indexOf('nb_ebs_dh_') === 0) localStorage.removeItem(k);
+      else if (k.indexOf('kwb:dh:') === 0 && (k.indexOf(':day:') > -1 || k.indexOf(':awarded:') > -1)) localStorage.removeItem(k);
+    });
+  } catch (e) {}
+  localStorage.setItem('nb_pts', '0');
+  localStorage.setItem('nb_xp', '0');
+  location.reload();
+});
+
+// ===== 주간 혼공 보드 =====
+(function () {
+  const K_DAYS = ['월', '화', '수', '목', '금', '토', '일'];
+  const KIDS = {
+    dh: {
+      chips: [
+        ['dh-neuron', '뉴런 수학2'], ['dh-voca', '영단어'], ['dh-engread', '영어 독해'], ['dh-korread', '국어 독해'],
+        ['dh-elem', '원소기호'], ['dh-ebs', 'EBS 1강'], ['dh-fix', '오답 정리'], ['dh-read', '독서']
+      ]
+    }
+  };
+  const K_STICKERS = ['🌻', '⭐', '🐻', '🚀', '🌈', '🏆', '🍀', '🎈', '🐼', '🦁'];
+  const K_PRAISE = ['완전 멋져!', '오늘도 한 걸음!', '스티커 획득!', '스스로 해냈다!', '최고야!'];
+  const BOARD_POINT = 5;
+
+  let activeKid = 'dh';
+  let weekOffset = Number(sessionStorage.getItem('kwb:weekOffset') || '0') || 0;
+  let selectedChip = null;
+  let draggingLabel = null;
+  let popTimer = null;
+  let savedTimer = null;
+  let toastTimer = null;
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function dateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function getMonday(offsetWeeks) {
+    const now = new Date();
+    const day = now.getDay();
+    const diff = (day === 0 ? -6 : 1 - day) + offsetWeeks * 7;
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+  }
+  function getTodayKey() { return dateKey(new Date()); }
+  function prefix(kid) { return 'kwb:' + kid + ':'; }
+
+  // 칩 (아이별)
+  function defaultChips(kid) { return KIDS[kid].chips.map(c => ({ id: c[0], label: c[1] })); }
+  function loadChips(kid) {
+    try {
+      const raw = localStorage.getItem(prefix(kid) + 'chips');
+      if (!raw) return defaultChips(kid);
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : defaultChips(kid);
+    } catch (e) { return defaultChips(kid); }
+  }
+  function saveChips(kid, chips) { localStorage.setItem(prefix(kid) + 'chips', JSON.stringify(chips)); }
+
+  // 날짜별 할 일 (아이별)
+  function loadDayTasks(kid, dk) {
+    try {
+      const raw = localStorage.getItem(prefix(kid) + 'day:' + dk);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+  function saveDayTasks(kid, dk, tasks) { localStorage.setItem(prefix(kid) + 'day:' + dk, JSON.stringify(tasks)); }
+
+  // 완료 포인트 적립 기록 (아이별·날짜별·항목명 기준 — 중복 적립 방지)
+  function loadAwarded(kid, dk) {
+    try {
+      const raw = localStorage.getItem(prefix(kid) + 'awarded:' + dk);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+  function saveAwarded(kid, dk, arr) { localStorage.setItem(prefix(kid) + 'awarded:' + dk, JSON.stringify(arr)); }
+
+  // 오늘의 한 줄 (아이별·날짜별)
+  function loadNote(kid, dk) { return localStorage.getItem(prefix(kid) + 'note:' + dk) || ''; }
+  function saveNote(kid, dk, val) { localStorage.setItem(prefix(kid) + 'note:' + dk, val); }
+
+  function showKwbToast(msg) {
+    const el = document.getElementById('kwb-toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1400);
+  }
+
+  function showStickerPop(emoji, label, awardedNow) {
+    const host = document.getElementById('kwb-pop');
+    const praise = K_PRAISE[Math.floor(Math.random() * K_PRAISE.length)];
+    host.innerHTML =
+      '<div class="kwb-pop-burst">' +
+        '<span class="kwb-pop-emoji">' + emoji + '</span>' +
+        '<div class="kwb-pop-msg">' + praise + '</div>' +
+        '<div class="kwb-pop-sub">' + escapeHtml(label) + (awardedNow ? ' · +' + BOARD_POINT + 'P' : '') + '</div>' +
+      '</div>';
+    clearTimeout(popTimer);
+    popTimer = setTimeout(() => { host.innerHTML = ''; }, 1300);
+    burstConfetti();
+  }
+
+  function updateHint() {
+    const hint = document.getElementById('kwb-hint');
+    const txt = document.getElementById('kwb-hint-text');
+    if (selectedChip) {
+      hint.classList.add('active');
+      txt.innerHTML = '<strong>' + escapeHtml(selectedChip.label) + '</strong> 선택됨 — 넣을 <strong>요일 칸</strong>을 클릭하세요!';
+    } else {
+      hint.classList.remove('active');
+      txt.innerHTML = '<strong>과목 칩</strong>을 끌어다 놓거나, <strong>칩 클릭 → 요일 칸 클릭</strong>으로 추가하세요.';
+    }
+    document.querySelectorAll('#kwb-board .kwb-col').forEach(col => col.classList.toggle('drop-ready', Boolean(selectedChip)));
+    document.querySelectorAll('#kwb-board .kwb-empty').forEach(el => { el.innerHTML = selectedChip ? '여기를 클릭해서<br>추가!' : '여기에 할 일을<br>끌어다 놓아요'; });
+  }
+
+  function setSelectedChip(chip) {
+    selectedChip = chip;
+    updateHint();
+    renderChips();
+  }
+
+  function addTaskToDay(kid, dk, label, fromTap) {
+    const clean = String(label || '').trim();
+    if (!clean) return;
+    const tasks = loadDayTasks(kid, dk);
+    tasks.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      label: clean,
+      done: false,
+      sticker: ''
+    });
+    saveDayTasks(kid, dk, tasks);
+    if (fromTap) { selectedChip = null; updateHint(); renderChips(); }
+    showKwbToast(clean + ' 추가!');
+    renderBoard();
+  }
+
+  function renderKidSwitch() {
+    document.querySelectorAll('.kwb-kid-btn').forEach(b => {
+      const on = b.dataset.kid === activeKid;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function renderChips() {
+    const wrap = document.getElementById('kwb-chips');
+    const chips = loadChips(activeKid);
+    document.getElementById('kwb-chip-count').textContent = chips.length + '개';
+    wrap.innerHTML = '';
+    if (!chips.length) {
+      const empty = document.createElement('div');
+      empty.className = 'kwb-chips-empty';
+      empty.textContent = '칩이 없어요. 오른쪽에서 과목을 추가해 보세요.';
+      wrap.appendChild(empty);
+      return;
+    }
+    chips.forEach(chip => {
+      const el = document.createElement('div');
+      el.className = 'kwb-chip' + (selectedChip && selectedChip.id === chip.id ? ' selected' : '');
+      el.setAttribute('draggable', 'true');
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', chip.label + ' 칩 — 끌어다 놓거나 클릭해서 선택');
+      el.title = '끌어다 놓거나, 클릭한 뒤 요일 칸을 클릭하세요';
+      el.dataset.id = chip.id;
+      el.innerHTML = '<span>' + escapeHtml(chip.label) + '</span>';
+
+      const x = document.createElement('button');
+      x.className = 'kwb-chip-x';
+      x.type = 'button';
+      x.setAttribute('aria-label', chip.label + ' 칩 삭제');
+      x.textContent = '×';
+      x.addEventListener('click', (e) => {
+        e.stopPropagation();
+        saveChips(activeKid, loadChips(activeKid).filter(c => c.id !== chip.id));
+        const wasSelected = selectedChip && selectedChip.id === chip.id;
+        if (wasSelected) setSelectedChip(null);
+        else renderChips();
+      });
+      el.appendChild(x);
+
+      const toggle = () => {
+        if (selectedChip && selectedChip.id === chip.id) setSelectedChip(null);
+        else setSelectedChip(chip);
+      };
+      el.addEventListener('click', toggle);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+      el.addEventListener('dragstart', (e) => {
+        draggingLabel = chip.label;
+        el.classList.add('dragging');
+        try {
+          e.dataTransfer.effectAllowed = 'copy';
+          e.dataTransfer.setData('text/plain', chip.label);
+        } catch (err) {}
+      });
+      el.addEventListener('dragend', () => {
+        draggingLabel = null;
+        el.classList.remove('dragging');
+        document.querySelectorAll('#kwb-board .kwb-col').forEach(c => c.classList.remove('drag-over'));
+      });
+
+      wrap.appendChild(el);
+    });
+  }
+
+  function renderBoard() {
+    const kid = activeKid;
+    const monday = getMonday(weekOffset);
+    const todayKey = getTodayKey();
+    const board = document.getElementById('kwb-board');
+    board.innerHTML = '';
+
+    const end = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
+    const range = (monday.getMonth() + 1) + '/' + monday.getDate() + '~' + (end.getMonth() + 1) + '/' + end.getDate();
+    document.getElementById('kwb-week-label').textContent = weekOffset === 0
+      ? '이번 주'
+      : (weekOffset === -1 ? '지난주 ' : weekOffset === 1 ? '다음주 ' : '') + range;
+
+    let totalAll = 0;
+    let doneAll = 0;
+
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+      const dk = dateKey(d);
+      const tasks = loadDayTasks(kid, dk);
+      const doneCount = tasks.filter(t => t.done).length;
+      const pct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
+      totalAll += tasks.length;
+      doneAll += doneCount;
+
+      const col = document.createElement('div');
+      col.className = 'kwb-col' + (dk === todayKey ? ' today' : '') + (selectedChip ? ' drop-ready' : '');
+      col.dataset.day = dk;
+      col.innerHTML =
+        '<div class="kwb-day-head">' +
+          '<span>' + K_DAYS[i] + ' <span class="kwb-day-date">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span></span>' +
+          (dk === todayKey ? '<span class="kwb-today-dot">오늘</span>' : '') +
+        '</div>';
+
+      const body = document.createElement('div');
+      body.className = 'kwb-day-body';
+
+      if (tasks.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'kwb-empty';
+        empty.innerHTML = selectedChip ? '여기를 클릭해서<br>추가!' : '여기에 할 일을<br>끌어다 놓아요';
+        body.appendChild(empty);
+      } else {
+        tasks.forEach(t => {
+          const card = document.createElement('div');
+          card.className = 'kwb-task' + (t.done ? ' done' : '');
+          card.dataset.taskId = t.id;
+          const badge = t.done && t.sticker ? '<span class="kwb-task-sticker">' + t.sticker + '</span>' : '';
+          card.innerHTML =
+            '<span class="kwb-task-check">' + (t.done ? '✓' : '') + '</span>' +
+            '<span class="kwb-task-label">' + escapeHtml(t.label) + '</span>' +
+            badge;
+
+          const del = document.createElement('button');
+          del.className = 'kwb-task-del';
+          del.type = 'button';
+          del.setAttribute('aria-label', t.label + ' 빼기');
+          del.textContent = '×';
+          del.addEventListener('click', (e) => {
+            e.stopPropagation();
+            saveDayTasks(kid, dk, loadDayTasks(kid, dk).filter(x => x.id !== t.id));
+            renderBoard();
+          });
+          card.appendChild(del);
+
+          card.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (selectedChip) { addTaskToDay(kid, dk, selectedChip.label, true); return; }
+            let popped = null;
+            let willDone = false;
+            const next = loadDayTasks(kid, dk).map(x => {
+              if (x.id !== t.id) return x;
+              willDone = !x.done;
+              if (!willDone) return Object.assign({}, x, { done: false, sticker: '' });
+              const sticker = x.sticker || K_STICKERS[Math.floor(Math.random() * K_STICKERS.length)];
+              popped = sticker;
+              return Object.assign({}, x, { done: true, sticker });
+            });
+            saveDayTasks(kid, dk, next);
+            // 체크할 때 +5P, 체크 해제할 때 -5P — 여러 번 토글해도 점수가 부풀지 않음
+            const ledger = loadAwarded(kid, dk);
+            const had = ledger.indexOf(t.label);
+            if (willDone) {
+              let awardedNow = false;
+              if (had === -1) {
+                ledger.push(t.label);
+                saveAwarded(kid, dk, ledger);
+                addReward(BOARD_POINT);
+                awardedNow = true;
+              }
+              if (popped) showStickerPop(popped, t.label, awardedNow);
+            } else if (had !== -1) {
+              ledger.splice(had, 1);
+              saveAwarded(kid, dk, ledger);
+              addReward(-BOARD_POINT);
+            }
+            renderBoard();
+          });
+
+          body.appendChild(card);
+        });
+      }
+
+      const foot = document.createElement('div');
+      foot.className = 'kwb-day-foot';
+      foot.innerHTML =
+        '<div class="kwb-day-track"><div class="kwb-day-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="kwb-day-meta"><span>' + (tasks.length ? doneCount + '/' + tasks.length : '할 일 없음') + '</span><span class="kwb-day-pct">' + pct + '%</span></div>';
+
+      col.appendChild(body);
+      col.appendChild(foot);
+
+      col.addEventListener('click', () => {
+        if (selectedChip) addTaskToDay(kid, dk, selectedChip.label, true);
+      });
+      col.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        try { e.dataTransfer.dropEffect = 'copy'; } catch (err) {}
+        col.classList.add('drag-over');
+      });
+      col.addEventListener('dragleave', (e) => {
+        if (!e.relatedTarget || !col.contains(e.relatedTarget)) col.classList.remove('drag-over');
+      });
+      col.addEventListener('drop', (e) => {
+        e.preventDefault();
+        col.classList.remove('drag-over');
+        let label = draggingLabel;
+        try { label = e.dataTransfer.getData('text/plain') || label; } catch (err) {}
+        draggingLabel = null;
+        if (label) addTaskToDay(kid, dk, label, false);
+      });
+
+      board.appendChild(col);
+    }
+
+    const totalPct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+    document.getElementById('kwb-total-fill').style.width = totalPct + '%';
+    document.getElementById('kwb-total-stat').textContent = doneAll + ' / ' + totalAll + ' · ' + totalPct + '%';
+  }
+
+  function renderNote() {
+    const now = new Date();
+    const dk = dateKey(now);
+    document.getElementById('kwb-note-title').textContent = '📝 오늘의 한 줄 (' + (now.getMonth() + 1) + '/' + now.getDate() + ')';
+    document.getElementById('kwb-note-input').value = loadNote(activeKid, dk);
+    document.getElementById('kwb-note-saved').textContent = '자동 저장';
+  }
+
+  function setKid(kid) {
+    if (!KIDS[kid] || kid === activeKid) { renderKidSwitch(); return; }
+    activeKid = kid;
+    localStorage.setItem('kwb:activeKid', kid);
+    selectedChip = null;
+    renderKidSwitch();
+    updateHint();
+    renderChips();
+    renderBoard();
+    renderNote();
+  }
+
+  // 이벤트 연결
+  document.querySelectorAll('.kwb-kid-btn').forEach(btn => {
+    btn.addEventListener('click', () => setKid(btn.dataset.kid));
+  });
+  document.getElementById('kwb-prev').addEventListener('click', () => {
+    weekOffset -= 1;
+    sessionStorage.setItem('kwb:weekOffset', String(weekOffset));
+    renderBoard();
+  });
+  document.getElementById('kwb-next').addEventListener('click', () => {
+    weekOffset += 1;
+    sessionStorage.setItem('kwb:weekOffset', String(weekOffset));
+    renderBoard();
+  });
+  document.getElementById('kwb-hint-cancel').addEventListener('click', () => setSelectedChip(null));
+
+  document.getElementById('kwb-add-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('kwb-new-chip');
+    const val = input.value.trim();
+    if (!val) return;
+    const chips = loadChips(activeKid);
+    if (chips.some(c => c.label === val)) {
+      showKwbToast('이미 있는 칩이에요!');
+      return;
+    }
+    const chip = { id: 'c' + Date.now().toString(36), label: val };
+    chips.push(chip);
+    saveChips(activeKid, chips);
+    input.value = '';
+    setSelectedChip(chip);
+    showKwbToast(val + ' 칩 추가!');
+  });
+
+  const noteInput = document.getElementById('kwb-note-input');
+  const noteSaved = document.getElementById('kwb-note-saved');
+  noteInput.addEventListener('input', () => {
+    saveNote(activeKid, getTodayKey(), noteInput.value);
+    noteSaved.textContent = '저장됨 ✓';
+    clearTimeout(savedTimer);
+    savedTimer = setTimeout(() => { noteSaved.textContent = '자동 저장'; }, 1000);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && selectedChip) setSelectedChip(null);
+  });
+
+  renderKidSwitch();
+  renderChips();
+  renderBoard();
+  renderNote();
+})();
+
+</script>
+</body>
+</html>
