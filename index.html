@@ -128,7 +128,7 @@
   }
   .main-tab-link:hover { filter: brightness(1.06); }
   .main-tab-link:active { transform: scale(0.98); }
-  .main-links { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .main-links { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .main-links .main-tab-link { grid-column: auto; }
   @media (max-width: 760px) { .main-tabs { grid-template-columns: repeat(2, 1fr); } .main-links { grid-template-columns: 1fr; } }
   .sub-tabs {
@@ -552,6 +552,7 @@
       <a class="main-tab main-tab-link" href="history.html">🕵️ 한국사 탐정단 · 초등 한국사 30사건 →</a>
       <a class="main-tab main-tab-link" href="japanese.html">🇯🇵 일본어 첫걸음 · 히라가나 46자 →</a>
       <a class="main-tab main-tab-link" href="english-call.html">📞 영어 독해 → 전화영어 · Day 1 →</a>
+      <a class="main-tab main-tab-link" href="reading.html">📚 독서 기록장 · 시공주니어 1단계 58권 →</a>
     </div>
   </nav>
 
@@ -710,6 +711,7 @@
         <a class="btn" style="text-decoration:none;" href="science.html">🔥 원소기호 · 불꽃반응 챌린지</a>
         <a class="btn" style="text-decoration:none;" href="history.html">🕵️ 한국사 탐정단 · 초등 한국사 30사건</a>
         <a class="btn" style="text-decoration:none;" href="english-call.html">📞 영어 독해 → 전화영어 · Day 1</a>
+        <a class="btn" style="text-decoration:none;" href="reading.html">📚 독서 기록장 · 시공주니어 1단계 58권</a>
       </div>
       <div class="btn-row" style="margin-top:10px;">
         <a class="btn btn-primary" style="text-decoration:none;" href="https://mid.ebs.co.kr/premium/freeFreePassApplication" target="_blank" rel="noopener">EBS 중학프리미엄 0원 프리패스</a>
@@ -1568,7 +1570,7 @@ renderShop();
 document.getElementById('resetBtn').addEventListener('click', () => {
   const msg = '포인트와 레벨, 체크 기록을 모두 0으로 되돌릴까요?\n\n' +
     '• 포인트 0P · XP 0 · Lv.0\n' +
-    '• 공부방 체크 기록 삭제 (공통 체크판 · 1분 스피킹 · EBS 진도 · 주간 혼공 보드 체크)\n' +
+    '• 공부방 체크 기록 삭제 (공통 체크판 · 1분 스피킹 · EBS 진도 · 주간 혼공 보드 체크 · 독서 기록장 58권 기록)\n' +
     '• 스펠링·문법·한자·일본어·한국사 탐정단 기록은 그대로 남아요.\n\n' +
     '되돌릴 수 없어요!';
   if (!window.confirm(msg)) return;
@@ -1579,6 +1581,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
       else if (k.indexOf('nb_bd_') === 0 && k !== 'nb_bd_memo') localStorage.removeItem(k);
       else if (k.indexOf('nb_ebs_jh_') === 0 || k.indexOf('nb_ebs_dh_') === 0) localStorage.removeItem(k);
       else if (k.indexOf('kwb:') === 0 && (k.indexOf(':day:') > -1 || k.indexOf(':awarded:') > -1)) localStorage.removeItem(k);
+      else if (k.indexOf('nb_rd_') === 0) localStorage.removeItem(k);
     });
   } catch (e) {}
   localStorage.setItem('nb_pts', '0');

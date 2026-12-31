@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F6F8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="독서 기록장">
+<meta name="description" content="하니방 공부방 독서 기록장 — 시공주니어 문고 독서레벨 1단계 58권 읽기 완료 기록, 별점, 한 줄 소감, 완독 인증서">
+<title>📚 독서 기록장 · 시공주니어 1단계 58권 · 하니방 공부방</title>
+<style>
+  :root {
+    --bg: #F5F6F8;
+    --surface: #FFFFFF;
+    --surface-2: #EEF0F4;
+    --ink: #171A20;
+    --muted: #5F6673;
+    --line: #DFE3EA;
+    --blue: #2563EB;
+    --blue-soft: rgba(37,99,235,0.10);
+    --green: #0D9468;
+    --green-soft: rgba(13,148,104,0.11);
+    --green-line: rgba(13,148,104,0.35);
+    --amber: #C4710E;
+    --amber-soft: rgba(196,113,14,0.12);
+    --red: #DC2626;
+    --red-soft: rgba(220,38,38,0.10);
+    --purple: #6D28D9;
+    --purple-soft: rgba(109,40,217,0.10);
+    --star: #F59E0B;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F1115;
+      --surface: #181B21;
+      --surface-2: #22262E;
+      --ink: #F2F4F8;
+      --muted: #9AA3B2;
+      --line: #2C313B;
+      --blue: #60A5FA;
+      --blue-soft: rgba(96,165,250,0.16);
+      --green: #34D399;
+      --green-soft: rgba(52,211,153,0.16);
+      --green-line: rgba(52,211,153,0.40);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251,191,36,0.16);
+      --red: #F87171;
+      --red-soft: rgba(248,113,113,0.16);
+      --purple: #A78BFA;
+      --purple-soft: rgba(167,139,250,0.16);
+      --star: #FBBF24;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 0 20px 70px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  button { font: inherit; }
+
+  .wrap { max-width: 980px; margin: 0 auto; }
+
+  /* ===== 상단 바 ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    max-width: 980px; margin: 0 auto;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 14px 0 12px;
+    background: var(--bg);
+  }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 13px; font-weight: 800; text-decoration: none;
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1px solid var(--green-line);
+    padding: 7px 13px; border-radius: 999px; white-space: nowrap;
+  }
+  .back-btn:hover { filter: brightness(0.98); }
+  .topbar-title { font-size: 15.5px; font-weight: 900; letter-spacing: -0.01em; }
+  .reward-pill {
+    margin-left: auto;
+    font-size: 12.5px; font-weight: 800; color: var(--amber);
+    background: var(--amber-soft);
+    padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+  }
+
+  /* ===== 히어로 요약 ===== */
+  .hero {
+    background: linear-gradient(135deg, #1D4ED8 0%, #3B82F6 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 22px 24px 20px;
+    box-shadow: 0 16px 34px -22px rgba(29,78,216,0.65);
+    margin-bottom: 16px;
+  }
+  .hero-kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: #DBEAFE; margin-bottom: 4px; }
+  .hero h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hero h1 .hero-badge {
+    font-size: 12.5px; font-weight: 800; background: rgba(255,255,255,0.2);
+    padding: 4px 11px; border-radius: 999px;
+  }
+  .hero p { font-size: 13.5px; color: #E8F0FE; margin-top: 7px; line-height: 1.55; }
+  .hero p strong { color: #fff; }
+  .progress-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    margin-top: 16px; font-size: 14px; font-weight: 800;
+  }
+  .progress-head .pct { font-size: 20px; font-weight: 900; letter-spacing: -0.01em; }
+  .progress-track {
+    margin-top: 8px; height: 14px; border-radius: 999px;
+    background: rgba(255,255,255,0.22); overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, #FDE68A, #FBBF24);
+    transition: width 0.35s ease;
+  }
+  .mini-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px;
+  }
+  .mini {
+    background: rgba(255,255,255,0.14); border-radius: 12px; padding: 9px 12px;
+  }
+  .mini-l { font-size: 11.5px; font-weight: 700; color: #DBEAFE; }
+  .mini-v { font-size: 17px; font-weight: 900; margin-top: 1px; }
+  @media (max-width: 600px) { .mini-stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ===== 카드 공통 ===== */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 16px -12px rgba(0,0,0,0.18);
+  }
+
+  /* ===== 필터·검색·뽑기 ===== */
+  .controls-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .filter-seg {
+    display: inline-flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 12px;
+  }
+  .seg-btn {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 13px; font-weight: 800; padding: 8px 12px; border-radius: 9px; cursor: pointer;
+    white-space: nowrap; transition: 0.15s;
+  }
+  .seg-btn .cnt { font-size: 11.5px; font-weight: 800; opacity: 0.8; margin-left: 2px; }
+  .seg-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .search-wrap {
+    position: relative; flex: 1 1 200px; min-width: 180px;
+  }
+  .search-wrap .search-ic {
+    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    font-size: 13px; pointer-events: none; opacity: 0.7;
+  }
+  .search-wrap input {
+    width: 100%; font: inherit; font-size: 13.5px; padding: 10px 12px 10px 32px;
+    border-radius: 11px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  }
+  .search-wrap input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); background: var(--surface); }
+  .pick-btn {
+    border: none; cursor: pointer;
+    font-size: 13.5px; font-weight: 900; color: #fff;
+    background: linear-gradient(120deg, #D97706, #F59E0B);
+    padding: 10px 16px; border-radius: 11px; white-space: nowrap;
+    box-shadow: 0 6px 16px -10px rgba(217,119,6,0.9);
+    transition: transform 0.1s, filter 0.15s;
+  }
+  .pick-btn:hover { filter: brightness(1.05); }
+  .pick-btn:active { transform: scale(0.97); }
+  .pick-result {
+    margin-top: 12px; padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--amber-soft);
+    border: 1.5px dashed var(--amber);
+  }
+  .pick-kicker { font-size: 12px; font-weight: 900; color: var(--amber); letter-spacing: 0.02em; }
+  .pick-title { font-size: 18px; font-weight: 900; margin-top: 3px; line-height: 1.35; word-break: keep-all; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .pick-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 900; color: #fff; background: var(--amber);
+    padding: 2px 9px; border-radius: 999px; vertical-align: middle;
+  }
+  .pick-author { font-size: 13px; color: var(--muted); font-weight: 700; margin-top: 4px; }
+
+  /* ===== 완독 배지 · 인증서 ===== */
+  .cert-card { border: 1.5px solid var(--line); }
+  .cert-card.unlocked { border-color: var(--amber); background: linear-gradient(180deg, var(--amber-soft), var(--surface) 55%); }
+  .cert-locked { display: flex; align-items: center; gap: 14px; }
+  .cert-lock-ic { font-size: 34px; line-height: 1; filter: grayscale(0.6); opacity: 0.8; }
+  .cert-lock-title { font-size: 15.5px; font-weight: 900; }
+  .cert-lock-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+  .cert-lock-sub strong { color: var(--amber); }
+  .badge-burst { text-align: center; padding: 6px 0 14px; }
+  .badge-medal { font-size: 52px; line-height: 1.1; animation: pop 0.9s cubic-bezier(.22,1.4,.36,1); }
+  .badge-title { font-size: 24px; font-weight: 900; color: var(--amber); letter-spacing: -0.02em; }
+  .badge-sub { font-size: 13px; color: var(--muted); font-weight: 700; margin-top: 3px; }
+  @keyframes pop {
+    0% { transform: scale(0.4) rotate(-12deg); opacity: 0; }
+    60% { transform: scale(1.18) rotate(5deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); }
+  }
+  .certificate {
+    background: #FFFDF7;
+    color: #2B2416;
+    border: 4px double #B9832A;
+    border-radius: 14px;
+    padding: 10px;
+    margin: 0 auto;
+    max-width: 760px;
+    box-shadow: 0 10px 28px -18px rgba(0,0,0,0.35);
+  }
+  .cert-edge {
+    border: 1.5px solid #E2C98A;
+    border-radius: 8px;
+    padding: 28px 26px 22px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 14px 14px, rgba(185,131,42,0.14) 2px, transparent 2.5px) 0 0 / 22px 22px;
+  }
+  .cert-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.28em; color: #B9832A; }
+  .cert-title { font-size: 30px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.3; margin-top: 8px; color: #2B2416; }
+  .cert-name {
+    display: inline-block; margin-top: 14px; padding: 4px 26px 6px;
+    font-size: 24px; font-weight: 900; color: #1F4D3A;
+    border-bottom: 2px solid #B9832A;
+  }
+  .cert-body { font-size: 14px; line-height: 1.85; margin-top: 12px; color: #4B4334; }
+  .cert-stars { margin-top: 10px; font-size: 20px; letter-spacing: 6px; color: #D99A1E; }
+  .cert-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    margin-top: 16px; font-size: 13px; font-weight: 800; color: #4B4334;
+  }
+  .cert-seal {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 76px; height: 76px; border-radius: 50%;
+    border: 2.5px solid #C05638; color: #C05638;
+    font-size: 12.5px; font-weight: 900; text-align: center; line-height: 1.25;
+    transform: rotate(-8deg);
+    background: rgba(192,86,56,0.06);
+  }
+  .cert-actions { text-align: center; margin-top: 14px; }
+  .print-btn {
+    border: none; cursor: pointer;
+    font-size: 13.5px; font-weight: 900; color: #2B2416;
+    background: #FBBF24; padding: 10px 18px; border-radius: 999px;
+    box-shadow: 0 6px 16px -10px rgba(217,119,6,0.9);
+  }
+  .print-btn:hover { filter: brightness(1.05); }
+
+  /* ===== 목록 ===== */
+  .list-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    margin: 18px 2px 10px;
+  }
+  .list-head h2 { font-size: 17px; font-weight: 900; letter-spacing: -0.01em; }
+  .visible-count { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .book-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 740px) { .book-grid { grid-template-columns: 1fr; } }
+  .book {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px 12px;
+    display: flex; flex-direction: column; gap: 9px;
+    transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+  }
+  .book:hover { border-color: var(--blue); }
+  .book.done {
+    border-color: var(--green-line);
+    background: linear-gradient(180deg, var(--green-soft), var(--surface) 80%);
+  }
+  .book.picked {
+    outline: 3px solid var(--amber);
+    outline-offset: 1px;
+    box-shadow: 0 0 0 6px var(--amber-soft);
+  }
+  .book-top { display: flex; align-items: flex-start; gap: 10px; }
+  .book-num {
+    flex: none; min-width: 30px; height: 30px; padding: 0 6px;
+    border-radius: 10px; background: var(--surface-2); color: var(--muted);
+    font-size: 13px; font-weight: 900;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .book.done .book-num { background: var(--green); color: #fff; }
+  .book-info { flex: 1; min-width: 0; }
+  .book-title { font-size: 15.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; word-break: keep-all; }
+  .book.done .book-title { color: var(--green); }
+  .book-author { font-size: 12.5px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+  .done-btn {
+    flex: none; margin-left: auto; cursor: pointer;
+    border: 1.5px solid var(--line); background: var(--surface); color: var(--muted);
+    font-size: 12.5px; font-weight: 800; padding: 7px 12px; border-radius: 999px;
+    white-space: nowrap; transition: 0.15s;
+  }
+  .done-btn:hover { border-color: var(--green); color: var(--green); }
+  .book.done .done-btn { background: var(--green); border-color: var(--green); color: #fff; }
+  .book-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 24px; }
+  .stars { display: inline-flex; gap: 1px; }
+  .star {
+    border: none; background: none; cursor: pointer;
+    font-size: 20px; line-height: 1; padding: 0 1px;
+    color: var(--muted); opacity: 0.35;
+    transition: transform 0.1s, opacity 0.15s, color 0.15s;
+  }
+  .star.on { color: var(--star); opacity: 1; }
+  .star:hover { transform: scale(1.18); opacity: 1; }
+  .rating-label { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .done-date { margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--green); white-space: nowrap; }
+  .note {
+    width: 100%; font: inherit; font-size: 13px;
+    padding: 9px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  }
+  .note::placeholder { color: var(--muted); opacity: 0.8; }
+  .note:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); background: var(--surface); }
+  .empty {
+    text-align: center; padding: 30px 16px; color: var(--muted); font-size: 14px; font-weight: 700;
+    background: var(--surface); border: 1.5px dashed var(--line); border-radius: 16px;
+  }
+
+  /* ===== 토스트 ===== */
+  .toast {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-80px);
+    background: var(--ink); color: var(--surface);
+    padding: 9px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 800; z-index: 1150;
+    transition: transform 0.22s ease; pointer-events: none; white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25); max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== 인쇄: 인증서만 ===== */
+  @page { size: A4 landscape; margin: 10mm; }
+  @media print {
+    html, body { background: #fff !important; }
+    body { padding: 0 !important; margin: 0 !important; }
+    .topbar, .toast, .hero, .controls, .list-head, .book-grid, .empty,
+    .badge-burst, .cert-actions, #certLocked { display: none !important; }
+    .wrap > *:not(#certCard) { display: none !important; }
+    .wrap { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    .cert-card { border: none !important; box-shadow: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
+    .certificate {
+      max-width: none !important; width: 100% !important; margin: 0 !important;
+      box-shadow: none !important; break-inside: avoid; page-break-inside: avoid;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .cert-edge { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 44px 44px 34px !important; }
+    .cert-kicker { font-size: 13px !important; }
+    .cert-title { font-size: 42px !important; }
+    .cert-name { font-size: 32px !important; margin-top: 16px !important; padding: 4px 32px 6px !important; }
+    .cert-body { font-size: 17px !important; margin-top: 14px !important; }
+    .cert-stars { font-size: 24px !important; margin-top: 12px !important; }
+    .cert-foot { font-size: 15px !important; margin-top: 20px !important; }
+    .cert-seal { width: 92px !important; height: 92px !important; font-size: 14.5px !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="back-btn" href="index.html">← 공부방 홈</a>
+  <div class="topbar-title">📚 독서 기록장</div>
+  <span class="reward-pill" id="rewardPill">🪙 0P · ⭐ 0 XP</span>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-kicker">시공주니어 문고 · 독서레벨 1단계</div>
+    <h1>📚 독서 기록장 <span class="hero-badge">시공주니어 1단계 58권</span></h1>
+    <p>한 권 읽을 때마다 <strong>읽기 완료</strong>를 누르면 <strong>날짜가 자동 기록</strong>되고, 별점과 한 줄 소감을 남길 수 있어요. 완독할 때마다 <strong>+20 XP · +10 P</strong>!</p>
+    <div class="progress-head">
+      <span>읽은 책 <span id="doneCount">0</span> / 58권</span>
+      <span class="pct" id="pctText">0%</span>
+    </div>
+    <div class="progress-track" id="progressBar" role="progressbar" aria-label="58권 독서 진행률" aria-valuemin="0" aria-valuemax="58" aria-valuenow="0">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="mini-stats">
+      <div class="mini"><div class="mini-l">읽은 책</div><div class="mini-v"><span id="statDone">0</span>권</div></div>
+      <div class="mini"><div class="mini-l">남은 책</div><div class="mini-v"><span id="statLeft">58</span>권</div></div>
+      <div class="mini"><div class="mini-l">평균 별점</div><div class="mini-v" id="statAvg">-</div></div>
+      <div class="mini"><div class="mini-l">한 줄 소감</div><div class="mini-v"><span id="statNotes">0</span>개</div></div>
+    </div>
+  </section>
+
+  <section class="card controls">
+    <div class="controls-row">
+      <div class="filter-seg" id="filterSeg" role="tablist" aria-label="책 필터">
+        <button type="button" class="seg-btn active" data-filter="all" role="tab" aria-selected="true">전체 <span class="cnt" id="cntAll">58</span></button>
+        <button type="button" class="seg-btn" data-filter="unread" role="tab" aria-selected="false">안 읽은 책 <span class="cnt" id="cntUnread">58</span></button>
+        <button type="button" class="seg-btn" data-filter="read" role="tab" aria-selected="false">읽은 책 <span class="cnt" id="cntRead">0</span></button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-ic" aria-hidden="true">🔍</span>
+        <input type="search" id="searchInput" placeholder="제목·작가 검색" autocomplete="off" aria-label="제목·작가 검색">
+      </div>
+      <button type="button" class="pick-btn" id="pickBtn">🎲 오늘 읽을 책 뽑기</button>
+    </div>
+    <div class="pick-result" id="pickResult" hidden aria-live="polite"></div>
+  </section>
+
+  <section class="card cert-card" id="certCard">
+    <div class="cert-locked" id="certLocked">
+      <div class="cert-lock-ic" aria-hidden="true">🏆</div>
+      <div>
+        <div class="cert-lock-title">58권 완독 배지 &amp; 인증서</div>
+        <div class="cert-lock-sub">아직 <strong id="certLeft">58</strong>권 남았어요. 58권을 모두 읽으면 축하 배지와 <strong>시공주니어 1단계 58권 완독 인증서</strong>가 열려요.</div>
+      </div>
+    </div>
+    <div class="cert-unlocked" id="certUnlocked" hidden>
+      <div class="badge-burst">
+        <div class="badge-medal" aria-hidden="true">🏆</div>
+        <div class="badge-title">🎉 58권 완독!</div>
+        <div class="badge-sub">시공주니어 문고 독서레벨 1단계 58권을 모두 읽었어요. 정말 대단해요!</div>
+      </div>
+      <div class="certificate" id="certificate">
+        <div class="cert-edge">
+          <div class="cert-kicker">CERTIFICATE OF READING</div>
+          <div class="cert-title">시공주니어 1단계 58권<br>완독 인증서</div>
+          <div class="cert-name">둘째</div>
+          <p class="cert-body">위 어린이는 시공주니어 문고 독서레벨 1단계 <strong>58권</strong>을 모두 읽고,<br>한 권 한 권 <strong>읽기 완료</strong>와 <strong>별점</strong>, <strong>한 줄 소감</strong>을 남겼습니다.</p>
+          <div class="cert-stars" aria-hidden="true">★ ★ ★ ★ ★</div>
+          <div class="cert-foot">
+            <span class="cert-date" id="certDate">2026년 12월 31일</span>
+            <span class="cert-seal">하니방<br>공부방</span>
+          </div>
+        </div>
+      </div>
+      <div class="cert-actions">
+        <button type="button" class="print-btn" id="printBtn">🖨️ 인증서 인쇄 / PDF 저장</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="list-head">
+    <h2>📖 시공주니어 1단계 58권 목록</h2>
+    <span class="visible-count" id="visibleCount">58권 표시 중</span>
+  </div>
+  <div class="book-grid" id="bookGrid"></div>
+  <div class="empty" id="emptyMsg" hidden>🔍 조건에 맞는 책이 없어요. 필터나 검색어를 바꿔 보세요.</div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ===== 시공주니어 문고 독서레벨 1단계 58권 =====
+  var BOOKS = [
+  {
+    "no": 1,
+    "title": "이 고쳐 선생과 이빨투성이 괴물",
+    "author": "롭 루이스"
+  },
+  {
+    "no": 2,
+    "title": "괴물 예절 배우기",
+    "author": "조안나 코울"
+  },
+  {
+    "no": 3,
+    "title": "이 고쳐 선생과 해골투성이 동굴",
+    "author": "롭 루이스"
+  },
+  {
+    "no": 4,
+    "title": "토드 선장과 우주 탐험",
+    "author": "제인 욜런"
+  },
+  {
+    "no": 5,
+    "title": "토드 선장과 포도 행성",
+    "author": "제인 욜런"
+  },
+  {
+    "no": 6,
+    "title": "토드 선장과 블랙 홀",
+    "author": "제인 욜런"
+  },
+  {
+    "no": 7,
+    "title": "토드 선장과 죽음의 소행성",
+    "author": "제인 욜런"
+  },
+  {
+    "no": 8,
+    "title": "토드 선장과 우주 해적",
+    "author": "제인 욜런"
+  },
+  {
+    "no": 9,
+    "title": "토드 선장과 은하계 스파이",
+    "author": "제인 욜런"
+  },
+  {
+    "no": 10,
+    "title": "옆집 할머니는 마귀 할멈",
+    "author": "제임스 하우"
+  },
+  {
+    "no": 11,
+    "title": "납작이가 된 스탠리",
+    "author": "제프 브라운"
+  },
+  {
+    "no": 12,
+    "title": "위대한 탐정 네이트 잃어버린 열쇠를 찾아서",
+    "author": "마저리 와인먼 샤매트"
+  },
+  {
+    "no": 13,
+    "title": "위대한 탐정 네이트 사라진 깡통을 찾아서",
+    "author": "마저리 와인먼 샤매트"
+  },
+  {
+    "no": 14,
+    "title": "흡혈귀 루디, 치과는 정말 싫어",
+    "author": "잉그리트 위베"
+  },
+  {
+    "no": 15,
+    "title": "스탠리와 요술램프",
+    "author": "제프 브라운"
+  },
+  {
+    "no": 16,
+    "title": "투명인간이 된 스탠리",
+    "author": "제프 브라운"
+  },
+  {
+    "no": 17,
+    "title": "안경 끼고 랄랄라",
+    "author": "조이 카울리"
+  },
+  {
+    "no": 18,
+    "title": "바늘 부부, 모험을 떠나다",
+    "author": "도바시 에츠코"
+  },
+  {
+    "no": 19,
+    "title": "공룡 도시락",
+    "author": "재클린 윌슨"
+  },
+  {
+    "no": 20,
+    "title": "꼬마 괴물과 나탈리",
+    "author": "재클린 윌슨"
+  },
+  {
+    "no": 21,
+    "title": "주근깨 주스",
+    "author": "주디 블룸"
+  },
+  {
+    "no": 22,
+    "title": "전학 온 첫날",
+    "author": "미셸 에드워즈"
+  },
+  {
+    "no": 23,
+    "title": "할머니가 필요해!",
+    "author": "미셸 에드워즈"
+  },
+  {
+    "no": 24,
+    "title": "난 할 수 있어!",
+    "author": "미셸 에드워즈"
+  },
+  {
+    "no": 25,
+    "title": "잘 가, 개구쟁이 스턴",
+    "author": "미셸 에드워즈"
+  },
+  {
+    "no": 26,
+    "title": "로봇 엄마",
+    "author": "에밀리 스미스"
+  },
+  {
+    "no": 27,
+    "title": "외계인 유학생 아스트리드",
+    "author": "에밀리 스미스"
+  },
+  {
+    "no": 28,
+    "title": "난 파티가 싫어!",
+    "author": "에밀리 스미스"
+  },
+  {
+    "no": 29,
+    "title": "말더듬이 내 친구 어버버",
+    "author": "베아트리스 퐁타넬"
+  },
+  {
+    "no": 30,
+    "title": "참 잘했어, 어버버!",
+    "author": "베아트리스 퐁타넬"
+  },
+  {
+    "no": 31,
+    "title": "지퍼가 고장 났다!",
+    "author": "알랭 M. 베르즈롱"
+  },
+  {
+    "no": 32,
+    "title": "주사기가 온다",
+    "author": "알랭 M. 베르즈롱"
+  },
+  {
+    "no": 33,
+    "title": "우리 집 하수도에도 악어가 산다",
+    "author": "크리스티앙 레만"
+  },
+  {
+    "no": 34,
+    "title": "버둥버둥 스키 수업",
+    "author": "알랭 M. 베르즈롱"
+  },
+  {
+    "no": 35,
+    "title": "내 사랑스런 개코원숭이",
+    "author": "울프 닐슨"
+  },
+  {
+    "no": 36,
+    "title": "할아버지의 비밀 선물",
+    "author": "수지 모건스턴"
+  },
+  {
+    "no": 37,
+    "title": "찰리의 시끌벅적 하룻밤",
+    "author": "힐러리 매케이"
+  },
+  {
+    "no": 38,
+    "title": "찰리의 위대한 가출",
+    "author": "힐러리 매케이"
+  },
+  {
+    "no": 39,
+    "title": "안나와 할아버지와 눈보라",
+    "author": "카를라 스티븐스"
+  },
+  {
+    "no": 40,
+    "title": "찰리, 흰 눈을 지켜라!",
+    "author": "힐러리 매케이"
+  },
+  {
+    "no": 41,
+    "title": "찰리와 로켓 친구",
+    "author": "힐러리 매케이"
+  },
+  {
+    "no": 42,
+    "title": "찰리, 사랑에 빠지다",
+    "author": "힐러리 매케이"
+  },
+  {
+    "no": 43,
+    "title": "찰리와 유령 텐트",
+    "author": "힐러리 매케이"
+  },
+  {
+    "no": 44,
+    "title": "도마 이발소의 생선들",
+    "author": "박상률"
+  },
+  {
+    "no": 45,
+    "title": "끙, 동생은 귀찮아!",
+    "author": "알랭 M. 베르즈롱"
+  },
+  {
+    "no": 46,
+    "title": "오싹! 핼러윈 데이",
+    "author": "알랭 M. 베르즈롱"
+  },
+  {
+    "no": 47,
+    "title": "우리 오빠 좀 때려 주세요",
+    "author": "노경실"
+  },
+  {
+    "no": 48,
+    "title": "행복해, 행복해!",
+    "author": "로세 라게르크란츠"
+  },
+  {
+    "no": 49,
+    "title": "꼬마 용 룸피룸피 캠프의 요정을 만나다!",
+    "author": "실비아 론칼리아"
+  },
+  {
+    "no": 50,
+    "title": "꼬마 용 룸피룸피 과자 집의 마녀가 나타나다!",
+    "author": "실비아 론칼리아"
+  },
+  {
+    "no": 51,
+    "title": "우리 아빠는 대머리예요",
+    "author": "박현숙"
+  },
+  {
+    "no": 52,
+    "title": "찰리, 처음으로 이빨을 뽑다!",
+    "author": "힐러리 매케이"
+  },
+  {
+    "no": 53,
+    "title": "아빠의 손",
+    "author": "마하라 미토"
+  },
+  {
+    "no": 54,
+    "title": "찰리의 깜짝 생일 파티",
+    "author": "힐러리 매케이"
+  },
+  {
+    "no": 55,
+    "title": "꼬마 용 룸피룸피 마법의 장화를 신다!",
+    "author": "실비아 론칼리아"
+  },
+  {
+    "no": 56,
+    "title": "돈이 되고 싶은 아이",
+    "author": "조성자"
+  },
+  {
+    "no": 57,
+    "title": "자꾸자꾸 생각나",
+    "author": "알랭 M. 베르즈롱"
+  },
+  {
+    "no": 58,
+    "title": "우리 선생님을 돌려주세요",
+    "author": "류호선"
+  }
+];
+
+  // ===== 저장 키 =====
+  var LS_KEY = 'nb_rd_v1';       // 독서 기록 (완료·날짜·별점·소감)
+  var XP_PER = 20;                // 완독 시 +20 XP
+  var P_PER = 10;                 // 완독 시 +10 P
+  var XP_KEY = 'nb_xp';           // index.html 공통 XP 키
+  var PTS_KEY = 'nb_pts';         // index.html 공통 P 키
+
+  var $ = function (id) { return document.getElementById(id); };
+  var grid = $('bookGrid');
+  var searchInput = $('searchInput');
+  var pickResult = $('pickResult');
+  var emptyMsg = $('emptyMsg');
+  var certCard = $('certCard');
+  var certLocked = $('certLocked');
+  var certUnlocked = $('certUnlocked');
+  var certDate = $('certDate');
+  var toastEl = $('toast');
+
+  var cardEls = {};
+  var curFilter = 'all';
+  var curQuery = '';
+  var lastPick = null;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function formatKrDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    return m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일';
+  }
+
+  // ===== 상태 =====
+  function loadState() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+      if (raw && typeof raw === 'object' && raw.books && typeof raw.books === 'object') return raw;
+    } catch (e) {}
+    return { books: {} };
+  }
+  var state = loadState();
+  function saveState() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function entry(no) { return state.books[no] || {}; }
+  function ensure(no) {
+    if (!state.books[no]) state.books[no] = {};
+    return state.books[no];
+  }
+  function isDone(no) { return !!(state.books[no] && state.books[no].done); }
+
+  // ===== index.html 공통 XP / P 연동 =====
+  function getNum(k) {
+    var v = parseInt(localStorage.getItem(k) || '0', 10);
+    return (isFinite(v) && v > 0) ? v : 0;
+  }
+  function addReward(xpDelta, pDelta) {
+    try {
+      var nextXp = Math.max(0, getNum(XP_KEY) + xpDelta);
+      var nextP = Math.max(0, getNum(PTS_KEY) + pDelta);
+      localStorage.setItem(XP_KEY, String(nextXp));
+      localStorage.setItem(PTS_KEY, String(nextP));
+    } catch (e) {}
+    updateRewardPill();
+  }
+  function updateRewardPill() {
+    $('rewardPill').textContent = '🪙 ' + getNum(PTS_KEY) + 'P · ⭐ ' + getNum(XP_KEY) + ' XP';
+  }
+
+  // ===== 토스트 =====
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1900);
+  }
+
+  // ===== 카드 렌더 =====
+  function renderBooks() {
+    BOOKS.forEach(function (b) {
+      var e = entry(b.no);
+      var done = isDone(b.no);
+      var rating = e.rating || 0;
+      var starsHtml = [1, 2, 3, 4, 5].map(function (v) {
+        return '<button type="button" class="star' + (rating >= v ? ' on' : '') + '" data-v="' + v + '" aria-label="별점 ' + v + '점">★</button>';
+      }).join('');
+
+      var el = document.createElement('article');
+      el.className = 'book' + (done ? ' done' : '');
+      el.dataset.no = String(b.no);
+      el.innerHTML =
+        '<div class="book-top">' +
+          '<span class="book-num">' + b.no + '</span>' +
+          '<div class="book-info">' +
+            '<h3 class="book-title">' + esc(b.title) + '</h3>' +
+            '<p class="book-author">' + esc(b.author) + '</p>' +
+          '</div>' +
+          '<button type="button" class="done-btn" aria-pressed="' + (done ? 'true' : 'false') + '">' + (done ? '✓ 읽기 완료' : '읽기 완료') + '</button>' +
+        '</div>' +
+        '<div class="book-meta">' +
+          '<div class="stars" role="group" aria-label="별점">' + starsHtml + '</div>' +
+          '<span class="rating-label">' + (rating ? rating + '점' : '별점') + '</span>' +
+          '<span class="done-date">' + (done && e.date ? '📅 ' + esc(e.date) + ' 완독' : '') + '</span>' +
+        '</div>' +
+        '<input type="text" class="note" maxlength="120" placeholder="한 줄 소감을 남겨 보세요" value="' + esc(e.note || '') + '" autocomplete="off" aria-label="' + esc(b.title) + ' 한 줄 소감">';
+      grid.appendChild(el);
+      cardEls[b.no] = el;
+    });
+  }
+
+  function updateCard(no) {
+    var el = cardEls[no];
+    if (!el) return;
+    var e = entry(no);
+    var done = isDone(no);
+    el.classList.toggle('done', done);
+    var btn = el.querySelector('.done-btn');
+    btn.textContent = done ? '✓ 읽기 완료' : '읽기 완료';
+    btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+    el.querySelector('.done-date').textContent = done && e.date ? '📅 ' + e.date + ' 완독' : '';
+    var rating = e.rating || 0;
+    el.querySelectorAll('.star').forEach(function (s) {
+      s.classList.toggle('on', Number(s.dataset.v) <= rating);
+    });
+    el.querySelector('.rating-label').textContent = rating ? rating + '점' : '별점';
+  }
+
+  // ===== 요약·진행률·인증서 =====
+  function updateCert(doneCount) {
+    var total = BOOKS.length;
+    if (doneCount >= total) {
+      certCard.classList.add('unlocked');
+      certLocked.hidden = true;
+      certUnlocked.hidden = false;
+      certDate.textContent = formatKrDate(state.completedOn || todayStr());
+    } else {
+      certCard.classList.remove('unlocked');
+      certLocked.hidden = false;
+      certUnlocked.hidden = true;
+      $('certLeft').textContent = String(total - doneCount);
+    }
+  }
+
+  function refreshSummary() {
+    var total = BOOKS.length;
+    var doneCount = 0;
+    var rated = 0, ratingSum = 0, notes = 0;
+    BOOKS.forEach(function (b) {
+      var e = state.books[b.no];
+      if (!e) return;
+      if (e.done) doneCount++;
+      if (e.rating > 0) { rated++; ratingSum += e.rating; }
+      if (e.note && e.note.trim()) notes++;
+    });
+
+    var pct = Math.round((doneCount / total) * 100);
+    $('doneCount').textContent = String(doneCount);
+    $('pctText').textContent = pct + '%';
+    $('progressFill').style.width = pct + '%';
+    $('progressBar').setAttribute('aria-valuenow', String(doneCount));
+    $('statDone').textContent = String(doneCount);
+    $('statLeft').textContent = String(total - doneCount);
+    $('statAvg').textContent = rated ? (ratingSum / rated).toFixed(1) + ' ★' : '-';
+    $('statNotes').textContent = String(notes);
+    $('cntAll').textContent = String(total);
+    $('cntUnread').textContent = String(total - doneCount);
+    $('cntRead').textContent = String(doneCount);
+
+    if (doneCount >= total) {
+      if (!state.completedOn) { state.completedOn = todayStr(); saveState(); }
+    } else if (state.completedOn) {
+      delete state.completedOn;
+      saveState();
+    }
+    updateCert(doneCount);
+    updateRewardPill();
+  }
+
+  // ===== 필터·검색 =====
+  function setFilterUI() {
+    document.querySelectorAll('#filterSeg .seg-btn').forEach(function (btn) {
+      var on = btn.dataset.filter === curFilter;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function applyFilters() {
+    var q = curQuery.trim().toLowerCase();
+    var shown = 0;
+    BOOKS.forEach(function (b) {
+      var el = cardEls[b.no];
+      var done = isDone(b.no);
+      var ok = curFilter === 'all' || (curFilter === 'read' ? done : !done);
+      if (ok && q) {
+        ok = b.title.toLowerCase().indexOf(q) > -1 || b.author.toLowerCase().indexOf(q) > -1;
+      }
+      el.hidden = !ok;
+      if (ok) shown++;
+    });
+    emptyMsg.hidden = shown > 0;
+    $('visibleCount').textContent = shown + '권 표시 중';
+  }
+
+  // ===== 완료 토글 =====
+  function toggleDone(no) {
+    var e = ensure(no);
+    var wasAllDone = BOOKS.every(function (b) { return isDone(b.no); });
+    var nowDone = !e.done;
+
+    if (nowDone) {
+      e.done = true;
+      e.date = todayStr();
+      addReward(XP_PER, P_PER);
+      showToast('📚 ' + no + '번 완독! +' + XP_PER + ' XP · +' + P_PER + ' P');
+    } else {
+      e.done = false;
+      delete e.date;
+      addReward(-XP_PER, -P_PER);
+      showToast('완료 해제 · -' + XP_PER + ' XP · -' + P_PER + ' P');
+    }
+    saveState();
+    updateCard(no);
+    refreshSummary();
+    applyFilters();
+
+    if (nowDone && !wasAllDone) {
+      var allDoneNow = BOOKS.every(function (b) { return isDone(b.no); });
+      if (allDoneNow) {
+        showToast('🏆 58권 완독! 인증서가 열렸어요!');
+        setTimeout(function () {
+          certCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 150);
+      }
+    }
+  }
+
+  // ===== 별점·소감 =====
+  function setRating(no, v) {
+    var e = ensure(no);
+    e.rating = (e.rating === v) ? 0 : v;
+    saveState();
+    updateCard(no);
+    refreshSummary();
+  }
+
+  // ===== 오늘 읽을 책 뽑기 =====
+  var lastPickedEl = null;
+  function focusBook(no) {
+    if (curFilter !== 'all' || curQuery.trim()) {
+      curFilter = 'all';
+      curQuery = '';
+      searchInput.value = '';
+      setFilterUI();
+      applyFilters();
+    }
+    var el = cardEls[no];
+    if (!el) return;
+    if (lastPickedEl) lastPickedEl.classList.remove('picked');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('picked');
+    lastPickedEl = el;
+    setTimeout(function () {
+      el.classList.remove('picked');
+      if (lastPickedEl === el) lastPickedEl = null;
+    }, 2800);
+  }
+
+  function pickRandom() {
+    var unread = BOOKS.filter(function (b) { return !isDone(b.no); });
+    pickResult.hidden = false;
+    if (!unread.length) {
+      pickResult.innerHTML =
+        '<div class="pick-kicker">🎲 오늘 읽을 책</div>' +
+        '<div class="pick-title">🎉 58권을 모두 읽었어요! 위의 완독 인증서를 확인해 보세요.</div>';
+      return;
+    }
+    var pool = unread.length > 1 ? unread.filter(function (b) { return b.no !== lastPick; }) : unread;
+    var b = pool[Math.floor(Math.random() * pool.length)];
+    lastPick = b.no;
+    pickResult.innerHTML =
+      '<div class="pick-kicker">🎲 오늘 읽을 책</div>' +
+      '<div class="pick-title"><span class="pick-num">' + b.no + '번</span> ' + esc(b.title) + '</div>' +
+      '<div class="pick-author">' + esc(b.author) + ' · 아직 안 읽은 책 ' + unread.length + '권 중에서 뽑았어요!</div>';
+    focusBook(b.no);
+    showToast('🎲 오늘의 책: ' + b.no + '번 ' + b.title);
+  }
+
+  // ===== 이벤트 =====
+  grid.addEventListener('click', function (ev) {
+    var doneBtn = ev.target.closest('.done-btn');
+    if (doneBtn) {
+      var bookEl = doneBtn.closest('.book');
+      if (bookEl) toggleDone(Number(bookEl.dataset.no));
+      return;
+    }
+    var star = ev.target.closest('.star');
+    if (star) {
+      var card = star.closest('.book');
+      if (card) setRating(Number(card.dataset.no), Number(star.dataset.v));
+    }
+  });
+
+  grid.addEventListener('input', function (ev) {
+    var inp = ev.target.closest('.note');
+    if (!inp) return;
+    var card = inp.closest('.book');
+    if (!card) return;
+    ensure(Number(card.dataset.no)).note = inp.value;
+    saveState();
+    refreshSummary();
+  });
+
+  document.querySelectorAll('#filterSeg .seg-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      curFilter = btn.dataset.filter;
+      setFilterUI();
+      applyFilters();
+    });
+  });
+
+  searchInput.addEventListener('input', function () {
+    curQuery = searchInput.value;
+    applyFilters();
+  });
+
+  $('pickBtn').addEventListener('click', pickRandom);
+  $('printBtn').addEventListener('click', function () { window.print(); });
+
+  // ===== 시작 =====
+  renderBooks();
+  refreshSummary();
+  applyFilters();
+})();
+</script>
+</body>
+</html>
