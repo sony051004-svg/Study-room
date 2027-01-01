@@ -576,6 +576,61 @@
   .ebs5-chk { border: 1.5px solid var(--line); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 7px 11px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
   .ebs5-card.done .ebs5-chk { background: var(--green); border-color: var(--green); color: #fff; }
 
+  /* ===== 하루치 원스톱 카드 (날짜 선택 → 과목별 바로 시작) ===== */
+  .jan-open-btn { width: 100%; margin-top: 4px; border: 1.5px solid var(--blue); background: var(--blue-soft); color: var(--blue); font-family: inherit; font-size: 11px; font-weight: 800; padding: 4px 4px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .jan-open-btn:hover { background: var(--blue); color: #fff; }
+  .jan-day { cursor: pointer; }
+  .jan-day-foot { display: flex; flex-direction: column; gap: 2px; }
+  .day-card { margin-top: 14px; background: var(--surface); border: 2px solid var(--blue); border-radius: 16px; padding: 14px 14px 12px; box-shadow: 0 8px 24px rgba(37,99,235,0.10); }
+  .day-card.done-all { border-color: var(--green); }
+  .day-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .day-title { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; white-space: nowrap; }
+  .day-title .day-wd { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .day-prog { flex: 1; min-width: 170px; display: flex; flex-direction: column; gap: 4px; }
+  .day-prog-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; font-weight: 800; color: var(--green); }
+  .day-prog .bar-track { margin-top: 0; height: 8px; }
+  .day-next { padding: 9px 16px; font-size: 14px; white-space: nowrap; flex-shrink: 0; }
+  .day-rows { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .day-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--surface-2); border: 1.5px solid transparent; border-radius: 12px; padding: 7px 8px; }
+  .day-row.done { background: var(--green-soft); border-color: var(--green); }
+  .day-row.flash { animation: dayRowFlash 1.4s ease; }
+  @keyframes dayRowFlash { 0% { box-shadow: 0 0 0 4px rgba(13,148,104,0.45); } 100% { box-shadow: 0 0 0 4px rgba(13,148,104,0); } }
+  .day-chk { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 800; border-radius: 10px; padding: 7px 10px 7px 8px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .day-box { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 900; color: transparent; flex-shrink: 0; }
+  .day-chk.done { background: var(--green); border-color: var(--green); color: #fff; }
+  .day-chk.done .day-box { background: #fff; border-color: #fff; color: var(--green); }
+  .day-chk.armed { animation: dayArmedPulse 1s ease-in-out 3; box-shadow: 0 0 0 4px rgba(37,99,235,0.22); border-color: var(--blue); }
+  @keyframes dayArmedPulse { 50% { transform: scale(1.07); } }
+  .day-acts { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+  .act-btn { display: inline-flex; align-items: center; gap: 3px; text-decoration: none; font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 7px 11px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; line-height: 1.2; }
+  .act-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .act-btn.act-ebs, .act-btn.act-same { background: var(--blue-soft); border-color: transparent; color: var(--blue); }
+  .act-btn.act-ebs:hover, .act-btn.act-same:hover { border-color: var(--blue); color: var(--blue); }
+  .act-btn.act-page { background: var(--purple-soft); border-color: transparent; color: var(--purple); }
+  .act-btn.act-page:hover { border-color: var(--purple); color: var(--purple); }
+  .act-btn.act-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .act-btn.act-primary:hover { filter: brightness(1.08); color: #fff; border-color: var(--blue); }
+  .act-btn.act-page.act-primary { background: var(--purple); border-color: var(--purple); color: #fff; }
+  .act-btn.act-page.act-primary:hover { filter: brightness(1.08); color: #fff; border-color: var(--purple); }
+  .day-note { font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 9px; line-height: 1.5; }
+  .day-return-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: space-between; padding: 8px 14px; background: #111827; color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,0.22); font-size: 13.5px; font-weight: 800; }
+  .day-return-bar[hidden] { display: none; }
+  .drb-back { border: none; background: rgba(255,255,255,0.16); color: #fff; font-family: inherit; font-size: 13.5px; font-weight: 800; padding: 8px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .drb-what { font-size: 12.5px; font-weight: 700; color: #C9D3E3; flex: 1; text-align: center; min-width: 0; }
+  .drb-done { border: none; background: var(--green); color: #fff; font-family: inherit; font-size: 13.5px; font-weight: 800; padding: 8px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  body.day-focus .toast { top: 64px; }
+  .ebs5-card.hi { outline: 3px solid var(--amber); outline-offset: 1px; }
+  #sec-ebs5, #sub-jh-spell, #sub-jh-gram, #sub-jh-speak, #jan-day-card, #sec-cal { scroll-margin-top: 76px; }
+  .day-target-flash { animation: dayTargetFlash 1.8s ease; }
+  @keyframes dayTargetFlash { 0% { box-shadow: 0 0 0 5px rgba(37,99,235,0.45); } 100% { box-shadow: 0 0 0 5px rgba(37,99,235,0); } }
+  @media (max-width: 620px) {
+    .day-head { gap: 6px; }
+    .day-title { font-size: 16px; }
+    .day-prog { flex-basis: 100%; order: 3; }
+    .day-next { flex: 1; }
+    .day-acts { flex-basis: 100%; }
+  }
+
   /* ===== 접힌 복습 링크 ===== */
   details.fold { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin-bottom: 14px; }
   details.fold summary { cursor: pointer; font-size: 14px; font-weight: 800; color: var(--muted); }
@@ -583,6 +638,11 @@
 </style>
 </head>
 <body>
+<div class="day-return-bar" id="day-return-bar" hidden role="region" aria-label="오늘 진도로 돌아가기">
+  <button type="button" class="drb-back" id="drb-back">← <span id="drb-date">오늘</span> 오늘 진도로 돌아가기</button>
+  <span class="drb-what" id="drb-what"></span>
+  <button type="button" class="drb-done" id="drb-done">✓ 완료 체크</button>
+</div>
 <div class="toast" id="toast">⭐ 최고야! 스티커 획득!</div>
 
 <div class="wrap">
@@ -617,7 +677,7 @@
   <!-- ==================== 2027년 1월 날짜별 진도표 ==================== -->
   <section class="card" id="sec-cal" aria-label="2027년 1월 날짜별 진도표">
     <h2>🗓️ 2027년 1월 날짜별 진도표 <span class="pill pill-green" id="jan-total-pct">0%</span></h2>
-    <p class="desc">하루 7과목(<strong>국어·수학·사회·과학·영어·독서·예체능·도덕</strong>) 중 끝낸 만큼 체크! 체크하면 <strong>+10 XP · +5 P</strong>, 풀면 그대로 차감돼요.</p>
+    <p class="desc">날짜를 누르면 아래 <strong>하루치 카드</strong>가 열려요. 과목마다 버튼 한 번으로 강의·게임·기록장으로 바로 가고, 끝나면 그 자리에서 완료 체크! (체크하면 <strong>+10 XP · +5 P</strong>)</p>
     <div class="bar-track" style="margin-bottom:12px;"><div class="bar-fill" id="jan-total-bar" style="width:0%;"></div></div>
     <div class="jan-quick">
       <span class="jan-quick-label">바로 가기 →</span>
@@ -627,6 +687,7 @@
     </div>
     <div class="jan-weeks" id="jan-weeks" role="tablist" aria-label="1월 주차 선택"></div>
     <div class="jan-grid" id="jan-grid"></div>
+    <div class="day-card" id="jan-day-card" aria-live="polite" aria-label="선택한 날짜 하루치 카드"></div>
   </section>
 
   <!-- ==================== EBS 5학년 공식 강좌 12개 ==================== -->
@@ -1308,11 +1369,147 @@ const JAN_TODAY_KEY = (function () {
 })();
 let janWeekIdx = 0;
 JAN_WEEKS.forEach((w, i) => { if (w.days.some(d => d.key === JAN_TODAY_KEY)) janWeekIdx = i; });
-let janPicked = null;
+// ===== EBS 5학년 공식 강좌 12개 =====
+const EBS5 = [
+  ['국어', '국어 5-1 (2022개정 만점왕)', '김은혜', '48강', 'https://primary.ebs.co.kr/pleasure/course/view?courseId=100007198'],
+  ['수학', '수학 5-1 (2022개정 만점왕)', '이범준', '54강', 'https://primary.ebs.co.kr/pleasure/course/view?courseId=100007146'],
+  ['사회', '사회 5-1 (2022개정 만점왕)', '유지인', '48강', 'https://primary.ebs.co.kr/pleasure/course/view?courseId=100007148'],
+  ['과학', '과학 5-1 (2022개정 만점왕)', '김문주', '48강', 'https://primary.ebs.co.kr/pleasure/course/view?courseId=100007150'],
+  ['통합', '통합본 5-1 국·사·과 (2022개정 만점왕)', '박용준', '70강', 'https://primary.ebs.co.kr/pleasure/course/view?courseId=100007207'],
+  ['영어', '영어 5-1 듣기평가 완벽대비', '이경채', '20강', 'https://primary.ebs.co.kr/course/view?courseId=100004597'],
+  ['문법', '니콜쌤의 초등영문법 777 레벨5', '니콜', '20강', 'https://primary.ebs.co.kr/pleasure/course/view?courseId=100007219'],
+  ['도덕', '도덕 클립 5학년', 'EBS', '12강', 'https://primary.ebs.co.kr/educerti/learning/courseView?courseId=100001173'],
+  ['실과', '초등 예체능 실과 5학년', '김미애', '34강', 'https://primary.ebs.co.kr/educerti/learning/courseView?courseId=10210024'],
+  ['체육', '초등 예체능 체육 5학년', '김소연', '34강', 'https://primary.ebs.co.kr/educerti/learning/courseView?courseId=10210025'],
+  ['음악', '초등 예체능 음악 5학년', '이지인', '34강', 'https://primary.ebs.co.kr/educerti/learning/courseView?courseId=10210026'],
+  ['미술', '초등 예체능 미술 5학년', '권혜정', '34강', 'https://primary.ebs.co.kr/educerti/learning/courseView?courseId=10210027']
+];
+
+let janPicked = JAN_DAYS.some(d => d.key === JAN_TODAY_KEY) ? JAN_TODAY_KEY : '2027-01-01';
+let janUrlDone = null;
+
+// 하위 페이지에서 second.html?date=YYYY-MM-DD(&done=과목키) 로 돌아오면 그 날짜 카드를 연다
+(function initJanFromUrl() {
+  try {
+    const p = new URLSearchParams(location.search);
+    const qd = p.get('date');
+    if (qd && JAN_DAYS.some(d => d.key === qd)) {
+      janPicked = qd;
+      const wi = JAN_WEEKS.findIndex(w => w.days.some(d => d.key === qd));
+      if (wi >= 0) janWeekIdx = wi;
+    }
+    janUrlDone = p.get('done');
+  } catch (e) {}
+})();
 
 function janDone(key, sid) { return localStorage.getItem('nb_jan2027_' + key + '_' + sid) === '1'; }
 function janDayCount(key) { let n = 0; JAN_SUBJECTS.forEach(s => { if (janDone(key, s[0])) n++; }); return n; }
 function janTotalDone() { let n = 0; JAN_DAYS.forEach(d => { n += janDayCount(d.key); }); return n; }
+function janSubjectName(sid) { const s = JAN_SUBJECTS.find(x => x[0] === sid); return s ? s[1] : sid; }
+function janDateLabel(key) { const d = JAN_DAYS.find(x => x.key === key); return d ? (d.day + '일(' + d.wd + ')') : key; }
+function janDateFull(key) { const d = JAN_DAYS.find(x => x.key === key); return d ? (key + ' (' + d.wd + ')') : key; }
+function janWeekOf(key) { const wi = JAN_WEEKS.findIndex(w => w.days.some(d => d.key === key)); return wi >= 0 ? wi : janWeekIdx; }
+
+// 안내용 토스트 (색종이 없이 짧게)
+function hintToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__t);
+  clearTimeout(window.__th);
+  window.__th = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+// ===== 하루치 활동: 과목 행마다 실제 학습으로 바로 연결 =====
+// kind: 'ebs'(EBS 강의 새 탭) | 'page'(하위 페이지 + 복귀 바) | 'same'(같은 페이지 섹션으로 이동)
+const JAN_ARTS_EBS = [7, 8, 9, 10, 11]; // 도덕·실과·체육·음악·미술
+function janActs(sid) {
+  if (sid === 'kor') return [{ kind: 'ebs', idx: 0, label: '🎬 국어 5-1 강의 열기', short: '국어 5-1 강의' }];
+  if (sid === 'math') return [{ kind: 'ebs', idx: 1, label: '🎬 수학 5-1 강의 열기', short: '수학 5-1 강의' }];
+  if (sid === 'soc') return [
+    { kind: 'ebs', idx: 2, label: '🎬 사회 5-1 강의 열기', short: '사회 5-1 강의' },
+    { kind: 'page', page: 'history.html', label: '🕵️ 한국사 탐정단', short: '한국사 탐정단' }
+  ];
+  if (sid === 'sci') return [{ kind: 'ebs', idx: 3, label: '🎬 과학 5-1 강의 열기', short: '과학 5-1 강의' }];
+  if (sid === 'eng') return [
+    { kind: 'same', target: 'jh-spell', label: '✏️ 스펠링 타자', short: '스펠링 타자' },
+    { kind: 'same', target: 'jh-gram', label: '✏️ 기초 문법', short: '기초 문법' },
+    { kind: 'same', target: 'jh-speak', label: '🗣️ 1분 스피킹', short: '1분 스피킹' },
+    { kind: 'page', page: 'english-call.html', label: '📞 전화영어 독해', short: '영어 독해·전화영어' },
+    { kind: 'ebs', idx: 5, label: '🎬 EBS 영어 5-1', short: 'EBS 영어 5-1' }
+  ];
+  if (sid === 'read') return [{ kind: 'page', page: 'reading.html', label: '📖 독서 기록장 열기', short: '독서 기록장' }];
+  if (sid === 'art') return [
+    { kind: 'same', target: 'ebs5', label: '🎨 예체능·도덕 강좌 고르기', short: '예체능·도덕 강좌', hi: JAN_ARTS_EBS },
+    { kind: 'page', page: 'japanese.html', label: '🇯🇵 일본어 첫걸음', short: '일본어 첫걸음' }
+  ];
+  return [];
+}
+
+let janFocus = null; // 같은 페이지 섹션으로 이동했을 때의 복귀 정보 {date, sid, short, target}
+
+function janToggle(key, sid) {
+  const k = 'nb_jan2027_' + key + '_' + sid;
+  const now = localStorage.getItem(k) !== '1';
+  localStorage.setItem(k, now ? '1' : '0');
+  if (now) { popToast('1월 진도 체크! +10 XP · +5 P'); addXPP(10, 5); }
+  else addXPP(-10, -5);
+  janPicked = key;
+  return now;
+}
+function janFlashRow(sid) {
+  const row = document.querySelector('#jan-day-card .day-row[data-sub="' + sid + '"]');
+  if (row) { row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash'); }
+}
+function janScrollToDay(sid, instant) {
+  const card = document.getElementById('jan-day-card');
+  if (card && card.scrollIntoView) card.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'start' });
+  if (sid) janFlashRow(sid);
+}
+
+function openDayBar() {
+  if (!janFocus) return;
+  const bar = document.getElementById('day-return-bar');
+  const done = janDone(janFocus.date, janFocus.sid);
+  document.getElementById('drb-date').textContent = janDateFull(janFocus.date);
+  document.getElementById('drb-what').textContent = janSubjectName(janFocus.sid) + ' · ' + janFocus.short;
+  const btn = document.getElementById('drb-done');
+  btn.textContent = done ? '✓ ' + janSubjectName(janFocus.sid) + ' 완료됨 · 확인' : '✓ ' + janSubjectName(janFocus.sid) + ' 완료 체크';
+  bar.hidden = false;
+  document.body.classList.add('day-focus');
+}
+function closeDayBar() {
+  const bar = document.getElementById('day-return-bar');
+  if (bar) bar.hidden = true;
+  document.body.classList.remove('day-focus');
+  document.querySelectorAll('#ebs5-list .ebs5-card.hi').forEach(c => c.classList.remove('hi'));
+  janFocus = null;
+}
+
+function janGoSame(target, short, key, sid) {
+  let el = null;
+  if (target === 'ebs5') {
+    el = document.getElementById('sec-ebs5');
+    const act = janActs(sid).find(a => a.target === 'ebs5');
+    const hi = (act && act.hi) || JAN_ARTS_EBS;
+    document.querySelectorAll('#ebs5-list .ebs5-card').forEach(c => c.classList.remove('hi'));
+    hi.forEach(i => { const c = document.querySelector('#ebs5-list .ebs5-card[data-idx="' + i + '"]'); if (c) c.classList.add('hi'); });
+  } else {
+    const tab = document.querySelector('.sub-tab[data-sub="' + target + '"]');
+    if (tab) tab.click();
+    el = document.getElementById('sub-' + target);
+  }
+  janFocus = { date: key, sid: sid, short: short, target: target };
+  janPicked = key;
+  openDayBar();
+  if (el) {
+    if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.classList.remove('day-target-flash');
+    void el.offsetWidth;
+    el.classList.add('day-target-flash');
+  }
+}
 
 function renderJanWeeks() {
   const wrap = document.getElementById('jan-weeks');
@@ -1345,30 +1542,145 @@ function renderJanGrid() {
       return '<button type="button" class="jan-sub ' + (on ? 'done' : '') + '" data-date="' + d.key + '" data-sub="' + s[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
         '<span class="jan-box">' + (on ? '✓' : '') + '</span>' + s[1] + '</button>';
     }).join('');
-    return '<div class="' + cls.join(' ') + '" data-day="' + d.key + '">' +
+    return '<div class="' + cls.join(' ') + '" data-day="' + d.key + '" title="누르면 이 날 하루치 카드가 열려요">' +
       '<div class="jan-day-head"><span class="jan-date">' + d.day + '일<span class="jan-wd">(' + d.wd + ')</span></span>' +
         (d.key === JAN_TODAY_KEY ? '<span class="jan-today-badge">오늘</span>' : '') +
         '<span class="jan-pct">' + done + '/7 · ' + pct + '%</span></div>' +
       '<div class="jan-subs">' + subs + '</div>' +
-      '<div class="jan-day-foot"><div class="jan-mini-track"><div class="jan-mini-fill" style="width:' + pct + '%;"></div></div></div>' +
+      '<div class="jan-day-foot"><div class="jan-mini-track"><div class="jan-mini-fill" style="width:' + pct + '%;"></div></div>' +
+        '<button type="button" class="jan-open-btn" data-day="' + d.key + '">▶ 하루치 열기</button></div>' +
     '</div>';
   }).join('');
   grid.querySelectorAll('.jan-sub').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const k = 'nb_jan2027_' + btn.dataset.date + '_' + btn.dataset.sub;
-      const now = localStorage.getItem(k) !== '1';
-      localStorage.setItem(k, now ? '1' : '0');
-      if (now) { popToast('1월 진도 체크! +10 XP · +5 P'); addXPP(10, 5); }
-      else addXPP(-10, -5);
-      janPicked = btn.dataset.date;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      janToggle(btn.dataset.date, btn.dataset.sub);
       renderJan();
+      janFlashRow(btn.dataset.sub);
+    });
+  });
+  grid.querySelectorAll('.jan-open-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      janPicked = btn.dataset.day;
+      renderJan();
+      janScrollToDay(null);
+    });
+  });
+  grid.querySelectorAll('.jan-day').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.jan-sub') || e.target.closest('.jan-open-btn')) return;
+      janPicked = card.dataset.day;
+      renderJan();
+      janScrollToDay(null);
     });
   });
 }
 
+function renderDayCard() {
+  const host = document.getElementById('jan-day-card');
+  if (!host) return;
+  const key = janPicked;
+  const d = JAN_DAYS.find(x => x.key === key);
+  if (!d) { host.innerHTML = ''; return; }
+  const n = JAN_SUBJECTS.length;
+  const doneN = janDayCount(key);
+  const pct = Math.round((doneN / n) * 100);
+  const allDone = doneN === n;
+  const rows = JAN_SUBJECTS.map(s => {
+    const sid = s[0], name = s[1];
+    const on = janDone(key, sid);
+    const acts = janActs(sid);
+    const chips = acts.map((a, i) => {
+      const cls = 'act-btn ' + (a.kind === 'page' ? 'act-page' : (a.kind === 'ebs' ? 'act-ebs' : 'act-same')) + (i === 0 ? ' act-primary' : '');
+      if (a.kind === 'ebs') {
+        return '<a class="' + cls + '" data-date="' + key + '" data-sub="' + sid + '" href="' + EBS5[a.idx][4] + '" target="_blank" rel="noopener">' + a.label + ' ↗</a>';
+      }
+      if (a.kind === 'page') {
+        return '<a class="' + cls + '" data-date="' + key + '" data-sub="' + sid + '" href="' + a.page + '?date=' + key + '&item=' + sid + '">' + a.label + ' →</a>';
+      }
+      return '<button type="button" class="' + cls + '" data-date="' + key + '" data-sub="' + sid + '" data-same="' + a.target + '" data-short="' + a.short + '">' + a.label + (a.target === 'ebs5' ? '' : ' →') + '</button>';
+    }).join('');
+    return '<li class="day-row ' + (on ? 'done' : '') + '" data-sub="' + sid + '">' +
+      '<button type="button" class="day-chk ' + (on ? 'done' : '') + '" data-date="' + key + '" data-sub="' + sid + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + name + ' 완료 체크">' +
+        '<span class="day-box">✓</span><span>' + name + (on ? ' 완료' : '') + '</span></button>' +
+      '<div class="day-acts">' + chips + '</div>' +
+    '</li>';
+  }).join('');
+  host.className = 'day-card' + (allDone ? ' done-all' : '');
+  host.innerHTML =
+    '<div class="day-head">' +
+      '<div class="day-title">📌 ' + d.day + '일 <span class="day-wd">(' + d.wd + ')</span>' +
+        (key === JAN_TODAY_KEY ? ' <span class="jan-today-badge">오늘</span>' : '') + '</div>' +
+      '<div class="day-prog">' +
+        '<div class="day-prog-top"><span id="jan-day-count">' + doneN + ' / ' + n + ' 완료</span><span>' + pct + '%</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" id="jan-day-bar" style="width:' + pct + '%;"></div></div>' +
+      '</div>' +
+      '<button type="button" class="btn btn-primary day-next" id="jan-next-btn">▶ 다음 과목 시작</button>' +
+    '</div>' +
+    '<ul class="day-rows">' + rows + '</ul>' +
+    '<p class="day-note">버튼 한 번이면 그 과목 공부로 바로 가요. 끝나면 <strong>✓ 완료</strong>를 누르거나, 돌아오는 배너의 <strong>완료 체크</strong>를 누르세요. <strong>▶ 다음 과목 시작</strong>은 아직 안 한 다음 과목을 이어서 열어 줘요.</p>';
+
+  host.querySelectorAll('.day-chk').forEach(btn => {
+    btn.addEventListener('click', () => {
+      janToggle(btn.dataset.date, btn.dataset.sub);
+      renderJan();
+      janFlashRow(btn.dataset.sub);
+    });
+  });
+  host.querySelectorAll('button[data-same]').forEach(btn => {
+    btn.addEventListener('click', () => janGoSame(btn.dataset.same, btn.dataset.short, btn.dataset.date, btn.dataset.sub));
+  });
+  host.querySelectorAll('a.act-ebs').forEach(a => {
+    a.addEventListener('click', () => {
+      const row = a.closest('.day-row');
+      const chk = row ? row.querySelector('.day-chk') : null;
+      if (chk && !chk.classList.contains('done')) chk.classList.add('armed');
+      hintToast('🎬 ' + janSubjectName(a.dataset.sub) + ' 강의를 새 탭에서 열었어요! 다 보면 이 줄의 ✓ 완료를 누르세요');
+    });
+  });
+  const nextBtn = document.getElementById('jan-next-btn');
+  if (nextBtn) nextBtn.addEventListener('click', janNextSubject);
+}
+
+function janNextSubject() {
+  const key = janPicked;
+  const next = JAN_SUBJECTS.find(s => !janDone(key, s[0]));
+  if (!next) { popToast('오늘 하루치 7과목 모두 완료! 🎉'); return; }
+  const sid = next[0];
+  const a = janActs(sid)[0];
+  const row = document.querySelector('#jan-day-card .day-row[data-sub="' + sid + '"]');
+  if (row && row.scrollIntoView) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (a.kind === 'page') {
+    location.href = a.page + '?date=' + key + '&item=' + sid;
+  } else if (a.kind === 'ebs') {
+    const link = document.querySelector('#jan-day-card .day-row[data-sub="' + sid + '"] a.act-ebs');
+    if (link) link.click();
+  } else {
+    janGoSame(a.target, a.short, key, sid);
+  }
+}
+
+// 돌아오는 배너 버튼
+document.getElementById('drb-back').addEventListener('click', () => {
+  const f = janFocus;
+  closeDayBar();
+  if (f) { janPicked = f.date; janWeekIdx = janWeekOf(f.date); renderJan(); janScrollToDay(f.sid); }
+  else janScrollToDay(null);
+});
+document.getElementById('drb-done').addEventListener('click', () => {
+  const f = janFocus;
+  if (!f) return;
+  if (!janDone(f.date, f.sid)) janToggle(f.date, f.sid);
+  else hintToast(janSubjectName(f.sid) + '는 이미 완료! ' + janDateLabel(f.date) + ' 하루치로 돌아가요');
+  closeDayBar();
+  janPicked = f.date; janWeekIdx = janWeekOf(f.date); renderJan(); janScrollToDay(f.sid);
+});
+
 function renderJan() {
   renderJanWeeks();
   renderJanGrid();
+  renderDayCard();
   const total = JAN_DAYS.length * JAN_SUBJECTS.length;
   const done = janTotalDone();
   const pct = Math.round((done / total) * 100);
@@ -1388,22 +1700,20 @@ document.querySelectorAll('.jan-quick-btn').forEach(btn => {
   });
 });
 renderJan();
+updateHero();
 
-// ===== EBS 5학년 공식 강좌 12개 =====
-const EBS5 = [
-  ['국어', '국어 5-1 (2022개정 만점왕)', '김은혜', '48강', 'https://primary.ebs.co.kr/pleasure/course/view?courseId=100007198'],
-  ['수학', '수학 5-1 (2022개정 만점왕)', '이범준', '54강', 'https://primary.ebs.co.kr/pleasure/course/view?courseId=100007146'],
-  ['사회', '사회 5-1 (2022개정 만점왕)', '유지인', '48강', 'https://primary.ebs.co.kr/pleasure/course/view?courseId=100007148'],
-  ['과학', '과학 5-1 (2022개정 만점왕)', '김문주', '48강', 'https://primary.ebs.co.kr/pleasure/course/view?courseId=100007150'],
-  ['통합', '통합본 5-1 국·사·과 (2022개정 만점왕)', '박용준', '70강', 'https://primary.ebs.co.kr/pleasure/course/view?courseId=100007207'],
-  ['영어', '영어 5-1 듣기평가 완벽대비', '이경채', '20강', 'https://primary.ebs.co.kr/course/view?courseId=100004597'],
-  ['문법', '니콜쌤의 초등영문법 777 레벨5', '니콜', '20강', 'https://primary.ebs.co.kr/pleasure/course/view?courseId=100007219'],
-  ['도덕', '도덕 클립 5학년', 'EBS', '12강', 'https://primary.ebs.co.kr/educerti/learning/courseView?courseId=100001173'],
-  ['실과', '초등 예체능 실과 5학년', '김미애', '34강', 'https://primary.ebs.co.kr/educerti/learning/courseView?courseId=10210024'],
-  ['체육', '초등 예체능 체육 5학년', '김소연', '34강', 'https://primary.ebs.co.kr/educerti/learning/courseView?courseId=10210025'],
-  ['음악', '초등 예체능 음악 5학년', '이지인', '34강', 'https://primary.ebs.co.kr/educerti/learning/courseView?courseId=10210026'],
-  ['미술', '초등 예체능 미술 5학년', '권혜정', '34강', 'https://primary.ebs.co.kr/educerti/learning/courseView?courseId=10210027']
-];
+// 하위 페이지에서 완료 체크하고 돌아온 경우: 안내 + 그 줄로 이동
+(function janAfterInit() {
+  const doneItem = janUrlDone;
+  if (doneItem && JAN_SUBJECTS.some(s => s[0] === doneItem)) {
+    hintToast('✅ ' + janSubjectName(doneItem) + ' 완료! ' + janDateLabel(janPicked) + ' 하루치로 돌아왔어요');
+    setTimeout(() => janScrollToDay(doneItem, true), 90);
+  } else if (/[?&]date=/.test(location.search)) {
+    setTimeout(() => janScrollToDay(null, true), 90);
+  }
+})();
+
+// ===== EBS 5학년 공식 강좌 12개 (renderEbs5 에서 그림) =====
 function renderEbs5() {
   const el = document.getElementById('ebs5-list');
   let done = 0;
