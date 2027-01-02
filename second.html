@@ -670,6 +670,7 @@
     <a class="home" href="index.html">🏠 입구로</a>
     <a href="reading.html">📚 독서 기록장 · 시공주니어 58권</a>
     <a href="history.html">🕵️ 한국사 탐정단</a>
+    <a href="https://primary.ebs.co.kr/course/view?courseId=10202560" target="_blank" rel="noopener">🎬 역사가 술술 (76편 무료) ↗</a>
     <a href="english-call.html">📞 영어 독해·전화영어</a>
     <a href="japanese.html">🇯🇵 일본어 첫걸음</a>
   </nav>
@@ -1429,7 +1430,8 @@ function janActs(sid) {
   if (sid === 'math') return [{ kind: 'ebs', idx: 1, label: '🎬 수학 5-1 강의 열기', short: '수학 5-1 강의' }];
   if (sid === 'soc') return [
     { kind: 'ebs', idx: 2, label: '🎬 사회 5-1 강의 열기', short: '사회 5-1 강의' },
-    { kind: 'page', page: 'history.html', label: '🕵️ 한국사 탐정단', short: '한국사 탐정단' }
+    { kind: 'page', page: 'history.html', label: '🕵️ 한국사 탐정단', short: '한국사 탐정단' },
+    { kind: 'ebs', href: 'https://primary.ebs.co.kr/course/view?courseId=10202560', label: '🎬 역사가 술술 (76편)', short: '역사가 술술' }
   ];
   if (sid === 'sci') return [{ kind: 'ebs', idx: 3, label: '🎬 과학 5-1 강의 열기', short: '과학 5-1 강의' }];
   if (sid === 'eng') return [
@@ -1594,7 +1596,7 @@ function renderDayCard() {
     const chips = acts.map((a, i) => {
       const cls = 'act-btn ' + (a.kind === 'page' ? 'act-page' : (a.kind === 'ebs' ? 'act-ebs' : 'act-same')) + (i === 0 ? ' act-primary' : '');
       if (a.kind === 'ebs') {
-        return '<a class="' + cls + '" data-date="' + key + '" data-sub="' + sid + '" href="' + EBS5[a.idx][4] + '" target="_blank" rel="noopener">' + a.label + ' ↗</a>';
+        return '<a class="' + cls + '" data-date="' + key + '" data-sub="' + sid + '" href="' + (a.href || EBS5[a.idx][4]) + '" target="_blank" rel="noopener">' + a.label + ' ↗</a>';
       }
       if (a.kind === 'page') {
         return '<a class="' + cls + '" data-date="' + key + '" data-sub="' + sid + '" href="' + a.page + '?date=' + key + '&item=' + sid + '">' + a.label + ' →</a>';

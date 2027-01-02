@@ -236,12 +236,74 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
 .cert-actions{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 
 /* ── bottom nav ───────────────────────────────────────── */
-.bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;z-index:45;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(255,253,247,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px rgba(36,48,39,.55)}
+.bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;z-index:45;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(255,253,247,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px rgba(36,48,39,.55)}
 .nv{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:14px;color:#8C8B7C}
 .nv svg{width:21px;height:21px;display:block}
-.nv b{font-size:11px;letter-spacing:-.02em;font-weight:800}
+.nv b{font-size:11px;letter-spacing:-.02em;font-weight:800;white-space:nowrap}
 .nv.on{color:var(--forest);background:var(--forest-soft)}
 .nv:active{transform:scale(.96)}
+
+/* ── EBS 역사가 술술 배너 ─────────────────────────────── */
+.ssul{margin-top:12px;border-radius:18px;background:linear-gradient(135deg,#1F4D3A,#2E6B52 62%,#3C7A5E);color:#fff;box-shadow:0 14px 26px -18px rgba(31,77,58,.9);overflow:hidden}
+.ssul-main{display:flex;align-items:center;gap:10px;padding:12px 13px 9px;text-decoration:none;color:#fff}
+.ssul-ic{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:17px;flex:none}
+.ssul-txt{flex:1;min-width:0}
+.ssul-txt b{display:block;font-size:13px;font-weight:800;letter-spacing:-.025em;line-height:1.3}
+.ssul-txt span{display:block;font-size:10.5px;font-weight:700;color:#CFE5D7;margin-top:2px;line-height:1.4;word-break:keep-all}
+.ssul-go{flex:none;font-size:11px;font-weight:800;color:#3A2C12;background:var(--gold);padding:6px 9px;border-radius:10px;white-space:nowrap}
+.ssul + .eyebrow{margin-top:14px}
+.ssul-tv{display:block;text-align:right;font-size:10.5px;font-weight:800;color:#CFE5D7;text-decoration:underline;text-underline-offset:2px;padding:0 13px 10px;margin-top:-3px}
+
+/* ── 인물 100인 퀴즈 탭 ───────────────────────────────── */
+.fgmode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#E9E1CE;padding:4px;border-radius:16px;margin-top:12px}
+.fgm{border-radius:12px;padding:9px 6px;font-size:12.5px;font-weight:800;color:#5E5A4B;letter-spacing:-.02em;transition:background .2s,color .2s}
+.fgm.on{background:var(--forest);color:#fff;box-shadow:0 6px 14px -8px rgba(31,77,58,.8)}
+.fgera{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.fpill{font-size:11px;font-weight:800;color:var(--ink2);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;letter-spacing:-.02em;line-height:1.2}
+.fpill b{font-size:10px;color:var(--mute);font-weight:800;margin-left:2px}
+.fpill.on{background:var(--forest-soft);border-color:var(--forest);color:var(--forest)}
+.fpill.on b{color:var(--forest)}
+.fgbar{display:flex;align-items:center;gap:9px;margin-top:12px}
+.fgbar .prog{flex:1}
+.fgpos{font-size:11px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.fcard{display:block;width:100%;text-align:left;margin-top:10px;background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:16px 15px 14px;box-shadow:var(--sh);min-height:250px;cursor:pointer;transition:border-color .15s,transform .12s;word-break:keep-all}
+.fcard:hover{border-color:var(--forest-line)}
+.fcard:active{transform:scale(.995)}
+.fcard.back{border-color:var(--forest-line);background:linear-gradient(160deg,#FFFDF7,#F3F8F0)}
+.fc-in{animation:fcIn .28s ease both}
+@keyframes fcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fc-era{font-size:10.5px;font-weight:800;color:var(--forest);background:var(--forest-soft);border:1px solid var(--forest-line);padding:4px 9px;border-radius:999px}
+.fc-no,.fc-meta{font-size:10.5px;font-weight:800;color:var(--mute)}
+.fc-front{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:212px;gap:6px}
+.fc-name{display:block;font-family:var(--serif);font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.2;margin-top:6px}
+.fc-name.sm{font-size:24px;margin-top:8px}
+.fc-tap{display:block;font-size:11.5px;font-weight:800;color:var(--gold);background:var(--gold-soft);border:1px dashed var(--gold-line);border-radius:999px;padding:7px 12px;margin-top:10px;text-align:center}
+.fc-front .fc-tap{margin-top:14px}
+.fc-study{font-size:10.5px;font-weight:800;color:var(--mute)}
+.fc-study.on{color:var(--forest)}
+.fc-sec{margin-top:12px}
+.fc-lab,.fq-lab{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin-bottom:3px}
+.fc-sec p{font-size:13.5px;font-weight:700;line-height:1.62;color:var(--ink);word-break:keep-all}
+.fc-kws{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.fc-kws span{font-size:11.5px;font-weight:800;color:var(--forest);background:var(--forest-soft);border:1px solid var(--forest-line);padding:5px 9px;border-radius:999px;line-height:1.2}
+.fc-pt{margin-top:11px;background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:13px;padding:9px 11px}
+.fc-pt p{font-size:12px;font-weight:700;line-height:1.55;color:#6B4E16;word-break:keep-all}
+.fnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fnav .btn-primary,.fnav .btn-ghost{text-align:center;padding:12px 8px}
+.fq-ex{margin-top:9px;background:var(--paper);border:1.5px dashed var(--forest-line);border-radius:14px;padding:10px 11px}
+.fq-ex p{font-size:12.5px;font-weight:700;line-height:1.6;color:var(--ink);word-break:keep-all}
+.fq-ex .fq-pt{margin-top:8px;background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:11px;padding:8px 10px;color:#6B4E16;font-size:12px}
+.fq-retry{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:2px}
+.fq-desc .opt{font-size:12.5px;font-weight:700;line-height:1.5;align-items:flex-start}
+.fq-desc .opt .k{margin-top:1px}
+.fq-name .opt,.fq-kw .opt{font-size:15px;font-weight:800}
+.fq-era .opt{font-size:14px;font-weight:800}
+
+.fqstats{display:flex;gap:6px;margin-top:12px}
+.fqstats span{flex:1;min-width:0;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 4px 7px;font-size:10px;font-weight:800;color:var(--mute);white-space:nowrap;letter-spacing:-.02em}
+.fqstats b{display:block;font-size:15px;font-weight:800;color:var(--forest);margin-top:1px}
+#fqSheet .sheet-title{margin-top:9px}
 
 @media print{
   body{background:#fff!important}
@@ -271,6 +333,15 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
       <div id="viewHome">
         <div class="eyebrow">CASE FILE · 초등 한국사 30사건</div>
         <h1 class="title">🕵️ <em>한국사 탐정단</em><small>구석기 탐정부터 근현대 탐정까지 10단계! 30개 사건을 해결하고 유물 카드를 모아 봐요.</small></h1>
+        <div class="ssul" id="ssulBanner">
+          <a class="ssul-main" href="https://primary.ebs.co.kr/course/view?courseId=10202560" target="_blank" rel="noopener">
+            <span class="ssul-ic">🎬</span>
+            <span class="ssul-txt"><b>EBS 역사가 술술 · 76편 무료</b><span>초등 1~6학년 한국사 입문 · 교재 없음</span></span>
+            <span class="ssul-go">76편 보러 가기 ▶</span>
+          </a>
+          <a class="ssul-tv" href="https://home.ebs.co.kr/hihistory/main" target="_blank" rel="noopener">📺 역사가 술술 TV 다시보기</a>
+        </div>
+
         <div class="progline">
           <div class="prog"><i id="progFill"></i></div>
           <span class="prog-txt"><b id="progNum">0</b> / 30 사건</span>
@@ -348,6 +419,65 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
       </div>
     </section>
 
+    <!-- ══════════ 인물 100인 퀴즈 ══════════ -->
+    <section class="tab" id="tab-fig">
+      <div class="ssul">
+        <a class="ssul-main" href="https://primary.ebs.co.kr/course/view?courseId=10202560" target="_blank" rel="noopener">
+          <span class="ssul-ic">🎬</span>
+          <span class="ssul-txt"><b>EBS 역사가 술술 · 76편 무료</b><span>초등 1~6학년 한국사 입문 · 교재 없음</span></span>
+          <span class="ssul-go">보러 가기 ▶</span>
+        </a>
+        <a class="ssul-tv" href="https://home.ebs.co.kr/hihistory/main" target="_blank" rel="noopener">📺 역사가 술술 TV 다시보기</a>
+      </div>
+      <div class="eyebrow">FIGURE QUIZ · 한국사 핵심 인물 100인</div>
+      <h1 class="title">👤 인물 100인 <em>퀴즈</em><small>겨울방학 워크북 《한국사 핵심 인물 100인》 그대로! 카드로 외우고, 4지선다로 확인해요.</small></h1>
+      <div class="stats">
+        <div class="stat"><b id="fgStatMet">0/100</b><span>외운 카드</span></div>
+        <div class="stat"><b id="fgStatPass">0/100</b><span>퀴즈 통과</span></div>
+        <div class="stat"><b id="fgStatPts">0P</b><span>인물 포인트</span></div>
+      </div>
+      <div class="fgmode" id="fgMode" role="tablist" aria-label="학습 방법">
+        <button type="button" class="fgm on" data-mode="study" role="tab">📇 카드 학습</button>
+        <button type="button" class="fgm" data-mode="quiz" role="tab">✏️ 4지선다 퀴즈</button>
+      </div>
+      <div class="fgera" id="fgEra" aria-label="시대 고르기"></div>
+
+      <div id="fgStudy">
+        <div class="fgbar">
+          <span class="fgpos" id="fgPos">카드 1 / 100</span>
+          <div class="prog"><i id="fgBarFill"></i></div>
+        </div>
+        <div class="fcard" id="fgCard" role="button" tabindex="0" aria-label="인물 카드 뒤집기"></div>
+        <div class="fnav">
+          <button class="btn-ghost" id="fgPrev" type="button">← 이전 카드</button>
+          <button class="btn-primary" id="fgNext" type="button">다음 카드 →</button>
+        </div>
+        <p class="tip">📇 앞면에는 인물 이름, 뒷면에는 핵심 업적·낱말·한 줄 포인트가 있어요. 카드를 한 번 뒤집으면 ‘외운 카드’로 세어 줘요.</p>
+      </div>
+
+      <div id="fgQuiz" hidden>
+        <div class="fqstats" aria-label="이번 퀴즈 기록">
+          <span>🔥 연속 정답<b id="fqStreak">0</b></span>
+          <span>🎯 한 번에 맞힘<b id="fqRight">0</b></span>
+          <span>📝 푼 문제<b id="fqDone">0</b></span>
+        </div>
+        <article class="sheet" id="fqSheet">
+          <div class="sheet-head">
+            <span class="sheet-no" id="fqNo">인물 퀴즈 1</span>
+            <span class="case-chip" id="fqType">설명 → 인물</span>
+          </div>
+          <h2 class="sheet-title" id="fqTitle"></h2>
+          <p class="q" id="fqQuestion"></p>
+          <div class="hint-row"><button class="hint-btn" id="fqHintBtn" type="button">💡 힌트 보기</button></div>
+          <div class="hint-box" id="fqHintBox" hidden></div>
+          <div class="opts" id="fqOptions"></div>
+          <div class="feedback" id="fqFeedback"></div>
+          <div class="next-row"><button class="btn-primary" id="fqNext" type="button" hidden>다음 문제 →</button></div>
+        </article>
+        <p class="tip">✏️ 고른 시대의 인물만 나와요. 문제마다 보기 순서가 새로 섞이고, 정답 자리도 골고루 돌아가요. 인물을 처음 통과하면 +5P (100명 × 5P = 최대 500P)!</p>
+      </div>
+    </section>
+
     <!-- ══════════ 탐정 수첩 (유물 도감) ══════════ -->
     <section class="tab" id="tab-book">
       <div class="eyebrow">DETECTIVE NOTEBOOK · 30 RELICS</div>
@@ -399,6 +529,10 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     <button class="nv on" data-tab="case" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
       <b>수사</b>
+    </button>
+    <button class="nv" data-tab="fig" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>
+      <b>인물 퀴즈</b>
     </button>
     <button class="nv" data-tab="book" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"/></svg>
@@ -961,7 +1095,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
   function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return Object.prototype.hasOwnProperty.call(memStore,k) ? memStore[k] : null; } }
   function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){ memStore[k] = v; } }
 
-  let S = { v:1, solved:{}, pts:0, sound:true, name:'탐정 대원', view:{ tab:'case', caseId:null, stage:0 } };
+  let S = { v:1, solved:{}, pts:0, sound:true, name:'탐정 대원', view:{ tab:'case', caseId:null, stage:0 }, fig:{ study:{}, quiz:{} } };
   try {
     const raw = lsGet(KEY);
     if (raw) {
@@ -973,6 +1107,9 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
         if (typeof S.sound !== 'boolean') S.sound = true;
         if (typeof S.name !== 'string' || !S.name.trim()) S.name = '탐정 대원';
         if (!S.view || typeof S.view !== 'object') S.view = { tab:'case', caseId:null, stage:0 };
+        if (!S.fig || typeof S.fig !== 'object') S.fig = { study:{}, quiz:{} };
+        if (!S.fig.study || typeof S.fig.study !== 'object') S.fig.study = {};
+        if (!S.fig.quiz || typeof S.fig.quiz !== 'object') S.fig.quiz = {};
       }
     }
   } catch(e){}
@@ -1365,6 +1502,7 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     }
     if (name === 'book') renderBook();
     if (name === 'cert') renderCert();
+    if (name === 'fig') renderFigTab();
     window.scrollTo(0, 0);
   }
 
@@ -1518,12 +1656,376 @@ main{flex:1;padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
     else { hb.hidden = true; $('quizHintBtn').textContent = '💡 힌트 보기'; }
   });
 
+  /* ══════════════ 인물 100인 퀴즈 (워크북 《한국사 핵심 인물 100인》 PDF에서 그대로 뽑은 100명) ══════════════ */
+  const F_ERA = ['고조선~삼국', '남북국~고려', '조선 전기', '조선 후기', '개항기~현대'];
+  const F_TYPE_NAME = ['설명 → 인물', '인물 → 업적', '핵심 낱말', '시대 맞히기'];
+  const FIG = [{"n":1,"era":0,"name":"단군왕검","meta":"고조선 · 기원전 2333년경","desc":"고조선을 세운 첫 임금으로 전해진다. 「삼국유사」에는 하늘의 아들 환웅과 곰에서 사람이 된 웅녀 사이에서 태어났다고 기록되어 있다. 사람들에게 농사와 법을 가르쳐 나라의 틀을 세웠다고 한다.","kw":["고조선 건국","홍익인간","삼국유사"],"point":"기록이 아니라 이야기로 전해지는 인물이에요. ‘널리 사람을 이롭게 한다’는 뜻을 함께 기억해요."},{"n":2,"era":0,"name":"위만","meta":"고조선 · 기원전 2세기","desc":"연나라에서 고조선으로 넘어와 준왕을 몰아내고 왕이 되었다. 철기 문화를 받아들여 힘을 키웠고, 중국과의 중계 무역으로 나라를 번성시켰다. 한나라의 침입을 막았지만 결국 고조선은 멸망했다.","kw":["준왕","철기 문화","중계 무역"],"point":"고조선이 철기로 강해졌다가 한나라와 다툰 흐름을 한 줄로 이어서 기억해요."},{"n":3,"era":0,"name":"주몽","meta":"고구려 · 기원전 37년","desc":"고구려를 세운 첫 임금이다. 활을 잘 쏘아 ‘주몽’이라는 이름을 얻었다는 이야기가 전해지며, 동명성왕이라고도 부른다.","kw":["고구려 건국","동명성왕","활쏘기"],"point":"고구려 건국은 기원전 37년. 세 나라 건국 연도를 나란히 놓고 외워요."},{"n":4,"era":0,"name":"소서노","meta":"고구려·백제 건국기 · 기원전 1세기","desc":"고구려 건국에 힘을 보탠 인물로, 주몽의 아내이자 온조의 어머니이다. 남편이 세상을 떠난 뒤 아들들과 남쪽으로 내려가 백제를 세우는 바탕을 마련했다.","kw":["고구려 건국","온조의 어머니","백제 건국"],"point":"한 사람이 두 나라의 시작에 함께 있었다는 점이 흥미로워요."},{"n":5,"era":0,"name":"온조","meta":"백제 · 기원전 18년","desc":"백제를 세운 첫 임금이다. 형 비류와 함께 남쪽으로 내려와 한강 유역에 나라를 세우고 위례성에 도읍을 정했다.","kw":["백제 건국","위례성","한강 유역"],"point":"백제는 한강 유역에서 시작해 바다 건너 중국과도 교류한 나라예요."},{"n":6,"era":0,"name":"근초고왕","meta":"백제 · 4세기","desc":"백제의 전성기를 이끈 왕이다. 고구려 평양성을 공격해 고국원왕을 전사하게 했고, 학자 고흥에게 역사책 「서기」를 편찬하게 했다. 중국 동진과 일본에도 세력을 뻗쳤다.","kw":["전성기","고흥","서기 편찬"],"point":"백제의 전성기 왕은 근초고왕, 고구려는 광개토대왕, 신라는 진흥왕으로 짝지어요."},{"n":7,"era":0,"name":"무령왕","meta":"백제 · 6세기","desc":"지방 22담로에 왕족을 보내 지방 통제를 강화했다. 중국 남조와 활발히 교류했고, 오늘날까지 남아 있는 벽돌무덤이 전해진다.","kw":["22담로","벽돌무덤","남조 교류"],"point":"‘22담로’는 숫자와 함께 외우면 시험에서 바로 떠올라요."},{"n":8,"era":0,"name":"성왕","meta":"백제 · 6세기","desc":"도읍을 웅진에서 사비로 옮기고 국호를 남부여로 고쳤다. 신라와 힘을 합쳐 고구려를 공격했지만, 신라의 공격을 받아 관산성에서 전사했다.","kw":["사비 천도","남부여","관산성 전투"],"point":"성왕의 개혁과 관산성 전투를 한 묶음으로 기억해요."},{"n":9,"era":0,"name":"계백","meta":"백제 · 7세기","desc":"백제의 장군으로, 신라군의 침공에 맞서 황산벌에서 싸웠다. 결사대 5천 명을 이끌고 김유신의 군대와 맞섰지만 전사했고, 백제는 곧 멸망했다.","kw":["황산벌 전투","결사대 5천","김유신"],"point":"황산벌에 맞선 두 장군, 계백과 김유신을 함께 기억해요."},{"n":10,"era":0,"name":"박혁거세","meta":"신라 · 기원전 57년","desc":"신라를 세운 첫 임금이다. 여섯 마을의 추대를 받아 왕이 되었다고 전해지며, 나라 이름은 처음에 사로국이라 불렸다.","kw":["신라 건국","여섯 마을","사로국"],"point":"신라는 세 나라 가운데 가장 먼저 세워졌어요(기원전 57년)."},{"n":11,"era":0,"name":"내물왕","meta":"신라 · 4세기 말","desc":"김씨 왕위 세습을 굳힌 왕이다. 고구려 광개토대왕의 도움을 받아 왜의 침입을 물리쳤고, 이때부터 한동안 고구려의 영향을 받았다.","kw":["김씨 왕위 세습","광개토대왕","왜 격퇴"],"point":"신라가 고구려의 도움을 받던 시기가 있었다는 점도 함께 기억해요."},{"n":12,"era":0,"name":"법흥왕","meta":"신라 · 6세기","desc":"율령을 반포하고 불교를 공인했다. 이차돈의 순교 뒤 불교를 공인했고, 가야를 정복해 영토를 넓혔다.","kw":["율령 반포","불교 공인","이차돈"],"point":"신라는 세 나라 가운데 불교를 가장 늦게 공인했어요(527년)."},{"n":13,"era":0,"name":"진흥왕","meta":"신라 · 6세기","desc":"화랑도를 국가 조직으로 정비하고 영토를 크게 넓혔다. 한강 유역을 차지하고 대가야를 정복했으며, 순수비를 세워 업적을 남겼다.","kw":["한강 유역","화랑도 정비","순수비"],"point":"한강을 차지한 왕은 진흥왕, 그 뒤 한강을 빼앗은 나라는 고구려예요."},{"n":14,"era":0,"name":"이사부","meta":"신라 · 6세기","desc":"지증왕 때 우산국을 복속시킨 장군이다. 나무로 만든 사자를 배에 싣고 가는 지혜로 섬나라를 항복시켰다.","kw":["우산국 복속","지증왕","나무 사자"],"point":"큰 힘보다 지혜로 이긴 이야기로 기억해 두면 오래 남아요."},{"n":15,"era":0,"name":"김유신","meta":"신라 · 7세기","desc":"삼국 통일의 주역이다. 화랑 출신으로 백제와 고구려를 차례로 정벌했고, 나당 전쟁에서는 당군을 몰아내는 데 힘썼다.","kw":["삼국 통일","화랑","나당 전쟁"],"point":"삼국 통일은 김유신과 문무왕, 두 이름을 함께 써야 해요."},{"n":16,"era":0,"name":"광개토대왕","meta":"고구려 · 4세기 말~5세기 초","desc":"고구려의 전성기를 연 왕이다. 백제를 공격해 한강 이북을 차지했고, 신라를 도와 왜를 물리쳤으며, 만주와 한반도 북부로 영토를 크게 넓혔다. 연호는 영락이다.","kw":["영락 연호","영토 확장","왜 격퇴"],"point":"‘광개토’는 땅을 넓혔다는 뜻, ‘영락’은 그가 쓴 연호예요."},{"n":17,"era":0,"name":"장수왕","meta":"고구려 · 5세기","desc":"도읍을 평양으로 옮겨 남진 정책을 폈다. 한강 유역을 차지하고 백제의 한성을 함락해 개로왕을 죽였다.","kw":["평양 천도","남진 정책","한성 함락"],"point":"장수왕의 평양 천도로 고구려의 힘이 한반도 가운데로 내려왔어요."},{"n":18,"era":0,"name":"을지문덕","meta":"고구려 · 7세기","desc":"살수에서 수나라 대군을 크게 물리친 장군이다. 적의 군량이 떨어지기를 기다렸다가 공격하는 지혜를 보였고, 「여수장우중문시」가 전해진다.","kw":["살수대첩","수나라","여수장우중문시"],"point":"살수는 수나라, 안시성은 당나라와 싸운 전투예요."},{"n":19,"era":0,"name":"연개소문","meta":"고구려 · 7세기","desc":"영류왕을 몰아내고 정권을 잡은 뒤 천리장성을 쌓아 당나라의 침입에 대비했다. 당 태종의 침입을 여러 차례 막아냈다.","kw":["천리장성","당 태종 격퇴","정권 장악"],"point":"천리장성은 ‘당나라를 막으려고’ 쌓았다는 이유까지 함께 기억해요."},{"n":20,"era":0,"name":"양만춘","meta":"고구려 · 7세기","desc":"안시성 전투에서 당 태종의 군대를 물리친 성주이다. 화살에 눈을 다친 당 태종이 군대를 돌려보냈다는 이야기가 전해진다.","kw":["안시성 전투","당 태종","성주"],"point":"성을 지킨 사람의 이름까지 기억하면 서술형 문제에 강해져요."},{"n":21,"era":1,"name":"문무왕","meta":"통일신라 · 7세기","desc":"삼국 통일을 완성한 신라의 왕이다. 백제와 고구려를 차례로 정복했고, 나당 전쟁에서 당군을 몰아내 영토를 지켰다.","kw":["삼국 통일 완성","나당 전쟁","영토 수호"],"point":"통일을 ‘이룬’ 왕은 문무왕, 싸움을 이끈 장군은 김유신이에요."},{"n":22,"era":1,"name":"원효","meta":"통일신라 · 7세기","desc":"일심 사상을 바탕으로 불교를 하나로 아우르려 했다. 「대승기신론소」를 지었고, 무애가를 부르며 백성에게 불교를 전했다.","kw":["일심 사상","무애가","대승기신론소"],"point":"어려운 불교를 노래와 이야기로 풀어 낸 승려예요."},{"n":23,"era":1,"name":"의상","meta":"통일신라 · 7세기","desc":"당에서 유학하고 돌아와 화엄종을 세웠다. 부석사를 창건했고, 화엄의 가르침을 담은 글을 남겼다.","kw":["화엄종","부석사","당 유학"],"point":"원효는 ‘하나됨(일심)’, 의상은 ‘화엄’으로 구분해요."},{"n":24,"era":1,"name":"최치원","meta":"통일신라 · 9세기","desc":"당나라 빈공과에 합격한 뒤 귀국해 개혁을 주장했지만 받아들여지지 않았다. 「계원필경」과 「토황소격문」을 남겼다.","kw":["빈공과","계원필경","토황소격문"],"point":"글솜씨가 뛰어났던 인물로, 남긴 책 이름을 함께 외워요."},{"n":25,"era":1,"name":"장보고","meta":"통일신라 · 9세기","desc":"청해진을 설치해 해적을 물리치고 해상 무역을 장악했다. 당과 일본을 잇는 바닷길을 열어 큰 이익을 냈다.","kw":["청해진","해상 무역","해적 소탕"],"point":"‘바다의 왕’ 장보고, 청해진 두 단어를 붙여서 기억해요."},{"n":26,"era":1,"name":"대조영","meta":"발해 · 7세기 말","desc":"고구려 유민과 말갈인을 이끌고 발해를 세웠다. 만주 지역에서 나라를 일으켜, 훗날 ‘해동성국’이라 불린 발해의 첫 임금이 되었다.","kw":["발해 건국","고구려 유민","말갈"],"point":"발해는 고구려를 이은 나라, 건국한 사람은 대조영이에요."},{"n":27,"era":1,"name":"견훤","meta":"후백제 · 10세기","desc":"후백제를 세운 인물이다. 신라 경애왕을 죽이고 세력을 넓혔으나, 아들 신검에게 쫓겨나 고려에 항복했다.","kw":["후백제 건국","신검","고려 항복"],"point":"후삼국은 후백제(견훤)·후고구려(궁예)·고려로 정리해요."},{"n":28,"era":1,"name":"왕건","meta":"고려 · 10세기","desc":"후삼국을 통일하고 고려를 세웠다. 호족과 신라 귀족을 받아들이는 포용 정책을 폈고, 사심관 제도와 혼인 정책으로 나라를 안정시켰다.","kw":["후삼국 통일","포용 정책","사심관 제도"],"point":"왕건의 힘은 싸움보다 ‘품는 정치’에 있었어요."},{"n":29,"era":1,"name":"광종","meta":"고려 · 10세기","desc":"노비안검법으로 호족의 세력을 약화시키고, 과거제를 시행해 새로운 인재를 뽑았다. 왕권을 강화한 개혁 군주이다.","kw":["노비안검법","과거제","왕권 강화"],"point":"노비안검법은 ‘사람을 되찾은’ 법, 과거제는 ‘시험으로 뽑는’ 제도예요."},{"n":30,"era":1,"name":"성종(고려)","meta":"고려 · 10세기","desc":"유교 정치를 바탕으로 나라의 체제를 정비했다. 최승로의 시무 28조를 받아들였고, 12목을 두어 지방을 다스렸다.","kw":["시무 28조","유교 정치","12목"],"point":"고려의 뼈대를 세운 왕은 성종이에요."},{"n":31,"era":1,"name":"서희","meta":"고려 · 10세기","desc":"거란의 1차 침입 때 외교 담판으로 적을 물러나게 했다. 소손녕과의 담판으로 강동 6주를 차지했다.","kw":["거란 1차 침입","외교 담판","강동 6주"],"point":"싸우지 않고 이긴 외교의 힘을 보여 준 인물이에요."},{"n":32,"era":1,"name":"강감찬","meta":"고려 · 11세기","desc":"거란의 3차 침입 때 귀주에서 큰 승리를 거두었다. 살아서 돌아간 적군이 거의 없었다는 이야기가 전해진다.","kw":["귀주대첩","거란 3차 침입","전쟁 지휘"],"point":"귀주대첩은 고려를 지킨 큰 승리로 기억해요."},{"n":33,"era":1,"name":"윤관","meta":"고려 · 12세기","desc":"별무반을 조직해 여진을 정벌하고 동북 9성을 쌓았다. 이후 여진의 반격으로 9성을 돌려주었다.","kw":["별무반","여진 정벌","동북 9성"],"point":"‘별무반’은 특별한 부대라는 뜻, ‘별’을 기억해요."},{"n":34,"era":1,"name":"묘청","meta":"고려 · 12세기","desc":"서경 천도와 칭제건원을 주장하며 난을 일으켰다. 김부식이 이끄는 군대에 의해 진압되었다.","kw":["서경 천도","칭제건원","김부식"],"point":"개경의 귀족 세력과 서경의 새 세력이 부딪친 사건이에요."},{"n":35,"era":1,"name":"김부식","meta":"고려 · 12세기","desc":"「삼국사기」를 편찬했다. 현존하는 가장 오래된 우리 역사서로, 고구려·백제·신라의 역사를 담고 있다.","kw":["삼국사기","현존 최고 역사서","기전체"],"point":"「삼국사기」는 사실 중심, 「삼국유사」는 이야기 중심으로 구분해요."},{"n":36,"era":1,"name":"일연","meta":"고려 · 13세기","desc":"「삼국유사」를 지었다. 단군 이야기와 향가, 설화 등 「삼국사기」에 없는 자료를 담았다.","kw":["삼국유사","단군","향가"],"point":"단군 이야기가 실린 책이 「삼국유사」라는 점을 꼭 기억해요."},{"n":37,"era":1,"name":"의천","meta":"고려 · 11세기","desc":"교종과 선종을 아우르려 했고, 국청사를 세워 천태종을 열었다. 불교 책을 모은 「속장경」을 만들었다.","kw":["천태종","교관겸수","속장경"],"point":"의천은 ‘가르침과 마음’을 함께, 지눌은 ‘깨침과 닦음’을 함께 강조했어요."},{"n":38,"era":1,"name":"지눌","meta":"고려 · 12~13세기","desc":"수선사를 중심으로 불교 개혁을 이끌었다. 돈오점수와 정혜쌍수를 주장했고, 「권수정혜결사문」을 남겼다.","kw":["수선사","돈오점수","정혜쌍수"],"point":"어려운 말은 ‘바로 깨치고 꾸준히 닦는다’로 풀어 기억해요."},{"n":39,"era":1,"name":"공민왕","meta":"고려 · 14세기","desc":"친원 세력을 몰아내고 반원 자주 정책을 폈다. 정동행성 이문소를 폐지했고, 신돈을 등용해 전민변정도감을 두었다.","kw":["반원 자주","정동행성 폐지","전민변정도감"],"point":"고려의 자주를 되찾으려 한 왕, 공민왕으로 기억해요."},{"n":40,"era":1,"name":"정몽주","meta":"고려 · 14세기","desc":"고려를 지키려 한 충신이다. 이방원의 ‘하여가’에 ‘단심가’로 답했고, 선죽교에서 죽임을 당했다.","kw":["단심가","선죽교","고려 충신"],"point":"단심가의 첫 구절 ‘이 몸이 죽고 죽어’를 함께 외워요."},{"n":41,"era":2,"name":"최무선","meta":"고려 말~조선 초 · 14세기","desc":"화약과 화포를 만들어 왜구를 물리쳤다. 화통도감을 설치해 화포를 대량으로 만들었다.","kw":["화약","화포","화통도감"],"point":"배 위에서 화포를 쏘아 적선을 물리친 이야기로 기억해요."},{"n":42,"era":2,"name":"이성계","meta":"조선 · 14세기 말","desc":"위화도 회군으로 권력을 잡고 조선을 세웠다. 도읍을 한양으로 옮기고 새 나라의 틀을 마련했다.","kw":["위화도 회군","조선 건국","한양 천도"],"point":"조선 건국은 1392년, 위화도 회군은 그보다 4년 앞선 1388년이에요."},{"n":43,"era":2,"name":"정도전","meta":"조선 · 14세기 말","desc":"조선 건국의 설계자이다. 「조선경국전」을 지어 통치의 기본을 세웠고, 재상 중심의 정치를 주장했다. 이방원에 의해 죽임을 당했다.","kw":["조선경국전","재상 중심","왕자의 난"],"point":"새 나라의 ‘설계도’를 그린 사람이라고 기억해요."},{"n":44,"era":2,"name":"태종","meta":"조선 · 15세기 초","desc":"왕자의 난으로 권력을 잡은 뒤 왕권을 강화했다. 사병을 없애고 6조가 직접 일을 처리하게 했으며, 신문고를 두었다.","kw":["왕자의 난","사병 혁파","신문고"],"point":"태종은 ‘왕의 힘’을 키운 왕이에요."},{"n":45,"era":2,"name":"세종","meta":"조선 · 15세기","desc":"훈민정음을 창제하고 과학과 문화를 발전시켰다. 집현전을 두어 학문을 장려했고, 4군 6진을 개척해 영토를 넓혔다.","kw":["훈민정음","집현전","4군 6진"],"point":"세종의 업적은 ‘글자·과학·땅’ 세 가지로 묶어요."},{"n":46,"era":2,"name":"장영실","meta":"조선 · 15세기","desc":"세종 때 활약한 과학자이다. 자격루와 앙부일구, 측우기, 혼천의 등을 만들어 백성의 생활을 도왔다.","kw":["자격루","앙부일구","측우기"],"point":"해시계는 앙부일구, 물시계는 자격루로 구분해요."},{"n":47,"era":2,"name":"박연","meta":"조선 · 15세기","desc":"세종 때 음악을 정리한 인물이다. 아악을 정비하고 편경과 편종을 만들었으며, 조회아악을 완성했다.","kw":["아악 정비","편경·편종","조회아악"],"point":"세종 때는 글자만이 아니라 음악도 새로 정리되었어요."},{"n":48,"era":2,"name":"김종서","meta":"조선 · 15세기","desc":"세종 때 두만강 유역에 6진을 개척했다. 계유정난 때 수양대군에게 죽임을 당했다.","kw":["6진 개척","두만강","계유정난"],"point":"‘4군은 최윤덕, 6진은 김종서’로 짝지어 외워요."},{"n":49,"era":2,"name":"세조","meta":"조선 · 15세기","desc":"계유정난으로 권력을 잡고 왕이 되었다. 「경국대전」 편찬을 시작했고, 직전법을 실시했으며, 간경도감을 두어 불경을 펴냈다.","kw":["계유정난","직전법","경국대전"],"point":"세조는 ‘조카의 왕위를 빼앗은’ 왕으로 기억해요."},{"n":50,"era":2,"name":"성삼문","meta":"조선 · 15세기","desc":"집현전 학자로 훈민정음 창제에 참여했다. 세조에 반대해 단종 복위를 꾀하다 죽임을 당한 사육신의 한 사람이다.","kw":["사육신","단종 복위","훈민정음"],"point":"사육신은 ‘죽어서도 임금을 지킨 여섯 사람’이에요."},{"n":51,"era":2,"name":"김시습","meta":"조선 · 15세기","desc":"세조의 왕위 찬탈에 반대해 벼슬을 버리고 방랑했다. 「금오신화」를 지어 우리나라 최초의 한문 소설집을 남겼다.","kw":["생육신","금오신화","최초 한문 소설"],"point":"생육신과 사육신은 ‘살아서’와 ‘죽어서’로 구분해요."},{"n":52,"era":2,"name":"성종(조선)","meta":"조선 · 15세기","desc":"「경국대전」을 완성해 법치의 기틀을 마련했다. 홍문관을 두어 학문을 장려했고, 사림을 등용했다.","kw":["경국대전 완성","홍문관","사림 등용"],"point":"경국대전은 세조 때 시작해 성종 때 완성되었어요."},{"n":53,"era":2,"name":"김종직","meta":"조선 · 15세기","desc":"사림파의 영수로, 「조의제문」을 지어 세조의 왕위 찬탈을 비판했다. 이 글이 무오사화의 원인이 되었다.","kw":["사림","조의제문","무오사화"],"point":"사화는 ‘선비들이 화를 입은 일’로 기억해요."},{"n":54,"era":2,"name":"한명회","meta":"조선 · 15세기","desc":"세조의 즉위를 도와 공신이 된 훈구파 인물이다. 훈구 세력을 이루어 큰 권력을 누렸다.","kw":["훈구파","세조 즉위","공신"],"point":"훈구는 ‘기득권’, 사림은 ‘새로운 선비’로 구분해요."},{"n":55,"era":2,"name":"신숙주","meta":"조선 · 15세기","desc":"집현전 학자로 훈민정음 창제에 참여했고, 중국어와 일본어에 능통해 외교에서 활약했다. 「해동제국기」를 지었다.","kw":["집현전","해동제국기","외교"],"point":"글자를 만드는 데 함께한 학자들의 이름도 기억해요."},{"n":56,"era":2,"name":"조광조","meta":"조선 · 16세기","desc":"중종 때 개혁 정치를 펼친 사림이다. 현량과를 실시하고 소격서를 폐지했으며, 향약을 보급했다. 훈구 세력의 반발로 죽임을 당했다.","kw":["현량과","소격서 폐지","기묘사화"],"point":"조광조의 개혁은 ‘기묘사화’로 멈췄어요."},{"n":57,"era":2,"name":"신사임당","meta":"조선 · 16세기","desc":"뛰어난 그림과 글씨를 남긴 여성 예술가이다. 율곡 이이의 어머니로, 포도와 풀, 곤충을 그린 그림이 유명하다.","kw":["여성 예술가","율곡 이이의 어머니","초충도"],"point":"그림으로 이름을 남긴 어머니이자 예술가예요."},{"n":58,"era":2,"name":"이황","meta":"조선 · 16세기","desc":"성리학을 집대성한 학자이다. 「성학십도」를 지어 왕에게 바쳤고, 도산서당을 세워 제자를 가르쳤다. 성리학에서 ‘이’의 역할을 중시했다.","kw":["성학십도","도산서당","‘이’ 중시"],"point":"이황은 ‘이’, 이이는 ‘기’를 더 중시했어요."},{"n":59,"era":2,"name":"이이","meta":"조선 · 16세기","desc":"「성학집요」와 「격몽요결」을 지어 왕과 백성을 가르쳤다. 십만 양병설을 주장했고, 성리학에서 ‘기’의 역할을 중시했다.","kw":["성학집요","격몽요결","십만 양병설"],"point":"이이는 ‘십만 양병설’, 이황은 ‘성학십도’로 구분해요."},{"n":60,"era":2,"name":"허난설헌","meta":"조선 · 16세기","desc":"뛰어난 시를 남긴 여성 문인이다. 「규원가」를 지었고, 한시가 중국에까지 알려졌다.","kw":["여성 문인","규원가","한시"],"point":"여성 문인이 활동하기 어려웠던 시대였다는 점도 함께 생각해요."},{"n":61,"era":3,"name":"이순신","meta":"조선 · 16세기 말","desc":"임진왜란 때 한산도 대첩과 명량 해전에서 큰 승리를 거둔 장군이다. 12척의 배로 300여 척의 적선을 물리쳤고, 노량 해전에서 전사했다.","kw":["한산도 대첩","명량 해전","노량 해전"],"point":"임진왜란의 세 큰 승리, 한산도·명량·노량을 순서대로 기억해요."},{"n":62,"era":3,"name":"유성룡","meta":"조선 · 16세기 말","desc":"임진왜란 때 영의정으로 전쟁을 지휘했고, 훈련도감을 설치했다. 전쟁의 기록을 담은 「징비록」을 남겼다.","kw":["징비록","훈련도감","전쟁 지휘"],"point":"‘징비’는 ‘다시 어려움을 겪지 않도록 미리 살핀다’는 뜻이에요."},{"n":63,"era":3,"name":"곽재우","meta":"조선 · 16세기 말","desc":"임진왜란 때 가장 먼저 의병을 일으킨 인물이다. 붉은 옷을 입고 싸워 ‘홍의장군’이라 불렸다.","kw":["의병","홍의장군","임진왜란"],"point":"나라를 지킨 두 갈래, 관군(이순신)과 의병(곽재우)으로 정리해요."},{"n":64,"era":3,"name":"허준","meta":"조선 · 16세기 말~17세기 초","desc":"「동의보감」을 지어 우리나라 의학을 집대성했다. 병을 예방하고 건강을 지키는 방법을 널리 정리했다.","kw":["동의보감","의학 집대성","예방"],"point":"「동의보감」은 세계 기록 유산이 된 책이에요."},{"n":65,"era":3,"name":"광해군","meta":"조선 · 17세기 초","desc":"임진왜란 뒤 궁궐을 다시 지었고, 대동법을 실시했다. 명과 후금 사이에서 중립 외교를 폈다. 인조반정으로 왕위에서 쫓겨났다.","kw":["중립 외교","대동법","인조반정"],"point":"중립 외교는 ‘어느 편도 들지 않기’예요."},{"n":66,"era":3,"name":"인조","meta":"조선 · 17세기","desc":"병자호란 때 남한산성에서 항전했지만 결국 청에 항복했다. 삼전도에서 굴욕적인 항복식을 했고, 소현세자와 봉림대군이 청에 끌려갔다.","kw":["병자호란","삼전도","남한산성"],"point":"병자호란은 ‘청’과의 전쟁, 임진왜란은 ‘일본’과의 전쟁이에요."},{"n":67,"era":3,"name":"김상헌","meta":"조선 · 17세기","desc":"병자호란 때 청과의 화친을 반대한 척화파의 대표 인물이다. 끝까지 항전을 주장했고, 청에 끌려가도 굽히지 않았다.","kw":["척화파","항전 주장","병자호란"],"point":"척화파(김상헌)와 주화파(최명길)를 짝으로 기억해요."},{"n":68,"era":3,"name":"효종","meta":"조선 · 17세기","desc":"청에 인질로 있다가 돌아와 왕이 되었다. 청을 물리치려는 북벌을 계획하고 송시열 등을 등용했다.","kw":["북벌","송시열 등용","봉림대군"],"point":"효종의 또 다른 이름은 봉림대군이에요."},{"n":69,"era":3,"name":"숙종","meta":"조선 · 17세기 말","desc":"인현왕후와 장희빈을 두고 환국이 거듭되었고, 그 과정에서 왕권이 강화되었다. 대동법을 전국으로 넓혔다.","kw":["환국","왕권 강화","대동법 확대"],"point":"숙종 때는 정치 세력이 자주 바뀌었다는 점을 기억해요."},{"n":70,"era":3,"name":"영조","meta":"조선 · 18세기","desc":"탕평책으로 붕당의 다툼을 줄이고 왕권을 강화했다. 균역법을 실시해 군포 부담을 줄였고, 「속대전」을 편찬했다.","kw":["탕평책","균역법","속대전"],"point":"영조는 ‘탕평·균역법’, 정조는 ‘규장각·수원 화성’이에요."},{"n":71,"era":3,"name":"정조","meta":"조선 · 18세기","desc":"규장각과 장용영을 두어 왕권을 강화했다. 수원 화성을 쌓고, 서얼과 중인을 등용했으며, 「대전통편」을 편찬했다.","kw":["규장각","수원 화성","장용영"],"point":"정조는 ‘개혁을 이어 간 왕’으로 기억해요."},{"n":72,"era":3,"name":"박지원","meta":"조선 · 18세기","desc":"청에 다녀와 「열하일기」를 썼다. 수레와 배를 이용한 상업과 무역을 주장했고, 「허생전」·「양반전」 같은 소설을 남겼다.","kw":["열하일기","수레와 배","허생전"],"point":"실학자는 ‘쓴 책’으로 구분하면 쉽게 기억할 수 있어요."},{"n":73,"era":3,"name":"홍대용","meta":"조선 · 18세기","desc":"지전설과 무한우주론을 주장했다. 「의산문답」을 지어 중국 중심의 세계관을 비판했다.","kw":["지전설","의산문답","무한우주론"],"point":"지전설은 ‘땅이 돈다’는 생각이에요."},{"n":74,"era":3,"name":"박제가","meta":"조선 · 18세기","desc":"「북학의」를 지어 청의 문물을 배우자고 주장했다. 소비를 권장하고 상공업을 중요하게 여겼다.","kw":["북학의","소비론","상공업"],"point":"박제가는 ‘쓰고 소비해야 나라가 산다’고 주장했어요."},{"n":75,"era":3,"name":"정약용","meta":"조선 · 18~19세기","desc":"실학을 집대성한 학자이다. 「목민심서」·「흠흠신서」·「경세유표」를 지었고, 거중기를 설계해 수원 화성을 쌓는 데 활용했다.","kw":["목민심서","거중기","경세유표"],"point":"정약용의 책 세 권과 거중기를 함께 외워요."},{"n":76,"era":3,"name":"김홍도","meta":"조선 · 18세기","desc":"풍속화를 잘 그린 화가이다. 「씨름」·「서당」처럼 서민의 생활을 생생하게 담았다.","kw":["풍속화","씨름","서당"],"point":"그림 속 사람들의 표정을 떠올리면 작품이 기억나요."},{"n":77,"era":3,"name":"김정희","meta":"조선 · 19세기","desc":"독창적인 글씨체인 추사체를 만들었다. 「세한도」를 그렸고, 금석학을 연구했다.","kw":["추사체","세한도","금석학"],"point":"「세한도」는 ‘추운 겨울에도 변하지 않는 마음’을 담은 그림이에요."},{"n":78,"era":3,"name":"김정호","meta":"조선 · 19세기","desc":"「대동여지도」를 만들어 전국을 22첩의 지도로 나타냈다. 「대동지지」도 남겼다.","kw":["대동여지도","대동지지","22첩"],"point":"지도 한 장을 만들기 위해 전국을 다닌 노력을 기억해요."},{"n":79,"era":3,"name":"김만덕","meta":"조선 · 18세기","desc":"큰 흉년에 자신의 재산으로 곡식을 풀어 백성을 구한 상인이다. 나눔을 실천한 여성 상인으로 이름을 남겼다.","kw":["여성 상인","흉년 구휼","나눔"],"point":"‘내가 가진 것을 나눈다’는 선택이 얼마나 큰지 생각해 봐요."},{"n":80,"era":3,"name":"홍경래","meta":"조선 · 19세기","desc":"세도 정치의 횡포와 차별에 맞서 난을 일으켰다. 서북 지방 사람들이 겪던 차별이 봉기의 배경이 되었다.","kw":["홍경래의 난","세도 정치","차별 반발"],"point":"농민 봉기는 ‘왜 일어났는지’ 이유와 함께 외워요."},{"n":81,"era":4,"name":"흥선대원군","meta":"19세기","desc":"고종의 아버지로, 왕권을 강화하고 개혁을 추진했다. 경복궁을 다시 짓고 서원을 정리했으며, 척화비를 세워 외국과의 통상을 거부했다.","kw":["경복궁 중건","서원 철폐","척화비"],"point":"‘대원군은 왕의 아버지’, 척화비를 세운 사람으로 기억해요."},{"n":82,"era":4,"name":"최제우","meta":"19세기","desc":"동학을 창시했다. ‘사람이 곧 하늘’이라는 인내천 사상을 폈고, 「동경대전」·「용담유사」를 남겼다.","kw":["동학 창시","인내천","동경대전"],"point":"동학은 ‘서학(천주교)에 맞선 우리 가르침’이에요."},{"n":83,"era":4,"name":"김옥균","meta":"19세기","desc":"갑신정변을 일으켜 개혁을 추진했다. 우정총국 개국 축하연을 이용해 정권을 잡았으나 3일 만에 실패했다.","kw":["갑신정변","우정총국","개화파"],"point":"갑신정변은 ‘3일 천하’로 기억해요."},{"n":84,"era":4,"name":"전봉준","meta":"19세기","desc":"동학 농민 운동을 이끈 지도자이다. 탐관오리의 횡포에 맞서 봉기했고, ‘녹두장군’이라 불렸다.","kw":["동학 농민 운동","녹두장군","집강소"],"point":"동학 농민 운동은 ‘반봉건’과 ‘반외세’를 함께 외워요."},{"n":85,"era":4,"name":"유길준","meta":"19세기","desc":"「서유견문」을 지어 서양 문물을 처음으로 체계적으로 소개했다. 개화 사상을 널리 알린 인물이다.","kw":["서유견문","개화 사상","문물 소개"],"point":"‘서유견문’은 ‘서양을 두루 보고 들은 기록’이에요."},{"n":86,"era":4,"name":"명성황후","meta":"19세기","desc":"고종의 왕비로, 개화 세력과 손잡고 러시아를 끌어들여 일본을 견제하려 했다. 을미사변으로 일본 낭인들에게 시해되었다.","kw":["을미사변","러시아 견제","개화 세력"],"point":"을미사변은 ‘명성황후가 시해된 사건’이에요."},{"n":87,"era":4,"name":"서재필","meta":"19세기 말","desc":"독립협회를 만들고 「독립신문」을 발행했다. 만민 공동회를 열어 백성의 참정권을 주장했다.","kw":["독립협회","독립신문","만민 공동회"],"point":"독립협회는 ‘백성이 나라의 주인’임을 외쳤어요."},{"n":88,"era":4,"name":"고종","meta":"19세기 말~20세기 초","desc":"대한제국을 선포하고 황제가 되었다. 아관파천으로 러시아 공사관으로 피신했고, 헤이그 특사를 파견했으며, 결국 강제로 퇴위당했다.","kw":["대한제국","아관파천","헤이그 특사"],"point":"고종의 선택들을 시간 순서로 늘어놓아 보세요."},{"n":89,"era":4,"name":"안창호","meta":"19세기 말~20세기 초","desc":"신민회와 대성학교를 세워 인재를 길렀다. 실력을 키워 나라를 되찾자는 애국계몽 운동을 이끌었다.","kw":["신민회","대성학교","애국계몽 운동"],"point":"‘실력 양성’이 안창호의 핵심 생각이에요."},{"n":90,"era":4,"name":"이준","meta":"20세기 초","desc":"헤이그 만국평화회의에 특사로 가서 을사조약의 부당함을 알리려 했다. 회의장에 들어가지 못하자 순국했다.","kw":["헤이그 특사","을사조약","순국"],"point":"헤이그 특사 세 사람의 이름을 함께 기억해요."},{"n":91,"era":4,"name":"안중근","meta":"20세기 초","desc":"하얼빈에서 이토 히로부미를 저격했다. 「동양평화론」을 남겼고, 재판에서 당당하게 자신의 뜻을 밝혔다.","kw":["이토 히로부미 저격","동양평화론","하얼빈"],"point":"거사 뒤 ‘대한 독립 만세’를 외친 장면이 유명해요."},{"n":92,"era":4,"name":"신채호","meta":"20세기 초","desc":"민족주의 사학을 세운 역사학자이자 독립운동가이다. 「조선상고사」·「독사신론」을 지었고, 나라의 역사를 스스로 연구해야 한다고 강조했다.","kw":["조선상고사","민족주의 사학","독립운동"],"point":"역사를 공부하는 이유를 알려 주는 인물이에요."},{"n":93,"era":4,"name":"유관순","meta":"20세기 초","desc":"3·1 운동에 참여했고, 만세 운동을 이끌다 체포되어 모진 고문을 받고 죽었다.","kw":["3·1 운동","만세 운동","고문"],"point":"3·1 운동의 뜻을 이어 간 사람으로 기억해요."},{"n":94,"era":4,"name":"박은식","meta":"20세기 초","desc":"「한국통사」·「한국독립운동지혈사」를 지어 항일 운동을 기록했다. 대한민국 임시정부의 대통령을 지냈다.","kw":["한국통사","임시정부 대통령","항일 기록"],"point":"역사를 기록해 남긴 것도 독립운동이었어요."},{"n":95,"era":4,"name":"김구","meta":"20세기","desc":"대한민국 임시정부의 주석을 지냈다. 한인애국단을 조직해 윤봉길 의거를 이끌었고, 남북 협상을 위해 애썼다.","kw":["임시정부 주석","한인애국단","남북 협상"],"point":"김구가 바란 것은 ‘통일된 나라’였어요."},{"n":96,"era":4,"name":"윤봉길","meta":"20세기","desc":"상하이 훙커우 공원에서 폭탄을 던져 일본군 장성들을 처단했다. 한인애국단의 단원이었다.","kw":["훙커우 공원 의거","한인애국단","상하이"],"point":"의거 하나가 세상에 알려진 이유를 함께 기억해요."},{"n":97,"era":4,"name":"나혜석","meta":"20세기 초","desc":"여성 해방을 주장한 화가이자 작가이다. 「경희」를 지었고, 남녀평등을 주장하며 활발히 활동했다.","kw":["여성 해방","경희","신여성"],"point":"그림과 글로 ‘여성도 같은 사람’임을 알린 인물이에요."},{"n":98,"era":4,"name":"방정환","meta":"20세기","desc":"어린이날을 만들고 어린이 운동을 이끌었다. 「어린이」 잡지를 발행했고, ‘소파’라는 호를 썼다.","kw":["어린이날","소파","어린이 잡지"],"point":"어린이를 ‘작은 어른’이 아니라 ‘어린이’로 존중한 인물이에요."},{"n":99,"era":4,"name":"이승만","meta":"20세기","desc":"대한민국 정부 수립을 이끌고 초대 대통령이 되었다. 이후 4·19 혁명으로 대통령 자리에서 물러났다.","kw":["정부 수립","초대 대통령","4·19 혁명"],"point":"정부 수립(1948)과 4·19 혁명(1960)을 한 흐름으로 정리해요."},{"n":100,"era":4,"name":"김대중","meta":"20세기 말~21세기","desc":"민주화 운동을 이끌다 투옥되었고, 이후 대통령이 되었다. 남북 정상 회담을 열었고, 노벨 평화상을 받았다.","kw":["민주화 운동","노벨 평화상","남북 정상 회담"],"point":"2000년 남북 정상 회담과 노벨 평화상을 함께 기억해요."}];
+
+  const FQ = {
+    era: -1, mode: 'study', inited: false,
+    deck: [], pos: 0, flipped: false,
+    qdeck: [], qcur: null, qtype: 0, qbase: null, qview: null,
+    qdone: 0, qright: 0, qstreak: 0, qfirst: true, qanswered: false,
+    posBag: [], typeBag: [], round: 1
+  };
+
+  function figEsc(s){
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function figBase(name){ return String(name).replace(/\(.*\)$/, '').trim(); }
+  function figHasBatchim(s){
+    s = String(s); const code = s.charAt(s.length - 1).charCodeAt(0);
+    return code >= 0xAC00 && code <= 0xD7A3 && ((code - 0xAC00) % 28) > 0;
+  }
+  function figJosa(word, withB, withoutB){ return figHasBatchim(word) ? withB : withoutB; }
+  function figBe(word){ return figJosa(word, '이에요', '예요'); }
+  function figByNum(n){ for (let i = 0; i < FIG.length; i++) if (FIG[i].n === n) return FIG[i]; return null; }
+  function figShuffle(arr){
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function figPool(){ return FIG.filter(function(f){ return FQ.era < 0 || f.era === FQ.era; }); }
+  function figMetCount(){ let n = 0; for (let i = 0; i < FIG.length; i++) if (S.fig.study[FIG[i].n]) n++; return n; }
+  function figPassedCount(){ let n = 0; for (let i = 0; i < FIG.length; i++) if (S.fig.quiz[FIG[i].n]) n++; return n; }
+  function figFirstSentence(desc){ const i = desc.indexOf('. '); return i > 0 ? desc.slice(0, i + 1) : desc; }
+  function figPickTexts(cands, count, getText){
+    const seen = {}; const out = [];
+    const arr = figShuffle(cands);
+    for (let i = 0; i < arr.length && out.length < count; i++) {
+      const t = getText(arr[i]);
+      if (!t || seen[t]) continue;
+      seen[t] = 1; out.push(t);
+    }
+    return out;
+  }
+
+  /* 보기 배치: 정답 자리를 [0,1,2,3] 주머니에서 하나씩 뽑아 써서 문제마다 자리가 골고루 돌아간다. */
+  function fqPlace(correct, wrongs){
+    const w = [];
+    for (let i = 0; i < wrongs.length; i++) {
+      if (wrongs[i] && wrongs[i] !== correct && w.indexOf(wrongs[i]) < 0) w.push(wrongs[i]);
+    }
+    if (w.length < 3) return null;
+    if (!FQ.posBag.length) FQ.posBag = figShuffle([0, 1, 2, 3]);
+    const pos = FQ.posBag.pop();
+    const options = new Array(4);
+    options[pos] = correct;
+    const sh = figShuffle(w).slice(0, 3);
+    let k = 0;
+    for (let i = 0; i < 4; i++) if (i !== pos) options[i] = sh[k++];
+    return { options: options, answer: pos };
+  }
+
+  /* 문제의 알맹이(정답 + 오답 3개 + 제목·질문·힌트)는 한 번 만들면 그 문제 동안 그대로 두고,
+     화면을 그릴 때마다 보기 순서만 새로 섞는다. */
+  function fqBuildBase(f, type){
+    const pool = figPool();
+    const base = figBase(f.name);
+    if (type === 0) {
+      /* 설명 → 인물 */
+      const cand = pool.filter(function(x){
+        return x.n !== f.n && f.desc.indexOf(x.name) < 0 && f.desc.indexOf(figBase(x.name)) < 0;
+      });
+      const ws = figPickTexts(cand, 3, function(x){ return x.name; });
+      if (ws.length < 3) return null;
+      return { correct: f.name, wrongs: ws, optCls: 'fq-name',
+        title: '이 설명에 해당하는 인물은?', q: f.desc,
+        hint: '활동 시대는 ' + F_ERA[f.era] + ', ' + f.meta + '. 핵심 낱말은 ‘' + f.kw[0] + '’, ‘' + f.kw[1] + '’, ‘' + f.kw[2] + '’' + figBe(f.kw[2]) + '.' };
+    }
+    if (type === 1) {
+      /* 인물 → 핵심 업적 */
+      const cand = pool.filter(function(x){
+        return x.n !== f.n && x.desc !== f.desc
+          && x.desc.indexOf(f.name) < 0 && x.desc.indexOf(base) < 0
+          && f.desc.indexOf(x.name) < 0 && f.desc.indexOf(figBase(x.name)) < 0;
+      });
+      const ws = figPickTexts(cand, 3, function(x){ return x.desc; });
+      if (ws.length < 3) return null;
+      return { correct: f.desc, wrongs: ws, optCls: 'fq-desc',
+        title: '‘' + f.name + '’의 핵심 업적은?', q: '네 가지 설명 중 ‘' + f.name + '’의 업적을 바르게 설명한 것을 골라요.',
+        hint: '핵심 낱말 ‘' + f.kw[0] + '’, ‘' + f.kw[1] + '’, ‘' + f.kw[2] + '’이 들어 있는 설명을 찾아요.' };
+    }
+    if (type === 2) {
+      /* 핵심 낱말이 아닌 것 */
+      const blob = [f.name, base, f.meta, f.desc, f.point, f.kw.join(' ')].join(' ');
+      const okFor = function(k){ return k && blob.indexOf(k) < 0 && f.kw.every(function(t){ return k.indexOf(t) < 0 && t.indexOf(k) < 0; }); };
+      const inEra = {}, all = {};
+      pool.forEach(function(x){
+        if (x.n === f.n) return;
+        x.kw.forEach(function(k){ if (okFor(k)) inEra[k] = 1; });
+      });
+      FIG.forEach(function(x){
+        if (x.n === f.n) return;
+        x.kw.forEach(function(k){ if (okFor(k)) all[k] = 1; });
+      });
+      let keys = Object.keys(inEra);
+      if (!keys.length) keys = Object.keys(all);
+      if (!keys.length) return null;
+      const foreign = keys[Math.floor(Math.random() * keys.length)];
+      return { correct: foreign, wrongs: f.kw.slice(), optCls: 'fq-kw',
+        title: '‘' + f.name + '’의 핵심 낱말이 아닌 것은?', q: '‘' + f.name + '’' + figJosa(f.name, '과', '와') + ' 함께 외우는 낱말 세 가지, 그중 아닌 낱말 하나를 골라요.',
+        hint: '‘' + f.name + '’의 업적과 한 줄 포인트에 나오지 않는 낱말이 정답이에요.' };
+    }
+    if (type === 3) {
+      /* 시대 맞히기 */
+      const others = [];
+      for (let e = 0; e < F_ERA.length; e++) if (e !== f.era) others.push(F_ERA[e]);
+      return { correct: F_ERA[f.era], wrongs: figShuffle(others).slice(0, 3), optCls: 'fq-era',
+        title: '‘' + f.name + '’' + figJosa(f.name, '이', '가') + ' 활약한 시대는?', q: '핵심 업적: ' + figFirstSentence(f.desc),
+        hint: '활동 시기는 ' + f.meta + ' — 나라 이름과 세기를 함께 보면 시대가 보여요.' };
+    }
+    return null;
+  }
+
+  function fqPlaceBase(base){
+    const p = fqPlace(base.correct, base.wrongs);
+    if (!p) return null;
+    p.title = base.title; p.q = base.q; p.hint = base.hint; p.optCls = base.optCls;
+    return p;
+  }
+
+  /* ══════════ 인물 탭 렌더 ══════════ */
+  function figRenderStats(){
+    const met = figMetCount(), pass = figPassedCount();
+    $('fgStatMet').textContent = met + '/' + FIG.length;
+    $('fgStatPass').textContent = pass + '/' + FIG.length;
+    $('fgStatPts').textContent = (pass * 5) + 'P';
+  }
+
+  function figRenderEra(){
+    const host = $('fgEra');
+    const counts = [0, 0, 0, 0, 0];
+    for (let i = 0; i < FIG.length; i++) counts[FIG[i].era]++;
+    let html = '<button type="button" class="fpill' + (FQ.era < 0 ? ' on' : '') + '" data-era="-1">전체<b>' + FIG.length + '</b></button>';
+    for (let e = 0; e < F_ERA.length; e++) {
+      html += '<button type="button" class="fpill' + (FQ.era === e ? ' on' : '') + '" data-era="' + e + '">' + F_ERA[e] + '<b>' + counts[e] + '</b></button>';
+    }
+    host.innerHTML = html;
+    host.querySelectorAll('.fpill').forEach(function(b){
+      b.addEventListener('click', function(){
+        const e = parseInt(b.dataset.era, 10);
+        if (e === FQ.era) return;
+        Snd.click();
+        FQ.era = e;
+        figResetDecks();
+        renderFigTab();
+      });
+    });
+  }
+
+  function figRenderMode(){
+    document.querySelectorAll('#fgMode .fgm').forEach(function(b){ b.classList.toggle('on', b.dataset.mode === FQ.mode); });
+    $('fgStudy').hidden = FQ.mode !== 'study';
+    $('fgQuiz').hidden = FQ.mode !== 'quiz';
+  }
+
+  function figResetDecks(){
+    FQ.deck = figPool().map(function(f){ return f.n; });
+    FQ.flipped = false;
+    let firstUnmet = -1;
+    for (let i = 0; i < FQ.deck.length; i++) { if (!S.fig.study[FQ.deck[i]]) { firstUnmet = i; break; } }
+    FQ.pos = firstUnmet >= 0 ? firstUnmet : 0;
+    fqResetSession();
+  }
+
+  function fgRenderStudy(){
+    const host = $('fgCard');
+    const deck = FQ.deck;
+    if (!deck.length) { host.innerHTML = ''; return; }
+    if (FQ.pos < 0) FQ.pos = 0;
+    if (FQ.pos >= deck.length) FQ.pos = deck.length - 1;
+    const f = figByNum(deck[FQ.pos]); if (!f) return;
+    $('fgPos').textContent = '카드 ' + (FQ.pos + 1) + ' / ' + deck.length;
+    $('fgBarFill').style.width = Math.round((FQ.pos + 1) / deck.length * 100) + '%';
+    host.classList.toggle('back', FQ.flipped);
+    host.setAttribute('aria-label', FQ.flipped ? (f.name + ' 카드 뒷면 — 눌러서 앞면으로') : (f.name + ' 카드 — 눌러서 핵심 업적 보기'));
+    if (!FQ.flipped) {
+      host.innerHTML = '<div class="fc-in fc-front">' +
+        '<div class="fc-top"><span class="fc-era">' + F_ERA[f.era] + '</span><span class="fc-no">인물 ' + f.n + ' / 100</span></div>' +
+        '<b class="fc-name">' + figEsc(f.name) + '</b>' +
+        '<span class="fc-tap">👆 카드를 누르면 핵심 업적이 보여요</span>' +
+        '<span class="fc-study' + (S.fig.study[f.n] ? ' on' : '') + '">' + (S.fig.study[f.n] ? '✓ 외운 카드' : '아직 안 외운 카드') + '</span>' +
+        '</div>';
+    } else {
+      host.innerHTML = '<div class="fc-in fc-back">' +
+        '<div class="fc-top"><span class="fc-era">' + F_ERA[f.era] + '</span><span class="fc-meta">' + figEsc(f.meta) + '</span></div>' +
+        '<b class="fc-name sm">' + figEsc(f.name) + '</b>' +
+        '<div class="fc-sec"><span class="fc-lab">핵심 업적</span><p>' + figEsc(f.desc) + '</p></div>' +
+        '<div class="fc-kws">' + f.kw.map(function(k){ return '<span>' + figEsc(k) + '</span>'; }).join('') + '</div>' +
+        '<div class="fc-pt"><span class="fc-lab">한 줄 포인트</span><p>💡 ' + figEsc(f.point) + '</p></div>' +
+        '<span class="fc-tap">👆 누르면 앞면으로 돌아가요</span>' +
+        '</div>';
+    }
+  }
+
+  function fgFlip(){
+    if (!FQ.deck.length) return;
+    const f = figByNum(FQ.deck[FQ.pos]); if (!f) return;
+    FQ.flipped = !FQ.flipped;
+    Snd.click();
+    if (FQ.flipped && !S.fig.study[f.n]) { S.fig.study[f.n] = true; save(); figRenderStats(); }
+    fgRenderStudy();
+  }
+
+  /* ══════════ 4지선다 인물 퀴즈 ══════════ */
+  function fqUpdateStats(){
+    $('fqStreak').textContent = FQ.qstreak;
+    $('fqRight').textContent = FQ.qright;
+    $('fqDone').textContent = FQ.qdone;
+  }
+
+  function fqResetSession(){
+    FQ.qdeck = []; FQ.qcur = null; FQ.qview = null; FQ.qbase = null; FQ.qtype = 0;
+    FQ.qdone = 0; FQ.qright = 0; FQ.qstreak = 0;
+    FQ.posBag = []; FQ.typeBag = []; FQ.round = 1;
+    FQ.qanswered = false; FQ.qfirst = true;
+  }
+
+  function fqNextQ(){
+    if (!FQ.qdeck.length) {
+      if (FQ.qcur) FQ.round += 1;
+      FQ.qdeck = figShuffle(figPool().map(function(f){ return f.n; }));
+    }
+    const n = FQ.qdeck.pop();
+    const f = figByNum(n); if (!f) return;
+    let base = null, type = -1;
+    for (let k = 0; k < 4; k++) {
+      if (!FQ.typeBag.length) FQ.typeBag = figShuffle([0, 1, 2, 3]);
+      const t = FQ.typeBag.pop();
+      const b2 = fqBuildBase(f, t);
+      if (b2) { base = b2; type = t; break; }
+    }
+    if (!base) { type = 0; base = fqBuildBase(f, 0); }
+    if (!base) return;
+    FQ.qcur = f; FQ.qtype = type; FQ.qbase = base;
+    FQ.qview = fqPlaceBase(base);
+    if (!FQ.qview) return;
+    FQ.qanswered = false; FQ.qfirst = true;
+    fqRenderQuestion();
+  }
+
+  function fqRenderQuestion(){
+    const f = FQ.qcur, v = FQ.qview; if (!f || !v) return;
+    $('fqNo').textContent = '인물 퀴즈 ' + (FQ.qdone + 1) + ' · ' + FQ.round + '라운드';
+    $('fqType').textContent = F_TYPE_NAME[FQ.qtype] + ' · ' + F_ERA[f.era];
+    $('fqTitle').textContent = v.title;
+    $('fqQuestion').textContent = v.q;
+    const hb = $('fqHintBox'); hb.hidden = true; hb.textContent = '';
+    $('fqHintBtn').textContent = '💡 힌트 보기';
+    $('fqFeedback').innerHTML = '';
+    $('fqNext').hidden = true;
+    const opts = $('fqOptions');
+    opts.className = 'opts ' + (v.optCls || '');
+    opts.innerHTML = v.options.map(function(t, i){
+      return '<button class="opt" type="button" data-i="' + i + '"><span class="k">' + (i + 1) + '</span><span>' + figEsc(t) + '</span></button>';
+    }).join('');
+    opts.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click', function(){ fqAnswer(parseInt(b.dataset.i, 10), b); });
+    });
+    fqUpdateStats();
+  }
+
+  function fqWrongNote(f, val){
+    const v = FQ.qview; const txt = v.options[val];
+    if (FQ.qtype === 2) {
+      if (f.kw.indexOf(txt) >= 0) return '‘' + figEsc(txt) + '’' + figJosa(txt, '은', '는') + ' ‘' + figEsc(f.name) + '’의 핵심 낱말이에요. ';
+    } else if (FQ.qtype === 1) {
+      const other = FIG.find(function(x){ return x.desc === txt; });
+      if (other) return '그 설명은 ‘' + figEsc(other.name) + '’의 업적이에요. ';
+    } else if (FQ.qtype === 3) {
+      return '활동 시기는 ' + figEsc(f.meta) + figBe(f.meta) + '. ';
+    }
+    return '';
+  }
+
+  function fqAnswer(val, el){
+    const f = FQ.qcur, v = FQ.qview;
+    if (!f || !v || FQ.qanswered) return;
+    if (val !== v.answer) {
+      FQ.qfirst = false;
+      el.classList.remove('wrong'); void el.offsetWidth; el.classList.add('wrong');
+      Snd.wrong();
+      const note = fqWrongNote(f, val);
+      $('fqFeedback').innerHTML = '<div class="fb wrong"><span class="fb-t">아깝다! 한 번 더 생각해 봐요 💪</span>' + note + '복습이니까 몇 번이든 다시 골라도 돼요!</div>';
+      return;
+    }
+    el.classList.remove('wrong'); el.classList.add('right');
+    $('fqOptions').querySelectorAll('.opt').forEach(function(b){ b.disabled = true; });
+    FQ.qanswered = true; FQ.qdone += 1;
+    if (FQ.qfirst) { FQ.qright += 1; FQ.qstreak += 1; } else { FQ.qstreak = 0; }
+    const fresh = !S.fig.quiz[f.n];
+    if (fresh) { S.fig.quiz[f.n] = true; S.pts = (S.pts || 0) + 5; save(); }
+    Snd.dingdong(); confetti(24);
+    $('fqType').textContent = F_ERA[f.era] + ' · ' + f.meta;
+    $('fqTitle').textContent = f.name;
+    $('fqFeedback').innerHTML = '<div class="fb good"><span class="fb-t">' +
+      (FQ.qfirst ? '정답! ' : '정답! 다시 기억했어요 ✅ ') +
+      (fresh ? '처음 통과한 인물 +5P 🎉' : '이미 통과한 인물이에요 (포인트는 처음 한 번만)') + '</span>' +
+      (FQ.qfirst ? '' : '<span class="fq-retry">한 번에 맞히면 연속 정답이 이어져요. 다음엔 바로 맞혀 봐요!</span>') +
+      '<div class="fq-ex"><span class="fq-lab">핵심 업적</span><p>' + figEsc(f.desc) + '</p>' +
+      '<div class="fc-kws">' + f.kw.map(function(k){ return '<span>' + figEsc(k) + '</span>'; }).join('') + '</div>' +
+      '<p class="fq-pt">💡 ' + figEsc(f.point) + '</p></div></div>';
+    $('fqNext').hidden = false;
+    fqUpdateStats();
+    figRenderStats();
+    renderProgress();
+  }
+
+  function renderFigTab(){
+    if (!FQ.inited) { FQ.inited = true; figResetDecks(); }
+    figRenderStats();
+    figRenderEra();
+    figRenderMode();
+    if (FQ.mode === 'study') {
+      fgRenderStudy();
+    } else {
+      if (!FQ.qcur) fqNextQ();
+      else if (!FQ.qanswered) {
+        /* 다시 그릴 때마다 같은 보기들을 새 순서로 다시 섞는다 */
+        const v = FQ.qbase ? fqPlaceBase(FQ.qbase) : null;
+        if (v) { FQ.qview = v; fqRenderQuestion(); }
+      } else {
+        fqUpdateStats();
+      }
+    }
+  }
+
+  document.querySelectorAll('#fgMode .fgm').forEach(function(b){
+    b.addEventListener('click', function(){
+      const m = b.dataset.mode;
+      if (m === FQ.mode) return;
+      Snd.click();
+      FQ.mode = m;
+      renderFigTab();
+    });
+  });
+  $('fgCard').addEventListener('click', fgFlip);
+  $('fgCard').addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fgFlip(); }
+  });
+  $('fgPrev').addEventListener('click', function(){
+    if (!FQ.deck.length) return;
+    Snd.click(); FQ.pos = (FQ.pos - 1 + FQ.deck.length) % FQ.deck.length; FQ.flipped = false; fgRenderStudy();
+  });
+  $('fgNext').addEventListener('click', function(){
+    if (!FQ.deck.length) return;
+    Snd.click(); FQ.pos = (FQ.pos + 1) % FQ.deck.length; FQ.flipped = false; fgRenderStudy();
+  });
+  $('fqNext').addEventListener('click', function(){ Snd.click(); fqNextQ(); });
+  $('fqHintBtn').addEventListener('click', function(){
+    if (!FQ.qcur || !FQ.qview) return;
+    const hb = $('fqHintBox');
+    if (hb.hidden) { hb.textContent = '💡 ' + FQ.qview.hint; hb.hidden = false; $('fqHintBtn').textContent = '힌트 숨기기'; Snd.click(); }
+    else { hb.hidden = true; $('fqHintBtn').textContent = '💡 힌트 보기'; }
+  });
+
   /* ══════════════ 시작 ══════════════ */
   function init(){
     renderSoundBtn();
     $('viewQuiz').hidden = true;
     if (!STAGES[S.view.stage]) S.view.stage = 0;
-    if (S.view.tab !== 'case' && S.view.tab !== 'book' && S.view.tab !== 'cert') S.view.tab = 'case';
+    if (S.view.tab !== 'case' && S.view.tab !== 'book' && S.view.tab !== 'cert' && S.view.tab !== 'fig') S.view.tab = 'case';
     if (S.view.tab === 'case') {
       const vc = S.view.caseId ? findCase(S.view.caseId) : null;
       if (vc && isCaseUnlocked(vc)) {
